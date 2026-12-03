@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { useState } from 'react';
 import { EateryCard, HotelCard, TourCard } from '@/components/cards/Cards';
-import { EATERIES, HOTELS, RESORTS, TOURS } from '@/content/catalog';
+import { HOTELS, RESORTS, RESTAURANTS, TOURS } from '@/content/catalog';
 import { SONG_XANH_CAFE } from '@/content/reviews/song-xanh-cafe';
 import { reviewPath } from '@/lib/reviews';
 import { ROUTES } from '@/lib/routes';
@@ -40,7 +40,7 @@ export function Recommended() {
         {tab === 'tour' && TOURS.slice(0, PER_TAB).map(x => <TourCard key={x.slug} t={x} />)}
         {tab === 'hotel' && HOTELS.slice(0, PER_TAB).map(h => <HotelCard key={h.slug} h={h} />)}
         {tab === 'resort' && RESORTS.slice(0, PER_TAB).map(h => <HotelCard key={h.slug} h={h} base={ROUTES.resorts} />)}
-        {tab === 'food' && EATERIES.slice(0, PER_TAB).map(e => <EateryCard key={e.slug} e={e} href={eateryHref(e.slug)} />)}
+        {tab === 'food' && RESTAURANTS.slice(0, PER_TAB).map(e => <EateryCard key={e.slug} e={e} href={eateryHref(e.slug)} />)}
       </div>
       <div className="rmore"><Link href={t.more.href} className="rmore-btn">{t.more.label} <span aria-hidden="true">→</span></Link></div>
     </section>

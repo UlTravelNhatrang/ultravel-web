@@ -51,7 +51,7 @@ export function Footer() {
 
       <div className="ft-brand">
         <div className="ft-brand-in">
-          <Image src="/assets/ultravel-wordmark-light.png" alt="Ultravel.vn" width={1961} height={320} sizes="(max-width: 767px) 90vw, 50vw" className="ft-wordmark" />
+          <Image src="/assets/ultravel-wordmark-reverse.svg" alt="Ultravel.vn" width={1743} height={272} sizes="(max-width: 767px) 90vw, 50vw" className="ft-wordmark" />
           <div className="ft-copy">
             <p>© 2026 <b>Ultravel</b>. Đã đăng ký bản quyền.</p>
             <a href="#main" className="ft-top-btn" aria-label="Lên đầu trang"><ArrowUp size={22} weight="bold" aria-hidden="true" /></a>
