@@ -3,16 +3,17 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
-import { HERO_SLIDES } from '@/content/hero-slides';
+import { HERO_SLIDES, HERO_STATS } from '@/content/hero-slides';
 import { motionOK } from '@/lib/motion';
-import { SearchTabs } from './SearchTabs';
+import { HeroSearch } from './HeroSearch';
 
 const AUTOPLAY_MS = 6500;
 
 /**
- * Full-bleed photo hero that cross-fades between the CMS slides (content/hero-slides), with the
- * tabbed search card overlapping its bottom edge. Autoplay pauses on hover, keyboard focus and
- * for reduced motion.
+ * Framed full-bleed photo hero that cross-fades between the CMS slides (content/hero-slides):
+ * headline, line and button on the left, key figures bottom right, slide dots down the right edge.
+ * The dark search band follows right under it. Autoplay pauses on hover, keyboard focus and for
+ * reduced motion.
  */
 export function HomeHero() {
   const slides = HERO_SLIDES;
@@ -29,7 +30,7 @@ export function HomeHero() {
     return () => clearTimeout(t);
   }, [i, paused, many, slides.length]);
 
-  const go = (n: number) => { setMoved(true); setI((n + slides.length) % slides.length); };
+  const go = (n: number) => { setMoved(true); setI(n); };
   const s = slides[i];
 
   return (
@@ -51,30 +52,36 @@ export function HomeHero() {
             fill
             preload={k === 0}
             fetchPriority={k === 0 ? 'high' : 'low'}
-            sizes="(max-width: 1440px) 100vw, 1440px"
+            sizes="100vw"
             className={`hh-img ${k === i ? 'is-on' : ''}`}
           />
         ))}
+
         {/* key: the copy re-runs its fade-in when the slide changes */}
         <div key={s.id} className={`hh-copy ${moved ? 'is-swap' : ''}`}>
-          <p className="hh-eyebrow">{s.eyebrow}</p>
-          <h1 id="hh-title" className="hh-title">{s.title}{s.accent && <> <em className="it">{s.accent}</em></>}</h1>
+          <h1 id="hh-title" className="hh-title">{s.title}</h1>
           <p className="hh-sub">{s.sub}</p>
-          {s.cta && <Link href={s.cta.href} className="hh-cta">{s.cta.label} <span aria-hidden="true">→</span></Link>}
+          <Link href={s.cta.href} className="hh-cta">{s.cta.label}</Link>
         </div>
-        {many && (
-          <div className="hh-ctrl">
-            <button type="button" className="hh-arrow" onClick={() => go(i - 1)} aria-label="Ảnh trước">←</button>
-            <div className="hh-dots">
-              {slides.map((x, k) => (
-                <button key={x.id} type="button" className={k === i ? 'is-on' : ''} onClick={() => go(k)} aria-label={`Ảnh ${k + 1} / ${slides.length}`} aria-current={k === i ? 'true' : undefined} />
-              ))}
+
+        <dl className="hh-stats">
+          {HERO_STATS.map(st => (
+            <div key={st.label}>
+              <dt className="sr-only">{st.label}</dt>
+              <dd><span className="hh-stat-n">{st.value}</span><span className="hh-stat-l" aria-hidden="true">{st.label}</span></dd>
             </div>
-            <button type="button" className="hh-arrow" onClick={() => go(i + 1)} aria-label="Ảnh tiếp theo">→</button>
+          ))}
+        </dl>
+
+        {many && (
+          <div className="hh-dots" role="group" aria-label="Chọn ảnh">
+            {slides.map((x, k) => (
+              <button key={x.id} type="button" className={k === i ? 'is-on' : ''} onClick={() => go(k)} aria-label={`Ảnh ${k + 1} / ${slides.length}`} aria-current={k === i ? 'true' : undefined} />
+            ))}
           </div>
         )}
       </div>
-      <div className="hh-search"><SearchTabs /></div>
+      <HeroSearch />
     </section>
   );
 }

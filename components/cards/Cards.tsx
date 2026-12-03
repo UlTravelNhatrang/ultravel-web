@@ -1,76 +1,129 @@
+'use client';
+
 import Image from 'next/image';
 import Link from 'next/link';
-import type { ReactNode } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
+import { Buildings, Clock, ForkKnife, Heart, MapPin, Star, StarHalf, Users } from '@phosphor-icons/react';
 import { vnd, type Eatery, type Hotel, type TourItem } from '@/content/catalog';
 import { ROUTES } from '@/lib/routes';
 
-/** "★ 4,6 (312)" — score with one decimal, Vietnamese comma. */
-export function Rating({ value, count }: { value: number; count?: number }) {
+const fmt = (n: number) => n.toFixed(1).replace('.', ',');
+
+/** Five stars, rounded to the nearest half, then "4,7 (420)". */
+function Stars({ value, count }: { value: number; count: number }) {
+  const halves = Math.round(value * 2);
   return (
-    <span className="rate">
-      <span className="rate-star" aria-hidden="true">★</span>
-      <b>{value.toFixed(1).replace('.', ',')}</b>
-      {count !== undefined && <span className="rate-n">({count})</span>}
-      <span className="sr-only"> trên 5 điểm{count !== undefined ? `, ${count} đánh giá` : ''}</span>
+    <span className="tcard-stars">
+      <span className="tcard-stars-row" aria-hidden="true">
+        {[0, 1, 2, 3, 4].map(i => {
+          const left = halves - i * 2;
+          return left >= 2 ? <Star key={i} size={15} weight="fill" /> : left === 1 ? <StarHalf key={i} size={15} weight="fill" /> : <Star key={i} size={15} />;
+        })}
+      </span>
+      <b>{fmt(value)}</b><span className="tcard-n">({count})</span>
+      <span className="sr-only">{fmt(value)} trên 5 điểm, {count} đánh giá</span>
     </span>
   );
 }
 
-/** "từ 1.250.000đ /đêm" with an optional struck-through old price. */
-export function Price({ value, old, unit }: { value: number; old?: number; unit?: string }) {
+const savedKey = (id: string) => `ultravel:saved:${id}`;
+
+/** Heart on the photo: saves the item in this browser. */
+function SaveButton({ id, name }: { id: string; name: string }) {
+  const [saved, setSaved] = useState(false);
+  useEffect(() => {
+    try { setSaved(localStorage.getItem(savedKey(id)) === '1'); } catch {} // eslint-disable-line react-hooks/set-state-in-effect -- read browser storage once after mount
+  }, [id]);
+  const toggle = () => {
+    const next = !saved;
+    setSaved(next);
+    try { if (next) localStorage.setItem(savedKey(id), '1'); else localStorage.removeItem(savedKey(id)); } catch {}
+  };
   return (
-    <p className="price">
-      <span className="price-from">từ</span>
-      {old && <s className="price-old">{vnd(old)}</s>}
-      <b>{vnd(value)}</b>
-      {unit && <span className="price-unit">/{unit}</span>}
-    </p>
+    <button type="button" onClick={toggle} aria-pressed={saved} aria-label={`Lưu ${name}`} className={`tcard-save ${saved ? 'is-on' : ''}`}>
+      <Heart size={17} weight={saved ? 'fill' : 'bold'} aria-hidden="true" />
+    </button>
   );
 }
 
-/** Photo-on-top card shell used by hotels, tours and places. */
-function Card({ href, photo, alt, badge, children }: { href: string; photo: string; alt: string; badge?: string; children: ReactNode }) {
+type CardProps = {
+  id: string;
+  href: string;
+  photo: string;
+  name: string;
+  badge?: string;
+  rating: number;
+  reviews: number;
+  price: ReactNode;
+  meta: { icon: ReactNode; text: string }[];
+};
+
+/**
+ * Listing card: rounded photo (badge, save heart), then straight on the page a rating / price line,
+ * a hairline, the title and an icon row. The photo and the title both open the item.
+ */
+function Card({ id, href, photo, name, badge, rating, reviews, price, meta }: CardProps) {
   return (
-    <Link href={href} className="pcard group">
-      <div className="pcard-img">
-        <Image src={photo} alt={alt} fill sizes="(max-width: 639px) 85vw, (max-width: 1023px) 45vw, 22vw" className="object-cover" />
-        {badge && <span className="pcard-badge">{badge}</span>}
+    <article className="tcard">
+      <div className="tcard-media">
+        <Link href={href} className="tcard-img" tabIndex={-1} aria-hidden="true">
+          <Image src={photo} alt="" fill sizes="(max-width: 639px) 80vw, (max-width: 1023px) 45vw, 24vw" />
+        </Link>
+        {badge && <span className="tcard-badge">{badge}</span>}
+        <SaveButton id={id} name={name} />
       </div>
-      <div className="pcard-body">{children}</div>
-    </Link>
+      <div className="tcard-row">
+        <Stars value={rating} count={reviews} />
+        <span className="tcard-price">{price}</span>
+      </div>
+      <h3 className="tcard-title"><Link href={href}>{name}</Link></h3>
+      <ul className="tcard-meta">
+        {meta.map(m => <li key={m.text}>{m.icon}{m.text}</li>)}
+      </ul>
+    </article>
   );
 }
+
+/** "từ 1.250.000đ /đêm". A discount shows as the photo badge; the old price is kept for screen readers. */
+function Price({ value, old, unit }: { value: number; old?: number; unit: string }) {
+  return (
+    <>
+      <span className="tcard-k">từ</span>
+      {old && <span className="sr-only">giá cũ {vnd(old)}, nay</span>}
+      <b>{vnd(value)}</b><span className="tcard-k">/{unit}</span>
+    </>
+  );
+}
+
+const ic = { size: 15, 'aria-hidden': true } as const;
 
 /** `base`: the listing the card opens under (hotels by default, resorts pass ROUTES.resorts). */
 export function HotelCard({ h, base = ROUTES.hotels }: { h: Hotel; base?: string }) {
   return (
-    <Card href={`${base}/${h.slug}`} photo={h.photo} alt={h.name} badge={h.badge}>
-      <p className="pcard-meta"><span>{h.kind} · {'★'.repeat(h.stars)}</span><Rating value={h.rating} count={h.reviews} /></p>
-      <h3 className="pcard-title">{h.name}</h3>
-      <p className="pcard-sub">{h.area}</p>
-      <Price value={h.price} old={h.oldPrice} unit="đêm" />
-    </Card>
+    <Card
+      id={`stay:${h.slug}`} href={`${base}/${h.slug}`} photo={h.photo} name={h.name} badge={h.badge} rating={h.rating} reviews={h.reviews}
+      price={<Price value={h.price} old={h.oldPrice} unit="đêm" />}
+      meta={[{ icon: <MapPin {...ic} />, text: h.area }, { icon: <Buildings {...ic} />, text: `${h.kind} ${h.stars} sao` }]}
+    />
   );
 }
 
 export function TourCard({ t }: { t: TourItem }) {
   return (
-    <Card href={`${ROUTES.tours}/${t.slug}`} photo={t.photo} alt={t.title} badge={t.badge}>
-      <p className="pcard-meta"><span>{t.duration} · {t.area}</span><Rating value={t.rating} count={t.reviews} /></p>
-      <h3 className="pcard-title">{t.title}</h3>
-      <p className="pcard-sub">{t.group}</p>
-      <Price value={t.price} old={t.oldPrice} unit="khách" />
-    </Card>
+    <Card
+      id={`tour:${t.slug}`} href={`${ROUTES.tours}/${t.slug}`} photo={t.photo} name={t.title} badge={t.badge} rating={t.rating} reviews={t.reviews}
+      price={<Price value={t.price} old={t.oldPrice} unit="khách" />}
+      meta={[{ icon: <MapPin {...ic} />, text: t.area }, { icon: <Clock {...ic} />, text: t.duration }, { icon: <Users {...ic} />, text: t.group }]}
+    />
   );
 }
 
 export function EateryCard({ e, href }: { e: Eatery; href: string }) {
   return (
-    <Card href={href} photo={e.photo} alt={e.name}>
-      <p className="pcard-meta"><span>{e.kind} · {e.area}</span><Rating value={e.rating} count={e.reviews} /></p>
-      <h3 className="pcard-title">{e.name}</h3>
-      <p className="pcard-sub">Mở {e.open}</p>
-      <p className="price"><span className="price-from">khoảng</span><b>{e.price}</b><span className="price-unit">/người</span></p>
-    </Card>
+    <Card
+      id={`food:${e.slug}`} href={href} photo={e.photo} name={e.name} rating={e.rating} reviews={e.reviews}
+      price={<><span className="tcard-k">khoảng</span><b>{e.price}</b><span className="tcard-k">/người</span></>}
+      meta={[{ icon: <MapPin {...ic} />, text: e.area }, { icon: <Clock {...ic} />, text: e.open }, { icon: <ForkKnife {...ic} />, text: e.kind }]}
+    />
   );
 }

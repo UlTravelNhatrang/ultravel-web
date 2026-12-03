@@ -4,22 +4,31 @@ import { TOP_DESTINATIONS } from '@/content/catalog';
 import { ROUTES } from '@/lib/routes';
 import { HomeHead } from './HomeHead';
 
-/** Six destinations in a bento grid: the first one large, counts of guides, hotels and tours on each. */
+// Mosaic slots, in order: tall, two stacked, wide, two stacked. Wider slots get bigger images.
+const SIZES = ['(max-width: 1023px) 50vw, 20vw', '(max-width: 1023px) 50vw, 20vw', '(max-width: 1023px) 50vw, 20vw', '(max-width: 1023px) 50vw, 40vw', '(max-width: 1023px) 50vw, 20vw', '(max-width: 1023px) 50vw, 20vw'];
+
+// The first destination (the home city) takes the wide centre slot.
+const SLOT_ORDER = [1, 2, 3, 0, 4, 5];
+
+/** Six destinations in an edge-to-edge photo mosaic, name and region centred at the bottom of each. */
 export function TopDestinations() {
   return (
-    <section className="wrap hsec" aria-labelledby="dest-t">
-      <HomeHead id="dest-t" eyebrow="Điểm đến" title={<>Nơi thổ địa <em className="it">biết rõ nhất</em></>} link={{ href: ROUTES.places, label: 'Tất cả điểm đến' }} />
-      <div className="dgrid">
-        {TOP_DESTINATIONS.map((d, i) => (
-          <Link key={d.name} href={`${ROUTES.places}?q=${encodeURIComponent(d.name)}`} className="dcard">
-            <Image src={d.photo} alt="" fill sizes={i === 0 ? '(max-width: 1023px) 50vw, 50vw' : '(max-width: 1023px) 50vw, 25vw'} />
-            <div className="dcard-body">
-              <p className="dcard-region">{d.region}</p>
-              <h3 className="dcard-name">{d.name}</h3>
-              <p className="dcard-counts"><span><b>{d.posts}</b> bài</span><span><b>{d.hotels}</b> khách sạn</span><span><b>{d.tours}</b> tour</span></p>
-            </div>
-          </Link>
-        ))}
+    <section className="hsec" aria-labelledby="dest-t">
+      <div className="wrap">
+        <HomeHead id="dest-t" eyebrow="Điểm đến" title={<>Nơi thổ địa <em className="it">biết rõ nhất</em></>} link={{ href: ROUTES.places, label: 'Tất cả điểm đến' }} />
+      </div>
+      <div className="dwrap">
+        <div className="dgrid">
+          {SLOT_ORDER.map(k => TOP_DESTINATIONS[k]).filter(Boolean).map((d, i) => (
+            <Link key={d.name} href={`${ROUTES.places}?q=${encodeURIComponent(d.name)}`} className="dcard">
+              <Image src={d.photo} alt="" fill sizes={SIZES[i]} />
+              <div className="dcard-body">
+                <h3 className="dcard-name">{d.name}</h3>
+                <p className="dcard-region">{d.region} · {d.posts} bài viết</p>
+              </div>
+            </Link>
+          ))}
+        </div>
       </div>
     </section>
   );

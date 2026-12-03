@@ -9,7 +9,9 @@
 @import '../styles/post.css';
 @import '../styles/b2b.css';
 @import '../styles/home.css';
+@import '../styles/blog.css';
 @import '../styles/notfound.css';
+@import '../styles/outline.css';
 @import '../styles/motion.css';
 
 @tailwind base;

@@ -1,5 +1,6 @@
 'use client';
 
+import Link from 'next/link';
 import { useState } from 'react';
 import { EateryCard, HotelCard, TourCard } from '@/components/cards/Cards';
 import { EATERIES, HOTELS, RESORTS, TOURS } from '@/content/catalog';
@@ -29,18 +30,19 @@ export function Recommended() {
 
   return (
     <section className="wrap hsec" aria-labelledby="rec-t">
-      <HomeHead id="rec-t" eyebrow="Booking" title={<>Đã đi thử, <em className="it">đáng để đặt</em></>} link={t.more} />
-      <div className="rtabs mb-6" role="tablist" aria-label="Loại dịch vụ">
+      <HomeHead id="rec-t" eyebrow="Booking" center title={<>Đã đi thử, <em className="it">đáng để đặt</em></>} sub={<>Tour, khách sạn và nhà hàng thổ địa đã trả tiền thật, giá ghi rõ ngày kiểm tra</>} />
+      <div className="rtabs-wrap"><div className="rtabs" role="tablist" aria-label="Loại dịch vụ">
         {TABS.map(x => (
           <button key={x.key} type="button" role="tab" id={`rec-tab-${x.key}`} aria-selected={tab === x.key} aria-controls="rec-panel" onClick={() => setTab(x.key)}>{x.label}</button>
         ))}
-      </div>
+      </div></div>
       <div id="rec-panel" role="tabpanel" aria-labelledby={`rec-tab-${tab}`} className="rgrid">
         {tab === 'tour' && TOURS.slice(0, PER_TAB).map(x => <TourCard key={x.slug} t={x} />)}
         {tab === 'hotel' && HOTELS.slice(0, PER_TAB).map(h => <HotelCard key={h.slug} h={h} />)}
         {tab === 'resort' && RESORTS.slice(0, PER_TAB).map(h => <HotelCard key={h.slug} h={h} base={ROUTES.resorts} />)}
         {tab === 'food' && EATERIES.slice(0, PER_TAB).map(e => <EateryCard key={e.slug} e={e} href={eateryHref(e.slug)} />)}
       </div>
+      <div className="rmore"><Link href={t.more.href} className="rmore-btn">{t.more.label} <span aria-hidden="true">→</span></Link></div>
     </section>
   );
 }

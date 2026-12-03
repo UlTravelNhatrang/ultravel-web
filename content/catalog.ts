@@ -3,24 +3,12 @@ import { PHOTOS } from './photos';
 // Sample catalogue shared by the home page and (later) the hotel, tour and listing pages.
 // Every name, price and rating here is placeholder data: replace with real data before launch.
 
-export type Offer = { code: string; discount: string; title: string; note: string; expires: string };
 export type Hotel = { slug: string; name: string; area: string; kind: string; stars: number; rating: number; reviews: number; price: number; oldPrice?: number; badge?: string; photo: string };
 export type TourItem = { slug: string; title: string; area: string; duration: string; group: string; rating: number; reviews: number; price: number; oldPrice?: number; badge?: string; photo: string };
 export type Eatery = { slug: string; name: string; kind: string; area: string; price: string; rating: number; reviews: number; open: string; photo: string };
 export type TopDestination = { name: string; region: string; photo: string; posts: number; hotels: number; tours: number };
 export type Story = { title: string; category: string; date: string; read: number; excerpt: string; photo: string; href?: string };
 export type Testimonial = { name: string; from: string; trip: string; quote: string };
-
-export const OFFERS: Offer[] = [
-  { code: 'ULTRAVEL15', discount: '-15%', title: 'Vé VinWonders', note: 'Áp dụng vé ngày, mọi độ tuổi', expires: '31.12' },
-  { code: 'NT200', discount: '-200K', title: 'Combo 3N2Đ', note: 'Khách sạn 4 sao + xe sân bay', expires: '31.12' },
-  { code: 'DAO10', discount: '-10%', title: 'Tour 4 đảo', note: 'Cano cao tốc, ăn trưa trên đảo', expires: '15.12' },
-  { code: 'BUN50', discount: '-50K', title: 'Tắm bùn khoáng', note: 'Gói hồ khoáng + massage chân', expires: '20.12' },
-  { code: 'STAY12', discount: '-12%', title: 'Khách sạn Trần Phú', note: 'Từ 2 đêm, view biển', expires: '31.01' },
-  { code: 'CAFE1', discount: '+1', title: 'Ly cà phê đối tác', note: 'Mua 1 tặng 1 tại 12 quán', expires: '30.11' },
-  { code: 'SEA100', discount: '-100K', title: 'Lặn ngắm san hô', note: 'Hòn Mun, có hướng dẫn viên', expires: '15.01' },
-  { code: 'CAR8', discount: '-8%', title: 'Xe đưa đón sân bay', note: 'Cam Ranh ⇄ trung tâm, 4–16 chỗ', expires: '31.12' },
-];
 
 export const HOTELS: Hotel[] = [
   { slug: 'sea-pearl-tran-phu', name: 'Sea Pearl Trần Phú', area: 'Trần Phú, trung tâm', kind: 'Khách sạn', stars: 4, rating: 4.6, reviews: 312, price: 1_250_000, oldPrice: 1_450_000, badge: '-14%', photo: PHOTOS.hub[0] },
@@ -73,6 +61,7 @@ export const TOP_DESTINATIONS: TopDestination[] = [
   { name: 'Phú Quốc', region: 'Kiên Giang', photo: PHOTOS.dest[2], posts: 74, hotels: 41, tours: 18 },
   { name: 'Quy Nhơn', region: 'Bình Định', photo: PHOTOS.dest[3], posts: 41, hotels: 19, tours: 9 },
   { name: 'Đà Nẵng', region: 'Miền Trung', photo: PHOTOS.dest[4], posts: 63, hotels: 35, tours: 24 },
+  { name: 'Hà Nội', region: 'Miền Bắc', photo: PHOTOS.dest[5], posts: 52, hotels: 44, tours: 27 },
 ];
 
 export const STORIES: Story[] = [
