@@ -43,7 +43,7 @@ export function LeadForm() {
           </div>
           <span className="lead-free caption">Miễn phí</span>
         </div>
-        <h3 className="hd text-[1.85rem] leading-[1.05] mt-5">Nhận lịch trình <span className="lead-hl">riêng</span> từtừ&nbsp;Ultravelnbsp;Ultravel</h3>
+        <h3 className="hd text-[1.85rem] leading-[1.05] mt-5">Nhận lịch trình <span className="lead-hl">riêng</span> từ&nbsp;Ultravel</h3>
         <ul className="lead-ul mt-4 space-y-2 text-[14px] text-cloud/80">
           <li>Theo ngân sách và số ngày của bạn</li>
           <li>Quán ăn, giá vé vừa kiểm tra tuần này</li>
