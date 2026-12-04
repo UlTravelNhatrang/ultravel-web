@@ -148,11 +148,12 @@ async function ReviewContent({ params }: Pick<Props, 'params'>) {
             <Faq review={r} />
           </div>
           <aside className="hidden lg:block lg:col-span-4" aria-label="Liên hệ và vị trí">
-            {/* The owner card scrolls away; contact and map stay pinned (together they fit a laptop screen). */}
+            {/* The owner card scrolls away; contact and map stay pinned. The pinned block is capped to the
+                viewport and the map gives up height first, so the contact card's buttons never fall off screen. */}
             <OwnerCard />
-            <div className="sticky grid gap-[var(--card-gap)] mt-[var(--card-gap)]" style={{ top: 'calc(var(--hh) + 20px)' }}>
-              <ContactCard review={r} />
-              <LocationMap review={r} className="aspect-[16/10]" />
+            <div className="sticky flex flex-col gap-[var(--card-gap)] mt-[var(--card-gap)]" style={{ top: 'calc(var(--hh) + 20px)', maxHeight: 'calc(100svh - var(--hh) - 40px)' }}>
+              <div className="shrink-0"><ContactCard review={r} /></div>
+              <LocationMap review={r} className="flex-[0_1_16rem] min-h-36" />
             </div>
           </aside>
         </div>

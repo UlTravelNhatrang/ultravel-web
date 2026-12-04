@@ -35,21 +35,21 @@ export function LeadForm() {
 
   return (
     <form id="leadForm" className="lead" noValidate onSubmit={onSubmit}>
-      <div className="relative p-6">
-        <div className="flex items-center justify-between gap-3">
+      <div className="relative p-5">
+        <div className="lead-top flex items-center justify-between gap-3">
           <div className="flex items-center gap-2.5">
             <span className="lead-faces" aria-hidden="true"><i>H</i><i>M</i><i>L</i></span>
             <span className="caption text-cloud/75 text-[12px] inline-flex items-center gap-1.5"><i className="live text-[#FF8A00]" />Tư vấn đang trực</span>
           </div>
           <span className="lead-free caption">Miễn phí</span>
         </div>
-        <h3 className="hd text-[1.85rem] leading-[1.05] mt-5">Nhận lịch trình <span className="lead-hl">riêng</span> từ&nbsp;Ultravel</h3>
-        <ul className="lead-ul mt-4 space-y-2 text-[14px] text-cloud/80">
+        <h3 className="hd text-[1.5rem] leading-[1.1] mt-4">Nhận lịch trình <span className="lead-hl">riêng</span> từ&nbsp;Ultravel</h3>
+        <ul className="lead-ul mt-3 space-y-1.5 text-[13.5px] text-cloud/80">
           <li>Theo ngân sách và số ngày của bạn</li>
           <li>Quán ăn, giá vé vừa kiểm tra tuần này</li>
           <li>Nhắn qua Zalo, không gọi làm phiền</li>
         </ul>
-        <div className="lead-wave my-5" aria-hidden="true" />
+        <div className="lead-wave my-4" aria-hidden="true" />
 
         <div className="space-y-3">
           {FIELDS.map(f => (
@@ -80,8 +80,8 @@ export function LeadForm() {
           </fieldset>
         </div>
 
-        <button className="lead-cta mt-5"><span>Nhận lịch trình miễn phí</span><span className="arr" aria-hidden="true">→</span></button>
-        <p className="caption text-cloud/75 text-[12px] mt-3 text-center">Không spam. Thông tin chỉ dùng để tư vấn chuyến đi.</p>
+        <button className="lead-cta mt-4"><span>Nhận lịch trình miễn phí</span><span className="arr" aria-hidden="true">→</span></button>
+        <p className="lead-note caption text-cloud/75 text-[12px] mt-3 text-center">Không spam. Thông tin chỉ dùng để tư vấn chuyến đi.</p>
         <p id="lf-ok" className={`${sent ? '' : 'hidden'} lead-ok`} role="status">Đã nhận thông tin. Ultravel sẽ nhắn bạn qua Zalo trong giờ hành chính.</p>
       </div>
     </form>

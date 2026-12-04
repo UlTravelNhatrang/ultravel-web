@@ -113,10 +113,12 @@ async function PostContent({ params }: Pick<Props, 'params'>) {
             <AuthorCard post={p} />
           </article>
 
-          {/* On phones this column follows the article and only the lead form shows (the contents list sits at the top). */}
+          {/* Contents list on top, lead form below, both pinned while reading. The pinned block is capped to the
+              screen: the list scrolls inside itself and the form drops its extras on short screens (styles/post.css),
+              so the form's button always stays visible. On phones only the form shows. */}
           <aside className="lg:col-span-4" aria-label="Mục lục và tư vấn">
-            <div className="lg:sticky grid gap-[var(--card-gap)]" style={{ top: 'calc(var(--hh) + 20px)' }}>
-              <div className="hidden lg:block"><PostToc items={toc} articleId={ARTICLE_ID} /></div>
+            <div className="post-side lg:sticky grid lg:flex lg:flex-col gap-[var(--card-gap)]" style={{ top: 'calc(var(--hh) + 20px)' }}>
+              <div className="post-side-toc hidden lg:flex"><PostToc items={toc} articleId={ARTICLE_ID} /></div>
               <LeadForm />
             </div>
           </aside>

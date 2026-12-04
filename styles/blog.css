@@ -76,7 +76,8 @@
 
 /* Sidebar */
 .bl-side-in{display:grid;gap:32px;text-align:center}
-@media (min-width:1024px){.bl-side-in{position:sticky;top:calc(var(--hh) + 24px)}}
+/* Pinned only when the whole sidebar fits the screen; on shorter laptops it scrolls with the page */
+@media (min-width:1024px) and (min-height:1000px){.bl-side-in{position:sticky;top:calc(var(--hh) + 24px)}}
 .bl-about{display:grid;justify-items:center;gap:12px}
 .bl-about-photo{position:relative;width:150px;aspect-ratio:1;border-radius:99px;overflow:hidden;box-shadow:0 0 0 6px #fff,0 0 0 7px var(--line,rgb(1 44 121/.13))}
 .bl-about-photo img{object-fit:cover}

@@ -42,6 +42,17 @@ export function PostToc({ items, articleId }: { items: TocItem[]; articleId: str
     return () => { cancelAnimationFrame(raf); removeEventListener('scroll', queue); removeEventListener('resize', queue); };
   }, [items, articleId]);
 
+  // When the list is capped and scrolls inside the sidebar, keep the highlighted section in view
+  // (moves only the list, never the page).
+  const listRef = useRef<HTMLOListElement>(null);
+  useEffect(() => {
+    const list = listRef.current, link = list?.querySelector<HTMLElement>('[aria-current="true"]');
+    if (!list || !link || list.scrollHeight <= list.clientHeight) return;
+    const top = link.offsetTop - list.offsetTop, bottom = top + link.offsetHeight;
+    if (top < list.scrollTop) list.scrollTop = top;
+    else if (bottom > list.scrollTop + list.clientHeight) list.scrollTop = bottom - list.clientHeight;
+  }, [active]);
+
   const go = (id: string) => {
     const el = document.getElementById(id);
     if (!el) return;
@@ -59,7 +70,7 @@ export function PostToc({ items, articleId }: { items: TocItem[]; articleId: str
         <span ref={pctRef} className="caption text-ink/70 tabular-nums">Đã đọc 0%</span>
       </div>
       <span className="post-toc-bar" aria-hidden="true"><i ref={barRef} style={{ transform: 'scaleX(0)' }} /></span>
-      <ol className="mt-3">
+      <ol ref={listRef} className="mt-2">
         {items.map((it, i) => (
           <li key={it.id}>
             <a
@@ -68,7 +79,7 @@ export function PostToc({ items, articleId }: { items: TocItem[]; articleId: str
               onClick={e => { e.preventDefault(); go(it.id); }}
             >
               <span className="caption">{pad(i + 1)}</span>
-              {it.label}
+              <span title={it.label}>{it.label}</span>
             </a>
           </li>
         ))}

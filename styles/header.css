@@ -53,3 +53,7 @@
 .mnav-group summary::-webkit-details-marker{display:none}
 .mnav-group[open] summary svg{transform:rotate(180deg)}
 .nd.is-anchored{position:relative}
+
+/* Phone menu lives inside the sticky header: cap it to the screen and let it scroll on its own,
+   otherwise an opened group pushes the last links below the fold where they can never be reached. */
+#mnav{max-height:calc(100svh - 101px);overflow-y:auto;overscroll-behavior:contain}

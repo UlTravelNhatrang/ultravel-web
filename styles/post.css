@@ -30,12 +30,12 @@
 .post-mtoc a .caption{color:rgb(var(--navy))}
 
 /* Desktop contents with reading progress */
-.post-toc{padding:20px}
-.post-toc-bar{display:block;height:4px;margin-top:12px;border-radius:10px;background:rgb(var(--navy)/.08);overflow:hidden}
+.post-toc{padding:16px 16px 12px}
+.post-toc-bar{display:block;height:4px;margin-top:10px;border-radius:10px;background:rgb(var(--navy)/.08);overflow:hidden}
 .post-toc-bar i{display:block;height:100%;border-radius:10px;background:rgb(var(--orange));transform-origin:0 50%;transition:transform .3s var(--ease)}
-.post-toc a{position:relative;display:flex;gap:12px;padding:9px 10px 9px 14px;border-radius:10px;font-size:15px;font-weight:500;line-height:1.35;color:rgb(var(--ink)/.62);transition:color .3s var(--ease),background-color .3s var(--ease)}
+.post-toc a{position:relative;display:flex;gap:10px;padding:6px 10px 6px 14px;border-radius:8px;font-size:14px;font-weight:500;line-height:1.3;color:rgb(var(--ink)/.62);transition:color .3s var(--ease),background-color .3s var(--ease)}
 .post-toc a .caption{flex:none;padding-top:2px;color:rgb(var(--ink)/.35);transition:color .3s var(--ease)}
-.post-toc a::before{content:"";position:absolute;left:0;top:9px;bottom:9px;width:3px;border-radius:3px;background:rgb(var(--orange));scale:1 0;transition:scale .4s var(--ease)}
+.post-toc a::before{content:"";position:absolute;left:0;top:6px;bottom:6px;width:3px;border-radius:3px;background:rgb(var(--orange));scale:1 0;transition:scale .4s var(--ease)}
 .post-toc a:hover{color:rgb(var(--navy));background:rgb(var(--navy)/.04)}
 .post-toc a[aria-current="true"]{color:rgb(var(--navy));font-weight:600;background:rgb(var(--cloud))}
 .post-toc a[aria-current="true"] .caption{color:rgb(var(--navy))}
@@ -125,3 +125,19 @@ ol.post-list li::before{content:counter(pl);position:absolute;left:0;top:.2em;fo
 
 /* Sections take focus from the contents list; the heading already shows where you are. */
 .post-sec:focus{outline:none}
+
+/* Post sidebar: contents list + lead form pinned together, never taller than the screen.
+   The list gives up height first (it scrolls inside itself); on short screens the form drops its extras. */
+@media (min-width:1024px){
+  .post-side{max-height:calc(100svh - var(--hh) - 40px)}
+  .post-side-toc{min-height:0}
+  .post-side-toc .post-toc{display:flex;flex-direction:column;width:100%;min-height:0}
+  .post-side-toc .post-toc ol{min-height:5.5rem;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none}
+  .post-side-toc .post-toc ol::-webkit-scrollbar{display:none}
+  /* One line per entry in the pinned list; the full title shows on hover */
+  .post-side-toc .post-toc a>span:last-child{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .post-side .lead{flex:none}
+}
+@media (min-width:1024px) and (max-height:980px){.post-side :is(.lead-ul,.lead-wave,.lead-note){display:none}}
+@media (min-width:1024px) and (max-height:840px){.post-side :is(.lead-top,#lf-dest){display:none}.post-side .lead h3{margin-top:4px}}
+@media (min-width:1024px) and (max-height:740px){.post-side .lead>div{padding:16px}.post-side .lead h3{font-size:1.25rem}.post-side .lead-cta{margin-top:12px}}
