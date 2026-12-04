@@ -19,7 +19,7 @@ export function BookingListing({ type, count, children }: { type: BookingKey; co
           ))}
         </nav>
       </section>
-      <section className="max-w-[1440px] mx-auto px-4 md:px-6 mt-8 mb-24 md:mb-32" aria-label={t.label}>
+      <section className="max-w-[1440px] mx-auto px-4 md:px-6 mt-6 mb-14 md:mb-20" aria-label={t.label}>
         <p className="caption text-ink/70 mb-4">{count} {t.label.toLowerCase()} đã được đi thử</p>
         <div className="grid gap-[14px] grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">{children}</div>
       </section>

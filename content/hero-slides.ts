@@ -37,7 +37,7 @@ export const HERO_SLIDES: HeroSlide[] = [
     image: PHOTOS.dest[2],
     alt: 'Bãi biển Phú Quốc',
     title: 'Phú Quốc biển xanh, giá đã kiểm tra',
-    sub: 'Resort, tour cano và hải sản: thổ địa so giá giúp bạn trước khi đặt.',
+    sub: 'Resort, tour cano và hải sản: Ultravel so giá giúp bạn trước khi đặt.',
     cta: { label: 'Đặt tour & resort', href: '/tour' },
   },
 ];

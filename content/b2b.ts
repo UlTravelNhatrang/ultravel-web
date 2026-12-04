@@ -63,7 +63,7 @@ export const B2B_FAQ: FaqItem[] = [
   { q: 'Bao lâu thì thấy kết quả?', a: 'Google Maps thường có tín hiệu sau 4 đến 8 tuần. SEO cần 3 đến 6 tháng để ổn định.' },
   { q: 'Có cam kết thứ hạng không?', a: 'Không. Thứ hạng do Google quyết định. Chúng tôi cam kết quy trình, khối lượng công việc và báo cáo minh bạch mỗi tháng.' },
   { q: 'Có phải ký hợp đồng dài hạn?', a: 'Gói tháng tối thiểu 3 tháng. Website, ấn phẩm và OTA tính trọn gói theo hạng mục.' },
-  { q: 'Bài review trên Ultravel có bị “tô hồng” không?', a: 'Không. Điểm chấm vẫn do thổ địa đi thực tế. Gói dịch vụ không mua được điểm số, chỉ giúp quán được thấy nhiều hơn.' },
+  { q: 'Bài review trên Ultravel có bị “tô hồng” không?', a: 'Không. Điểm chấm vẫn do người viết đi thực tế. Gói dịch vụ không mua được điểm số, chỉ giúp quán được thấy nhiều hơn.' },
   { q: 'Ultravel có hỗ trợ ngoài Nha Trang?', a: 'Hiện tập trung Nha Trang – Khánh Hòa. Dự án ở tỉnh khác có thể nhận theo từng trường hợp.' },
 ];
 

@@ -18,9 +18,9 @@ export type BlogItem = {
 };
 
 const PLANNED_EXTRA: BlogItem[] = [
-  { title: 'Hòn Mun mùa nào nước trong nhất?', category: 'Điểm đến', date: '03.11.2026', author: 'Thổ địa Ultravel', excerpt: 'Tháng đẹp để lặn ngắm san hô, chọn tour nhóm nhỏ và những thứ nên mang theo.', photo: PHOTOS.place3[2] },
-  { title: 'Một ngày ở Hòn Tằm: đi gì, ăn gì', category: 'Điểm đến', date: '01.11.2026', author: 'Thổ địa Ultravel', excerpt: 'Cano, giá vé, bãi tắm yên tĩnh và chỗ ăn trưa không bị chặt chém.', photo: PHOTOS.place3[1] },
-  { title: 'Chợ Đầm: mua quà gì, trả giá thế nào', category: 'Mẹo', date: '28.10.2026', author: 'Thổ địa Ultravel', excerpt: 'Nem chua, mực một nắng, yến: hỏi giá ở mấy sạp và cách nhận ra hàng thật.', photo: PHOTOS.social[0] },
+  { title: 'Hòn Mun mùa nào nước trong nhất?', category: 'Điểm đến', date: '03.11.2026', author: 'Ultravel', excerpt: 'Tháng đẹp để lặn ngắm san hô, chọn tour nhóm nhỏ và những thứ nên mang theo.', photo: PHOTOS.place3[2] },
+  { title: 'Một ngày ở Hòn Tằm: đi gì, ăn gì', category: 'Điểm đến', date: '01.11.2026', author: 'Ultravel', excerpt: 'Cano, giá vé, bãi tắm yên tĩnh và chỗ ăn trưa không bị chặt chém.', photo: PHOTOS.place3[1] },
+  { title: 'Chợ Đầm: mua quà gì, trả giá thế nào', category: 'Mẹo', date: '28.10.2026', author: 'Ultravel', excerpt: 'Nem chua, mực một nắng, yến: hỏi giá ở mấy sạp và cách nhận ra hàng thật.', photo: PHOTOS.social[0] },
 ];
 
 const published: BlogItem[] = POSTS.map(p => ({
@@ -35,7 +35,7 @@ const published: BlogItem[] = POSTS.map(p => ({
 
 const planned: BlogItem[] = [
   ...STORIES.filter(s => !POSTS.some(p => p.title === s.title)).map(s => ({
-    title: s.title, category: s.category, date: s.date, author: 'Thổ địa Ultravel', excerpt: s.excerpt, photo: s.photo,
+    title: s.title, category: s.category, date: s.date, author: 'Ultravel', excerpt: s.excerpt, photo: s.photo,
   })),
   ...PLANNED_EXTRA,
 ];
@@ -53,9 +53,9 @@ export const BLOG_BANNER = { photo: PHOTOS.hub[2], title: 'Cẩm nang Ultravel',
 
 export const BLOG_ABOUT = {
   photo: PHOTOS.dest[0],
-  title: 'Thổ địa & người viết',
+  title: 'Người viết Ultravel',
   text: 'Người địa phương đi thử từng quán, từng tour, tự trả tiền và ghi rõ ngày kiểm tra giá trước khi viết.',
 };
 
-/** Square photo grid in the sidebar ("Ảnh từ thổ địa"). Placeholders. */
+/** Square photo grid in the sidebar ("Ảnh từ chuyến đi"). Placeholders. */
 export const BLOG_GALLERY = [PHOTOS.food[0], PHOTOS.place2[3], PHOTOS.tour[3], PHOTOS.place1[3], PHOTOS.place3[0], PHOTOS.food[5], PHOTOS.hub[0], PHOTOS.dest[1], PHOTOS.place2[2]];

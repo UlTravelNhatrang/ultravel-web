@@ -135,7 +135,7 @@ async function ReviewContent({ params }: Pick<Props, 'params'>) {
         <PlaceHero review={r} />
         <Gallery photos={r.photos} total={r.photoCount} />
 
-        <div className="max-w-[1440px] mx-auto px-4 md:px-6 mt-10 grid lg:grid-cols-12 gap-10 lg:gap-12">
+        <div className="max-w-[1440px] mx-auto px-4 md:px-6 mt-8 grid lg:grid-cols-12 gap-8 lg:gap-10">
           <div className="lg:col-span-8 min-w-0">
             <SectionNav sections={SECTIONS} />
             {/* On phones the contact card comes first; on desktop it lives in the sticky sidebar. */}
@@ -158,8 +158,8 @@ async function ReviewContent({ params }: Pick<Props, 'params'>) {
         </div>
 
         <SimilarPlaces review={r} />
-        <div className="lg:hidden max-w-[1440px] mx-auto px-4 md:px-6 mt-10"><OwnerCard /></div>
-        <div className="max-w-[1440px] mx-auto px-4 md:px-6 mt-10 mb-24 md:mb-32">
+        <div className="lg:hidden max-w-[1440px] mx-auto px-4 md:px-6 mt-8"><OwnerCard /></div>
+        <div className="max-w-[1440px] mx-auto px-4 md:px-6 mt-8 mb-14 md:mb-20">
           <Link href="/" className="bx px-5 py-3 caption text-[12px] font-semibold">← Về trang chủ</Link>
         </div>
         {/* Kept at the end: Next scrolls to a new page's first element, and a <script> has no position. */}

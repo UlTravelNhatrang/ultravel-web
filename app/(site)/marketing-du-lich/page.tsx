@@ -85,14 +85,14 @@ export default function B2BPage() {
               <aside className="lg:col-span-4 b2b-promise">
                 <p className="caption text-[#FF8A00]">Cam kết của Ultravel</p>
                 <p className=" font-extrabold text-2xl leading-tight tracking-[-0.02em] mt-3">Gói dịch vụ không mua được điểm chấm.</p>
-                <p className="text-cloud/75 mt-3 leading-relaxed">Review vẫn do thổ địa đi thực tế và tự trả tiền. Đối tác được thấy nhiều hơn, không được chấm cao hơn.</p>
+                <p className="text-cloud/75 mt-3 leading-relaxed">Review vẫn do người viết đi thực tế và tự trả tiền. Đối tác được thấy nhiều hơn, không được chấm cao hơn.</p>
               </aside>
             </div>
           </B2BSection>
         </div>
 
         <section id="lien-he" className="b2b-lead rv-sec" aria-labelledby="lien-he-t">
-          <div className="max-w-[1440px] mx-auto px-4 md:px-6 grid lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+          <div className="max-w-[1440px] mx-auto px-4 md:px-6 grid lg:grid-cols-12 gap-8 lg:gap-10 items-start">
             <div className="lg:col-span-5 lg:sticky" style={{ top: 'calc(var(--hh) + 90px)' }}>
               <p className="caption text-[#FF8A00]">Nhận audit</p>
               <h2 id="lien-he-t" className="mega text-h2 mt-4">Audit miễn phí trong 24 giờ<span className="text-[#FF8A00]">.</span></h2>

@@ -13,11 +13,8 @@
 #dnav .nl:hover,#dnav .nl.on{color:rgb(var(--navy))}
 .nav-blob{position:absolute;left:0;top:6px;bottom:6px;width:0;border-radius:10px;background:rgb(var(--cloud));opacity:0;
   box-shadow:inset 0 -2px 0 rgb(var(--orange));transition:transform .4s var(--ease),width .4s var(--ease),opacity .3s}
-.search-pill,.burger-pill{height:42px;display:inline-flex;align-items:center;gap:.55rem;padding:0 .8rem;border-radius:10px;background:#fff;box-shadow:inset 0 0 0 1px rgb(var(--navy)/.12);font-size:13px;color:rgb(var(--navy))}
-.search-pill{min-width:42px;justify-content:center;flex-shrink:0;white-space:nowrap}
-@media (min-width:1536px){.search-pill{padding:0 .5rem 0 1rem;gap:.6rem}}
-.search-pill:hover,.burger-pill:hover{box-shadow:inset 0 0 0 1px rgb(var(--navy)/.4)}
-.search-pill kbd{place-items:center;width:20px;height:20px;border-radius:6px;font:500 12px var(--font-sans),sans-serif;background:rgb(var(--navy)/.07)}
+.burger-pill{height:42px;display:inline-flex;align-items:center;gap:.55rem;padding:0 .8rem;border-radius:10px;background:#fff;box-shadow:inset 0 0 0 1px rgb(var(--navy)/.12);font-size:13px;color:rgb(var(--navy))}
+.burger-pill:hover{box-shadow:inset 0 0 0 1px rgb(var(--navy)/.4)}
 .burger-pill{padding:0 1rem;font-size:14px;font-weight:600}
 #mnav{background:#fff}
 @media (prefers-reduced-motion: reduce){.live::after{animation:none!important}}

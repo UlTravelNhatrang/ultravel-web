@@ -43,11 +43,11 @@
 .svc-combo strong{color:rgb(var(--navy));font-weight:700}
 .svc-combo .svc-arr{opacity:1;translate:0 0;color:rgb(var(--navy))}
 .svc-combo:hover{border-color:rgb(var(--navy)/.4);background:#fff}
-.svc-show{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:27rem;border-radius:var(--r);overflow:hidden;background:rgb(var(--navy));color:#fff;isolation:isolate}
+.svc-show{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:21rem;border-radius:var(--r);overflow:hidden;background:rgb(var(--navy));color:#fff;isolation:isolate}
 @media (max-width:639px){.svc-fit{display:none}.svc-row{grid-template-columns:2.8rem 1fr 1.25rem}.svc-more{padding-left:14px}.svc-combo{grid-template-columns:2.8rem 1fr 1.25rem}}
 @media (min-width:1024px){
   .svc-more{display:none!important}
-  .svc-show{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:27rem;border-radius:var(--r);overflow:hidden;background:rgb(var(--navy));color:rgb(var(--cloud));isolation:isolate;box-shadow:0 40px 70px -40px rgb(7 50 125/.7)}
+  .svc-show{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:21rem;border-radius:var(--r);overflow:hidden;background:rgb(var(--navy));color:rgb(var(--cloud));isolation:isolate;box-shadow:0 40px 70px -40px rgb(7 50 125/.7)}
   .svc-show::after{content:"";position:absolute;inset:45% 0 0;z-index:-1;background:linear-gradient(180deg,transparent,rgb(7 50 125/.9) 55%)}
   .svc-img{z-index:-2;object-fit:cover;opacity:0;scale:1.06;transition:opacity .6s var(--ease),scale 1.2s var(--ease)}
   .svc-img.is-on{opacity:1;scale:1}
@@ -98,8 +98,8 @@
 @media (min-width:768px){.b2b-plan.is-hot{translate:0 -10px}}
 
 /* Lead section and audit form */
-.b2b-lead{margin-top:5rem;padding:4.5rem 0;color:#fff;background:rgb(var(--navy));border-radius:16px 16px 0 0}
-@media (min-width:768px){.b2b-lead{margin-top:7rem;padding:6rem 0;border-radius:16px 16px 0 0}}
+.b2b-lead{margin-top:3rem;padding:3rem 0;color:#fff;background:rgb(var(--navy));border-radius:16px 16px 0 0}
+@media (min-width:768px){.b2b-lead{margin-top:4rem;padding:3.5rem 0;border-radius:16px 16px 0 0}}
 /* Audit form: quiet hotel-booking style on deep sea glass. Hairline fields, fine checkboxes, one solid button. */
 .hz{position:relative;padding:30px 22px;border-radius:16px;color:#fff;background:rgb(255 255 255/.06);box-shadow:inset 0 0 0 1px rgb(255 255 255/.14)}
 @media (min-width:768px){.hz{padding:44px 48px}}

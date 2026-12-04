@@ -54,7 +54,7 @@ function LostMap() {
 export function NotFoundView() {
   return (
     <main id="main" className="overflow-x-clip w-full max-w-full">
-      <section className="max-w-[1440px] mx-auto px-4 md:px-6 pt-8 md:pt-12 pb-24 md:pb-32 grid lg:grid-cols-12 gap-10 lg:gap-14 items-center" aria-labelledby="nf-title">
+      <section className="max-w-[1440px] mx-auto px-4 md:px-6 pt-6 md:pt-10 pb-14 md:pb-20 grid lg:grid-cols-12 gap-8 lg:gap-10 items-center" aria-labelledby="nf-title">
         <div className="lg:col-span-6 lg:order-2">
           <div className="nf-card">
             <p className="nf-code" aria-label="Lỗi 404">
@@ -72,7 +72,7 @@ export function NotFoundView() {
           <h1 id="nf-title" className="mega text-h1 mt-4">
             <span className="hero-line"><span>Lạc đường rồi<span className="text-orange">.</span></span></span>
           </h1>
-          <p className="hero-fade text-[1.1rem] leading-relaxed text-ink/80 mt-5 max-w-[48ch]">Trang này đã đổi địa chỉ, chưa được viết, hoặc đi ra đảo chưa về. Thổ địa chỉ đường quay lại nhé.</p>
+          <p className="hero-fade text-[1.1rem] leading-relaxed text-ink/80 mt-5 max-w-[48ch]">Trang này đã đổi địa chỉ, chưa được viết, hoặc đi ra đảo chưa về. Để Ultravel chỉ đường quay lại nhé.</p>
           <div className="hero-fade flex flex-wrap gap-3 mt-8">
             <Link href="/" className="ct-primary pr-1.5"><span>Về trang chủ</span><span className="ct-primary-arr" aria-hidden="true"><ArrowRight size={14} weight="bold" /></span></Link>
             <Link href={ROUTES.guides} className="ct-secondary px-5">Đọc cẩm nang</Link>

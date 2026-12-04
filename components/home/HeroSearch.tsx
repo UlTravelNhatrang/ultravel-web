@@ -32,11 +32,11 @@ export function HeroSearch() {
       {/* Decoration: coconut-tree cut-out (public/assets/coconut-tree.webp), wide screens only */}
       <Image src="/assets/coconut-tree.webp" alt="" width={750} height={435} sizes="480px" className="hs-palm" aria-hidden="true" />
       <div className="hs-side">
-        <p className="hs-side-t">Thổ địa đang trực</p>
+        <p className="hs-side-t">Tư vấn đang trực</p>
         <p className="hs-side-s">Hỏi đường, hỏi giá trước khi đi</p>
         <div className="hs-faces">
           <span aria-hidden="true">H</span><span aria-hidden="true">M</span><span aria-hidden="true">L</span>
-          <Link href={ROUTES.contact} className="hs-plus" aria-label="Liên hệ thổ địa"><Plus size={18} weight="bold" /></Link>
+          <Link href={ROUTES.contact} className="hs-plus" aria-label="Liên hệ tư vấn"><Plus size={18} weight="bold" /></Link>
         </div>
       </div>
 

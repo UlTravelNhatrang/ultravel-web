@@ -5,8 +5,8 @@ import { BLOG_ITEMS } from '@/content/blog';
 import { ROUTES } from '@/lib/routes';
 import { absUrl, breadcrumbLd } from '@/lib/site';
 
-const TITLE = 'Cẩm nang du lịch từ thổ địa | Ultravel';
-const DESCRIPTION = 'Lịch trình, chi phí, di chuyển và mẹo thực tế cho chuyến đi. Thổ địa Ultravel đi thử và ghi rõ ngày cập nhật.';
+const TITLE = 'Cẩm nang du lịch thực tế | Ultravel';
+const DESCRIPTION = 'Lịch trình, chi phí, di chuyển và mẹo thực tế cho chuyến đi. Đội ngũ Ultravel đi thử và ghi rõ ngày cập nhật.';
 
 export const metadata: Metadata = {
   title: TITLE,

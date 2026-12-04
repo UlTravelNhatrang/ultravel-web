@@ -4,7 +4,7 @@ import type { ReactNode } from 'react';
 /** Standard page section: centred 1440px column with the shared top spacing. */
 export function Section({ id, labelledBy, className = '', children }: { id?: string; labelledBy?: string; className?: string; children: ReactNode }) {
   return (
-    <section id={id} aria-labelledby={labelledBy} className={`max-w-[1440px] mx-auto px-4 md:px-6 pt-20 md:pt-28 ${className}`}>
+    <section id={id} aria-labelledby={labelledBy} className={`max-w-[1440px] mx-auto px-4 md:px-6 pt-12 md:pt-16 ${className}`}>
       {children}
     </section>
   );
@@ -35,7 +35,7 @@ export function AsideLink({ href, label, children }: { href: string; label?: str
 }
 
 /** Big section heading that ends in the brand-orange full stop. */
-export function SectionTitle({ id, className = 'mt-6 mb-8', children }: { id: string; className?: string; children: ReactNode }) {
+export function SectionTitle({ id, className = 'mt-4 mb-6', children }: { id: string; className?: string; children: ReactNode }) {
   return (
     <h2 id={id} className={`hd text-h2 ${className}`}>
       {children}

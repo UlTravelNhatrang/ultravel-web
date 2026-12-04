@@ -2,14 +2,14 @@
 
 import Image from 'next/image';
 import Link from 'next/link';
-import { usePathname, useRouter } from 'next/navigation';
+import { usePathname } from 'next/navigation';
 import { Suspense, useEffect, useRef, useState } from 'react';
 import { BookOpenText, CaretDown, ChatCircleDots, Handshake, Megaphone, SuitcaseRolling, type Icon } from '@phosphor-icons/react';
 import { REGIONS, destinationPath } from '@/content/destinations';
 import { BOOKING_TYPES } from '@/lib/booking';
 import { msToVietnamMidnight, todayLabel } from '@/lib/format';
 import { specialDay } from '@/content/special-days';
-import { placeBlob, smoothTo } from '@/lib/motion';
+import { placeBlob } from '@/lib/motion';
 import { SONG_XANH_CAFE } from '@/content/reviews/song-xanh-cafe';
 import { reviewPath } from '@/lib/reviews';
 import { postPath } from '@/lib/posts';
@@ -50,13 +50,6 @@ function BookingMenu() {
   );
 }
 
-/** Focus the hero search after gliding to the top (homepage); elsewhere, go home to search. */
-function openSearch(goHome: () => void) {
-  if (!document.getElementById('q')) { goHome(); return; }
-  smoothTo(0);
-  setTimeout(() => document.getElementById('q')?.focus({ preventScroll: true }), 350);
-}
-
 const TEMPLATES = [
   { href: '/', label: '1. Trang chủ' },
   { href: reviewPath(SONG_XANH_CAFE), label: '2. Review chi tiết' },
@@ -77,8 +70,6 @@ function CurrentTemplateLinks() {
 
 export function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
-  const router = useRouter();
-  const search = () => openSearch(() => router.push('/#q'));
   const headerRef = useRef<HTMLElement>(null);
   const navRef = useRef<HTMLElement>(null);
   const blobRef = useRef<HTMLSpanElement>(null);
@@ -126,19 +117,6 @@ export function Header() {
     };
   }, []);
 
-  // "/" jumps to search, like most search-first sites.
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
-      const t = e.target as HTMLElement;
-      if (e.key === '/' && !t.closest('input,textarea,select,[contenteditable]')) {
-        e.preventDefault();
-        openSearch(() => router.push('/#q'));
-      }
-    };
-    addEventListener('keydown', onKey);
-    return () => removeEventListener('keydown', onKey);
-  }, [router]);
-
   return (
     <header ref={headerRef} className="sticky top-0 z-40 bg-cloud/75 backdrop-blur-xl border-b border-navy" style={{ top: 'env(safe-area-inset-top,0px)' }}>
       {/* Telemetry strip */}
@@ -182,10 +160,6 @@ export function Header() {
         </nav>
 
         <div className="ml-auto xl:ml-0 flex items-center gap-2 shrink-0">
-          <button type="button" onClick={search} className="search-pill" aria-label="Tìm kiếm (phím /)">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" /><path d="M15.5 15.5 21 21" /></svg>
-            <span className="hidden 2xl:inline">Tìm kiếm</span><kbd className="hidden 2xl:grid">/</kbd>
-          </button>
           <Link href={ROUTES.b2bContact} className="contact-btn hidden sm:inline-flex">
             <span className="contact-btn-ico" aria-hidden="true"><ChatCircleDots size={18} weight="fill" /><i className="contact-btn-dot" /></span>
             <span className="contact-btn-txt"><b>Liên hệ</b><small>Phản hồi trong 15 phút</small></span>

@@ -104,7 +104,7 @@ export const TOP_DESTINATIONS: TopDestination[] = [
 
 export const STORIES: Story[] = [
   { title: 'Lịch trình Nha Trang 3 ngày 2 đêm tự túc cho lần đầu', category: 'Lịch trình', date: '12.11.2026', read: 8, excerpt: 'Ba ngày đủ để tắm biển, ra đảo, ăn hải sản và ngắm thành phố từ trên cao mà không phải chạy sô.', photo: PHOTOS.feed[0] },
-  { title: 'Ăn gì ở Nha Trang: 15 món nên thử', category: 'Ẩm thực', date: '10.11.2026', read: 6, excerpt: 'Từ bún sứa, nem nướng Ninh Hòa đến bánh căn: thổ địa chỉ quán và giá đã kiểm tra.', photo: PHOTOS.feed[1] },
+  { title: 'Ăn gì ở Nha Trang: 15 món nên thử', category: 'Ẩm thực', date: '10.11.2026', read: 6, excerpt: 'Từ bún sứa, nem nướng Ninh Hòa đến bánh căn: quán và giá đã kiểm tra.', photo: PHOTOS.feed[1] },
   { title: 'Di chuyển từ sân bay Cam Ranh vào trung tâm', category: 'Mẹo', date: '09.11.2026', read: 4, excerpt: 'Taxi, xe buýt, shuttle: giá thực tế và nên chọn gì theo giờ bay.', photo: PHOTOS.hub[3] },
   { title: 'Kinh nghiệm đi Đà Lạt 4N3Đ mùa khô', category: 'Lịch trình', date: '08.11.2026', read: 7, excerpt: 'Lịch trình nhẹ nhàng, chỗ ở theo ngân sách và những điểm nên tránh cuối tuần.', photo: PHOTOS.feed[2] },
   { title: 'So sánh giá vé VinWonders: quầy, đại lý và combo', category: 'Mẹo', date: '05.11.2026', read: 3, excerpt: 'So sánh giá vé tại quầy, đại lý và combo kèm xe đưa đón.', photo: PHOTOS.feed[3] },
@@ -112,7 +112,7 @@ export const STORIES: Story[] = [
 
 export const TESTIMONIALS: Testimonial[] = [
   { name: 'Thu Hà', from: 'Hà Nội', trip: 'Lịch trình 3N2Đ', quote: 'Lịch trình chi tiết đến từng giờ, giá ghi đúng như ngoài thực tế. Cả nhà đi theo mà không bị hớ món nào.' },
-  { name: 'Minh Khang', from: 'TP.HCM', trip: 'Tour 4 đảo', quote: 'Đặt tour qua Zalo, thổ địa trả lời trong 10 phút và gợi ý tránh giờ đông. Cano đúng giờ, bữa trưa ngon.' },
+  { name: 'Minh Khang', from: 'TP.HCM', trip: 'Tour 4 đảo', quote: 'Đặt tour qua Zalo, tư vấn viên trả lời trong 10 phút và gợi ý tránh giờ đông. Cano đúng giờ, bữa trưa ngon.' },
   { name: 'Lan Phương', from: 'Đà Nẵng', trip: 'Khách sạn Trần Phú', quote: 'Mã giảm giá dùng được ngay, phòng view biển như ảnh. Sẽ quay lại Nha Trang với Ultravel.' },
 ];
 

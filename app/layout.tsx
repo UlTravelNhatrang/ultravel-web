@@ -10,7 +10,7 @@ const inter = Inter({ subsets: ['latin', 'vietnamese'], weight: ['400', '500', '
 export const metadata: Metadata = {
   // Makes relative canonical and Open Graph image paths absolute in the rendered tags.
   metadataBase: new URL(SITE_URL),
-  title: 'Ultravel | Cẩm nang du lịch Nha Trang từ thổ địa',
+  title: 'Ultravel | Cẩm nang du lịch Nha Trang thực tế',
   description: 'Cẩm nang du lịch Nha Trang thực tế: ăn gì, chơi đâu, giá vé bao nhiêu. Đi thực tế và ghi rõ ngày cập nhật.',
   // App icon U (guideline 02 and 08): favicon.ico plus PNG 16, 32, 48, 192 and 512 px; 180 px for Apple.
   icons: {

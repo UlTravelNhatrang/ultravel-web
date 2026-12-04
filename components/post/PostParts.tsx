@@ -86,7 +86,7 @@ export function AuthorCard({ post: p }: { post: Post }) {
 /** Next reads: three cards. Posts without a page yet still open the original demo. */
 export function RelatedPosts({ post: p }: { post: Post }) {
   return (
-    <section className="max-w-[1440px] mx-auto px-4 md:px-6 mt-20 md:mt-28" aria-labelledby="lien-quan-t">
+    <section className="max-w-[1440px] mx-auto px-4 md:px-6 mt-12 md:mt-16" aria-labelledby="lien-quan-t">
       <div className="flex items-end justify-between gap-4 mb-6">
         <h2 id="lien-quan-t" className="hd text-h2">Đọc tiếp<span className="text-orange">.</span></h2>
         <Link href="/cam-nang" className="text-[15px] font-semibold text-blue hover:text-navy">Tất cả cẩm nang <span className="arr">→</span></Link>

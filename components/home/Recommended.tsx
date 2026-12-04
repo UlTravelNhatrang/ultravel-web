@@ -30,7 +30,7 @@ export function Recommended() {
 
   return (
     <section className="wrap hsec" aria-labelledby="rec-t">
-      <HomeHead id="rec-t" eyebrow="Booking" center title={<>Đã đi thử, <em className="it">đáng để đặt</em></>} sub={<>Tour, khách sạn và nhà hàng thổ địa đã trả tiền thật, giá ghi rõ ngày kiểm tra</>} />
+      <HomeHead id="rec-t" eyebrow="Booking" center title={<>Đã đi thử, <em className="it">đáng để đặt</em></>} sub={<>Tour, khách sạn và nhà hàng chúng tôi đã trả tiền thật, giá ghi rõ ngày kiểm tra</>} />
       <div className="rtabs-wrap"><div className="rtabs" role="tablist" aria-label="Loại dịch vụ">
         {TABS.map(x => (
           <button key={x.key} type="button" role="tab" id={`rec-tab-${x.key}`} aria-selected={tab === x.key} aria-controls="rec-panel" onClick={() => setTab(x.key)}>{x.label}</button>

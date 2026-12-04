@@ -9,7 +9,7 @@ import { TopDestinations } from '@/components/home/TopDestinations';
 /** Home: hero + tabbed search, destinations, recommendations, services + figures, stories, testimonials, social posts. */
 export default function HomePage() {
   return (
-    <main id="main" className="overflow-x-hidden w-full max-w-full pb-20 md:pb-28">
+    <main id="main" className="overflow-x-hidden w-full max-w-full pb-14 md:pb-20">
       <HomeHero />
       <TopDestinations />
       <Recommended />

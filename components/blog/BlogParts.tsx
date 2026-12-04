@@ -48,7 +48,7 @@ export function BlogSidebar() {
       </section>
 
       <section>
-        <SideHead>Ảnh từ thổ địa</SideHead>
+        <SideHead>Ảnh từ chuyến đi</SideHead>
         <ul className="bl-gallery">
           {BLOG_GALLERY.map(src => (
             <li key={src}><Image src={src} alt="" fill sizes="110px" /></li>

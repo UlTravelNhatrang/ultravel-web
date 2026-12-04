@@ -55,7 +55,7 @@ async function DestinationContent({ params }: Pick<Props, 'params'>) {
         <p className="text-body-lg text-ink/80 mt-4 max-w-[60ch]">Lịch trình, chi phí, ăn gì và chơi đâu ở {d.name}. Mỗi bài ghi rõ ngày cập nhật.</p>
       </section>
 
-      <section className="max-w-[1440px] mx-auto px-4 md:px-6 mt-10 md:mt-12" aria-label={`Bài viết về ${d.name}`}>
+      <section className="max-w-[1440px] mx-auto px-4 md:px-6 mt-8 md:mt-10" aria-label={`Bài viết về ${d.name}`}>
         {posts.length > 0 ? (
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-[var(--card-gap)]">
             {posts.map(p => (
@@ -72,18 +72,18 @@ async function DestinationContent({ params }: Pick<Props, 'params'>) {
             ))}
           </div>
         ) : (
-          <div className="soft-card p-8 md:p-10 max-w-[44rem]">
+          <div className="soft-card p-6 md:p-8 max-w-[44rem]">
             <h2 className="text-h3">Bài viết về {d.name} đang được chuẩn bị</h2>
-            <p className="text-ink/75 mt-3">Ultravel chỉ đăng khi đã đi thực tế và kiểm tra giá. Trong lúc chờ, bạn có thể đọc cẩm nang Nha Trang hoặc nhắn thổ địa để hỏi trực tiếp.</p>
+            <p className="text-ink/75 mt-3">Ultravel chỉ đăng khi đã đi thực tế và kiểm tra giá. Trong lúc chờ, bạn có thể đọc cẩm nang Nha Trang hoặc nhắn Ultravel để hỏi trực tiếp.</p>
             <div className="flex flex-wrap gap-3 mt-6">
               <Link href={ROUTES.guides} className="btn btn-primary">Đọc cẩm nang Nha Trang <span className="arr" aria-hidden="true">→</span></Link>
-              <Link href={ROUTES.b2bContact} className="btn btn-secondary">Hỏi thổ địa</Link>
+              <Link href={ROUTES.b2bContact} className="btn btn-secondary">Hỏi Ultravel</Link>
             </div>
           </div>
         )}
       </section>
 
-      <section className="max-w-[1440px] mx-auto px-4 md:px-6 mt-14 md:mt-16 mb-24 md:mb-32" aria-labelledby="cung-vung-t">
+      <section className="max-w-[1440px] mx-auto px-4 md:px-6 mt-10 md:mt-12 mb-14 md:mb-20" aria-labelledby="cung-vung-t">
         <h2 id="cung-vung-t" className="text-h2">Điểm đến khác ở {region.label.toLowerCase()}<span className="text-orange">.</span></h2>
         <ul className="flex flex-wrap gap-2 mt-5">
           {region.places.filter(x => x.slug !== d.slug).map(x => (

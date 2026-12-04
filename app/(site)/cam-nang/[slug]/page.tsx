@@ -99,7 +99,7 @@ async function PostContent({ params }: Pick<Props, 'params'>) {
       <main id="main" className="overflow-x-clip w-full max-w-full">
         <PostHero post={p} />
 
-        <div className="max-w-[1440px] mx-auto px-4 md:px-6 mt-12 md:mt-16 grid lg:grid-cols-12 gap-10 lg:gap-12">
+        <div className="max-w-[1440px] mx-auto px-4 md:px-6 mt-8 md:mt-10 grid lg:grid-cols-12 gap-8 lg:gap-10">
           <article id={ARTICLE_ID} className="lg:col-span-8 min-w-0 grid grid-cols-[minmax(0,1fr)] gap-10 content-start">
             <Takeaways post={p} />
             <MobileToc items={toc} />
@@ -123,7 +123,7 @@ async function PostContent({ params }: Pick<Props, 'params'>) {
         </div>
 
         <RelatedPosts post={p} />
-        <div className="mb-24 md:mb-32" />
+        <div className="mb-14 md:mb-20" />
         {/* Kept at the end: Next scrolls to a new page's first element, and a <script> has no position. */}
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd(p)).replace(/</g, '\\u003c') }} />
       </main>

@@ -39,11 +39,11 @@ export function LeadForm() {
         <div className="flex items-center justify-between gap-3">
           <div className="flex items-center gap-2.5">
             <span className="lead-faces" aria-hidden="true"><i>H</i><i>M</i><i>L</i></span>
-            <span className="caption text-cloud/75 text-[12px] inline-flex items-center gap-1.5"><i className="live text-[#FF8A00]" />Thổ địa đang trực</span>
+            <span className="caption text-cloud/75 text-[12px] inline-flex items-center gap-1.5"><i className="live text-[#FF8A00]" />Tư vấn đang trực</span>
           </div>
           <span className="lead-free caption">Miễn phí</span>
         </div>
-        <h3 className="hd text-[1.85rem] leading-[1.05] mt-5">Nhận lịch trình <span className="lead-hl">riêng</span> từ&nbsp;thổ&nbsp;địa</h3>
+        <h3 className="hd text-[1.85rem] leading-[1.05] mt-5">Nhận lịch trình <span className="lead-hl">riêng</span> từtừ&nbsp;Ultravelnbsp;Ultravel</h3>
         <ul className="lead-ul mt-4 space-y-2 text-[14px] text-cloud/80">
           <li>Theo ngân sách và số ngày của bạn</li>
           <li>Quán ăn, giá vé vừa kiểm tra tuần này</li>
@@ -82,7 +82,7 @@ export function LeadForm() {
 
         <button className="lead-cta mt-5"><span>Nhận lịch trình miễn phí</span><span className="arr" aria-hidden="true">→</span></button>
         <p className="caption text-cloud/75 text-[12px] mt-3 text-center">Không spam. Thông tin chỉ dùng để tư vấn chuyến đi.</p>
-        <p id="lf-ok" className={`${sent ? '' : 'hidden'} lead-ok`} role="status">Đã nhận thông tin. Thổ địa sẽ nhắn bạn qua Zalo trong giờ hành chính.</p>
+        <p id="lf-ok" className={`${sent ? '' : 'hidden'} lead-ok`} role="status">Đã nhận thông tin. Ultravel sẽ nhắn bạn qua Zalo trong giờ hành chính.</p>
       </div>
     </form>
   );

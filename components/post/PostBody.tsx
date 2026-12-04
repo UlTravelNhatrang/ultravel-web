@@ -36,7 +36,7 @@ function Block({ block: b }: { block: PostBlock }) {
     case 'figure':
       return (
         <figure className="post-figure float-in">
-          <Photo src={b.src} alt={b.alt} width={1280} height={800} className="aspect-[16/10]" />
+          <Photo src={b.src} alt={b.alt} width={1280} height={720} className="aspect-[16/9]" />
           <figcaption className="caption">{b.caption}</figcaption>
         </figure>
       );
@@ -44,7 +44,7 @@ function Block({ block: b }: { block: PostBlock }) {
       return (
         <aside className="post-callout is-tip">
           <span className="post-callout-ico" aria-hidden="true"><Lightbulb size={18} weight="fill" /></span>
-          <div><p className="post-callout-t caption">Mẹo thổ địa</p><p><Rich text={b.text} /></p></div>
+          <div><p className="post-callout-t caption">Mẹo thực tế</p><p><Rich text={b.text} /></p></div>
         </aside>
       );
     case 'note':

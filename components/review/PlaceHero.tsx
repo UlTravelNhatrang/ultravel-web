@@ -21,7 +21,7 @@ export function PlaceHero({ review: r }: { review: Review }) {
       />
 
       <div className="grid-ink lg:grid-cols-12 mt-4">
-        <div className="lg:col-span-8 p-5 md:p-8 lg:p-10 flex flex-col justify-between gap-8">
+        <div className="lg:col-span-8 p-5 md:p-7 lg:p-8 flex flex-col justify-between gap-6">
           <div>
             <p className="caption text-ink/70 hero-fade">{r.kind} / {CITY_LABEL[r.city]}</p>
             <h1 className="mega text-h1 mt-3">

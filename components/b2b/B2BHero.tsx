@@ -41,7 +41,7 @@ function ReportCard() {
 export function B2BHero() {
   return (
     <section className="b2b-hero" aria-labelledby="b2b-title">
-      <div className="max-w-[1440px] mx-auto px-4 md:px-6 pt-10 md:pt-16 pb-10 grid lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+      <div className="max-w-[1440px] mx-auto px-4 md:px-6 pt-8 md:pt-10 pb-6 grid lg:grid-cols-12 gap-8 lg:gap-10 items-center">
         <div className="lg:col-span-7">
           <p className="hero-fade caption text-orange">Ultravel Marketing · Đối tác du lịch Nha Trang</p>
           <h1 id="b2b-title" className="mega text-h1 mt-5">

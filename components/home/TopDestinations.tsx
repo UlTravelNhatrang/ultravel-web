@@ -15,7 +15,7 @@ export function TopDestinations() {
   return (
     <section className="hsec" aria-labelledby="dest-t">
       <div className="wrap">
-        <HomeHead id="dest-t" eyebrow="Điểm đến" title={<>Nơi thổ địa <em className="it">biết rõ nhất</em></>} link={{ href: ROUTES.places, label: 'Tất cả điểm đến' }} />
+        <HomeHead id="dest-t" eyebrow="Điểm đến" title={<>Nơi Ultravel <em className="it">biết rõ nhất</em></>} link={{ href: ROUTES.places, label: 'Tất cả điểm đến' }} />
       </div>
       <div className="dwrap">
         <div className="dgrid">

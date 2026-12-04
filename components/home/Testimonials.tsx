@@ -36,7 +36,7 @@ export function Testimonials() {
     <section className="band tm" aria-labelledby="tm-t">
       <Image src={BACKDROP} alt="" fill sizes="100vw" className="tm-bg" />
       <div className="wrap">
-        <HomeHead id="tm-t" eyebrow="Du khách nói gì" center title={<>Đi theo thổ địa, <em className="it">không bị hớ</em></>} sub="Cảm nhận thật từ những chuyến đi cùng Ultravel" />
+        <HomeHead id="tm-t" eyebrow="Du khách nói gì" center title={<>Đi đúng chỗ, <em className="it">không bị hớ</em></>} sub="Cảm nhận thật từ những chuyến đi cùng Ultravel" />
 
         <div className="tm-grid">
           <div

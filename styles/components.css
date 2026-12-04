@@ -70,7 +70,7 @@
 .rv-tab{position:relative;z-index:1;flex:none;padding:.6rem 1.05rem;border-radius:10px;font-size:14px;font-weight:500;white-space:nowrap;color:rgb(var(--ink)/.75);transition:color .3s var(--ease)}
 .rv-tab:hover{color:rgb(var(--navy))}
 .rv-tab[aria-current="true"]{color:rgb(var(--cloud))}
-.rv-sec{padding-top:3.5rem;scroll-margin-top:calc(var(--hh) + 80px)}
+.rv-sec{padding-top:2.5rem;scroll-margin-top:calc(var(--hh) + 80px)}
 .faq-bubble .post-link{color:#fff;text-decoration-color:#FF8A00}
 .faq-bubble strong{font-weight:700;color:#fff}
 /* Zalo mark on an orange button: a white disc behind it keeps the blue bubble crisp */
