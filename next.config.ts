@@ -5,7 +5,7 @@ import { securityHeaders } from "./lib/security-headers";
 const IMAGE_HOSTS = ["thumb.wikimedia.org", "upload.wikimedia.org"] as const;
 
 const mode = process.env.NODE_ENV === "development" ? "development" : "production";
-// Form tư vấn gọi thẳng ultravel-api từ trình duyệt (lib/leads-api.ts), nên origin của API phải có trong connect-src.
+// Form tư vấn gọi thẳng ultravel-api từ trình duyệt (lib/forms-api.ts), nên origin của API phải có trong connect-src.
 const apiUrl = process.env.NEXT_PUBLIC_API_URL;
 const apiOrigins = apiUrl ? [new URL(apiUrl).origin] : [];
 

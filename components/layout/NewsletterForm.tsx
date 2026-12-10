@@ -1,48 +1,79 @@
 "use client";
 
 import { useState, type SubmitEvent } from "react";
+import { NEWSLETTER_TEXT } from "@/content/newsletter-form";
 import { formText } from "@/lib/form-data";
+import { CONTACT_MAX_CHARS } from "@/lib/form-result";
+import { submitSubscriber } from "@/lib/forms-api";
 
-/** Offers by email or Zalo. Validation only for now: wire to the mailing list / Zalo OA before launch. */
+type State = { kind: "idle" } | { kind: "sending" } | { kind: "done" } | { kind: "error"; message: string };
+
+/** Nhận ưu đãi qua email hoặc Zalo: gửi tới ultravel-api (POST /subscribers), API kiểm dạng email/số. */
 export function NewsletterForm() {
-  const [state, setState] = useState<"idle" | "error" | "done">("idle");
+  const [state, setState] = useState<State>({ kind: "idle" });
 
-  const onSubmit = (e: SubmitEvent<HTMLFormElement>) => {
+  const onSubmit = async (e: SubmitEvent<HTMLFormElement>) => {
     e.preventDefault();
-    const v = formText(new FormData(e.currentTarget), "contact");
-    const ok = /\S+@\S+\.\S+/.test(v) || v.replace(/\D/g, "").length >= 9;
-    setState(ok ? "done" : "error");
+    if (state.kind === "sending") return;
+    const contact = formText(new FormData(e.currentTarget), "contact");
+    if (!contact) {
+      setState({ kind: "error", message: NEWSLETTER_TEXT.invalid });
+      return;
+    }
+
+    setState({ kind: "sending" });
+    const result = await submitSubscriber(contact);
+    switch (result.kind) {
+      case "ok":
+        setState({ kind: "done" });
+        return;
+      case "invalid":
+        setState({ kind: "error", message: result.message });
+        return;
+      case "rate-limited":
+        setState({ kind: "error", message: NEWSLETTER_TEXT.rateLimited });
+        return;
+      case "failed":
+        setState({ kind: "error", message: NEWSLETTER_TEXT.failed });
+    }
   };
 
-  if (state === "done")
+  if (state.kind === "done")
     return (
       <p className="ft-news-ok" role="status">
-        Đã đăng ký. Ưu đãi đầu tiên sẽ đến trong tuần này.
+        {NEWSLETTER_TEXT.done}
       </p>
     );
 
+  const sending = state.kind === "sending";
+  const error = state.kind === "error" ? state.message : null;
+
   return (
     <>
-      <form className="ft-news" noValidate onSubmit={onSubmit}>
+      <form className="ft-news" noValidate onSubmit={(e) => void onSubmit(e)} aria-busy={sending}>
         <label htmlFor="ft-contact" className="sr-only">
-          Email hoặc số Zalo
+          {NEWSLETTER_TEXT.label}
         </label>
         <input
           id="ft-contact"
           name="contact"
-          placeholder="Email hoặc số Zalo"
+          placeholder={NEWSLETTER_TEXT.placeholder}
           autoComplete="email"
-          aria-invalid={state === "error"}
-          aria-describedby={state === "error" ? "ft-news-err" : undefined}
+          maxLength={CONTACT_MAX_CHARS}
+          readOnly={sending}
+          aria-invalid={error !== null}
+          aria-describedby={error ? "ft-news-err" : undefined}
           onInput={() => {
-            if (state === "error") setState("idle");
+            if (error) setState({ kind: "idle" });
           }}
         />
-        <button type="submit">Đăng ký</button>
+        <button type="submit" disabled={sending}>
+          {sending ? NEWSLETTER_TEXT.sending : NEWSLETTER_TEXT.submit}
+        </button>
       </form>
-      {state === "error" && (
-        <p id="ft-news-err" className="ft-news-err">
-          Nhập email hoặc số Zalo hợp lệ.
+      {error && (
+        <p id="ft-news-err" className="ft-news-err" role="alert">
+          {error}
         </p>
       )}
     </>

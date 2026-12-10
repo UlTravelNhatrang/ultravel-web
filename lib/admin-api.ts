@@ -9,8 +9,8 @@ import {
   parseLeads,
   parseSubscribers,
 } from "./admin-data";
-import { errorMessage } from "./lead-result";
-import { API_URL } from "./leads-api";
+import { errorMessage } from "./form-result";
+import { API_URL } from "./forms-api";
 
 /**
  * Gọi các route `/admin/...` của ultravel-api từ trình duyệt, với khóa admin người quản trị tự nhập.

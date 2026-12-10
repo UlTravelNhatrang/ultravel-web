@@ -219,4 +219,42 @@ export const B2B_FAQ: FaqItem[] = [
   },
 ];
 
-export const BUDGETS = ["Dưới 5 triệu", "5 – 15 triệu", "Trên 15 triệu", "Chưa rõ"];
+/** Mã ngân sách, phải khớp enum Budget của ultravel-api (`POST /audit-requests`). */
+export type AuditBudget = "under-5m" | "5m-15m" | "over-15m" | "unknown";
+
+export const BUDGETS: { value: AuditBudget; label: string }[] = [
+  { value: "under-5m", label: "Dưới 5 triệu" },
+  { value: "5m-15m", label: "5 – 15 triệu" },
+  { value: "over-15m", label: "Trên 15 triệu" },
+  { value: "unknown", label: "Chưa rõ" },
+];
+
+/** Thứ tự ô chọn "Mảng quan tâm"; khóa phải khớp enum Service của ultravel-api. */
+export const SERVICE_KEYS: ServiceKey[] = ["seo", "maps", "media", "ads", "web", "print", "ota"];
+
+export type AuditField = "name" | "phone" | "business";
+
+// Chữ của form audit miễn phí (components/b2b/AuditForm.tsx). Lỗi kiểm dữ liệu chi tiết do API trả về.
+export const AUDIT_FORM = {
+  ariaLabel: "Đăng ký audit miễn phí",
+  fields: {
+    name: { label: "Họ tên", placeholder: "Nguyễn Văn A", error: "Vui lòng nhập họ tên." },
+    phone: { label: "Điện thoại / Zalo", placeholder: "09xx xxx xxx", error: "Cần ít nhất 9 chữ số." },
+    business: {
+      label: "Cơ sở hoặc link Google Maps",
+      placeholder: "Nhà hàng Biển Xanh, Trần Phú",
+      error: "Nhập tên cơ sở hoặc link Google Maps.",
+    },
+  } satisfies Record<AuditField, { label: string; placeholder: string; error: string }>,
+  servicesLegend: "Mảng quan tâm",
+  budgetLegend: "Ngân sách mỗi tháng",
+  submit: "Gửi yêu cầu audit",
+  sending: "Đang gửi…",
+  note: "Miễn phí, không ràng buộc. Phản hồi trong 24 giờ làm việc; số điện thoại chỉ dùng để hẹn buổi audit.",
+  sentLabel: "Đã nhận yêu cầu",
+  sentTitle: (name: string) => `Cảm ơn ${name}.`,
+  sentText: "Đội Ultravel sẽ nhắn Zalo cho bạn trong giờ hành chính để hẹn buổi audit.",
+  again: "Gửi yêu cầu khác",
+  rateLimited: "Bạn đã gửi nhiều lần trong một giờ. Vui lòng thử lại sau, hoặc gọi số ở chân trang.",
+  failed: "Chưa gửi được. Kiểm tra kết nối mạng rồi thử lại, hoặc gọi số ở chân trang.",
+};

@@ -6,7 +6,7 @@ import { SERVICE_LABEL } from "@/content/b2b";
 import { type AdminRows, type EraseResult, type Loaded, eraseContact, loadRows } from "@/lib/admin-api";
 import { formatUnixTime } from "@/lib/admin-data";
 import { formText } from "@/lib/form-data";
-import { API_URL } from "@/lib/leads-api";
+import { API_URL } from "@/lib/forms-api";
 
 type View = { kind: "loading" } | Loaded<AdminRows>;
 

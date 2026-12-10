@@ -3,13 +3,13 @@
 import { useState, type SubmitEvent } from "react";
 import { LEAD_DESTINATIONS, LEAD_FIELDS, LEAD_TEXT, type LeadField } from "@/content/lead-form";
 import { formText } from "@/lib/form-data";
-import { LEAD_CONTACT_MAX_CHARS, LEAD_NAME_MAX_CHARS, type LeadResult } from "@/lib/lead-result";
-import { submitLead } from "@/lib/leads-api";
+import { CONTACT_MAX_CHARS, NAME_MAX_CHARS, type FormResult } from "@/lib/form-result";
+import { submitLead } from "@/lib/forms-api";
 
-const MAX_CHARS: Record<LeadField, number> = { name: LEAD_NAME_MAX_CHARS, contact: LEAD_CONTACT_MAX_CHARS };
+const MAX_CHARS: Record<LeadField, number> = { name: NAME_MAX_CHARS, contact: CONTACT_MAX_CHARS };
 
 /** Câu báo dưới nút gửi, theo kết quả từ API. */
-function resultMessage(result: LeadResult): string {
+function resultMessage(result: FormResult): string {
   switch (result.kind) {
     case "ok":
       return LEAD_TEXT.sent;
@@ -26,7 +26,7 @@ function resultMessage(result: LeadResult): string {
 export function LeadForm() {
   const [errors, setErrors] = useState<Record<LeadField, boolean>>({ name: false, contact: false });
   const [sending, setSending] = useState(false);
-  const [result, setResult] = useState<LeadResult | null>(null);
+  const [result, setResult] = useState<FormResult | null>(null);
 
   const onSubmit = async (e: SubmitEvent<HTMLFormElement>) => {
     e.preventDefault();
