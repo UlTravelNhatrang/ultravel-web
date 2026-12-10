@@ -20,7 +20,8 @@ const HTTP_TOO_MANY_REQUESTS = 429;
 /** Câu lỗi dài hơn mức này không phải câu dành cho người dùng: coi như lỗi chung. */
 const MAX_ERROR_MESSAGE_CHARS = 200;
 
-function errorMessage(body: unknown): string | undefined {
+/** Câu lỗi tiếng Việt trong `{"error": "..."}` của ultravel-api, nếu hiện được cho người dùng. */
+export function errorMessage(body: unknown): string | undefined {
   if (typeof body !== "object" || body === null || !("error" in body)) return undefined;
   const { error } = body;
   if (typeof error !== "string") return undefined;
