@@ -70,7 +70,7 @@ Stack: một app Next.js (App Router, bản mới), npm, TypeScript strict, Tail
 
 ### Đọc docs của Next trước khi viết code Next
 
-Bản Next mới có **thay đổi phá vỡ** (API, quy ước file, cache) so với những gì AI đã học. Trước khi viết hoặc sửa code dùng API của Next (route, metadata, cache, ảnh, font, proxy, server action), đọc hướng dẫn tương ứng trong `node_modules/next/dist/docs/` và để ý thông báo deprecated. Khối `<!-- BEGIN:nextjs-agent-rules -->` do `next dev` tự thêm vào `AGENTS.md`: giữ nguyên và commit cùng thay đổi.
+Bản Next mới có **thay đổi phá vỡ** (API, quy ước file, cache) so với những gì AI đã học. Trước khi viết hoặc sửa code dùng API của Next (route, metadata, cache, ảnh, font, proxy, server action), đọc hướng dẫn tương ứng trong `node_modules/next/dist/docs/` và để ý thông báo deprecated. Khối `nextjs-agent-rules` ở cuối file do `next dev` tự thêm vào `AGENTS.md`: giữ nguyên và commit cùng thay đổi. Không chép nguyên dấu mở của khối vào chỗ khác trong file (`docs/stack/loi-thuong-gap.md` W10).
 
 ### Lệnh
 
