@@ -9,7 +9,7 @@ import { legacy } from '@/lib/routes';
 
 const placePhotos = [PHOTOS.place1, PHOTOS.place2, PHOTOS.place3] as const;
 
-type PlaceCardProps = {
+interface PlaceCardProps {
   place: Place;
   /** Position in the filtered list (drives the number and the map pin). */
   index: number;
@@ -19,7 +19,7 @@ type PlaceCardProps = {
   hour: number | null;
   /** Map pin highlight in the hub; optional elsewhere. */
   onHover?: (i: number | null) => void;
-};
+}
 
 /**
  * Tabs 02-04: compact horizontal place card with live open/closed status. Memoised: hovering a card

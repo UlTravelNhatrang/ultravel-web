@@ -57,7 +57,7 @@ export function GuestReviews({ review: r }: { review: Review }) {
       </ul>
 
       {count < list.length && (
-        <button type="button" onClick={() => setCount(c => c + PAGE)} className="bx w-full mt-5 py-3 caption text-[12px] font-semibold">
+        <button type="button" onClick={() => { setCount(c => c + PAGE); }} className="bx w-full mt-5 py-3 caption text-[12px] font-semibold">
           Xem thêm đánh giá ({list.length - count})
         </button>
       )}

@@ -2,10 +2,11 @@ import Link from 'next/link';
 import type { ReactNode } from 'react';
 import { Breadcrumb } from '@/components/ui/Breadcrumb';
 import { BOOKING_TYPES, type BookingKey } from '@/lib/booking';
+import { mustFind } from '@/lib/collections';
 
 /** Listing page shell for one Booking type: title, switcher to the other types, and the card grid. */
 export function BookingListing({ type, count, children }: { type: BookingKey; count: number; children: ReactNode }) {
-  const t = BOOKING_TYPES.find(x => x.key === type)!;
+  const t = mustFind(BOOKING_TYPES, x => x.key === type, `booking type ${type}`);
   return (
     <main id="main" className="overflow-x-clip w-full max-w-full">
       <section className="max-w-[1440px] mx-auto px-4 md:px-6 pt-6 md:pt-8">

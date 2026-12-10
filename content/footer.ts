@@ -4,7 +4,7 @@ import { BOOKING, GUIDE_REGIONS } from './nav';
 // Footer columns and company contact. Editable content.
 // CONTACT values are placeholders until the legal entity's details are confirmed.
 
-export type FooterColumn = { title: string; links: { label: string; href: string }[] };
+export interface FooterColumn { title: string; links: { label: string; href: string }[] }
 
 export const FOOTER_COLUMNS: FooterColumn[] = [
   {

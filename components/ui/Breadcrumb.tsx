@@ -1,6 +1,6 @@
 import Link from 'next/link';
 
-export type Crumb = { label: string; href?: string };
+export interface Crumb { label: string; href?: string }
 
 /** Breadcrumb trail. The last crumb is the current page and is not a link. */
 export function Breadcrumb({ items }: { items: Crumb[] }) {

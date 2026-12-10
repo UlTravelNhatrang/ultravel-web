@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { ArrowRight, Hash } from '@phosphor-icons/react/dist/ssr';
+import { ArrowRightIcon, HashIcon } from '@phosphor-icons/react/dist/ssr';
 import { Photo } from '@/components/ui/Photo';
 import { SmartLink } from '@/components/ui/SmartLink';
 import { pad } from '@/lib/format';
@@ -53,7 +53,7 @@ export function Conclusion({ post: p }: { post: Post }) {
       <p className="text-body-lg font-semibold mt-3 [text-wrap:pretty]">{p.conclusion.text}</p>
       <Link href={p.conclusion.cta.href} className="ct-primary is-light mt-7 w-fit">
         <span className="flex-1">{p.conclusion.cta.label}</span>
-        <span className="ct-primary-arr" aria-hidden="true"><ArrowRight size={14} weight="bold" /></span>
+        <span className="ct-primary-arr" aria-hidden="true"><ArrowRightIcon size={14} weight="bold" /></span>
       </Link>
     </section>
   );
@@ -63,7 +63,7 @@ export function Tags({ tags }: { tags: string[] }) {
   return (
     <ul className="flex flex-wrap gap-2" aria-label="Từ khóa">
       {tags.map(t => (
-        <li key={t}><span className="tag-chip gap-1"><Hash size={13} className="text-navy" aria-hidden="true" />{t}</span></li>
+        <li key={t}><span className="tag-chip gap-1"><HashIcon size={13} className="text-navy" aria-hidden="true" />{t}</span></li>
       ))}
     </ul>
   );

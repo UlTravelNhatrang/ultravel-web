@@ -6,7 +6,7 @@ import { PHOTOS } from './photos';
 // Editable content (CMS-shaped). Figures marked placeholder must be replaced with real numbers.
 
 export type ServiceIcon = 'guide' | 'booking' | 'partner' | 'marketing';
-export type Service = { icon: ServiceIcon; title: string; text: string; href: string };
+export interface Service { icon: ServiceIcon; title: string; text: string; href: string }
 
 export const SERVICES: Service[] = [
   { icon: 'guide', title: 'Cẩm nang du lịch thực địa', text: 'Lịch trình, quán ăn và giá vé do đội ngũ đi thử, ghi rõ ngày kiểm tra.', href: ROUTES.guides },
@@ -15,7 +15,7 @@ export const SERVICES: Service[] = [
   { icon: 'marketing', title: 'Marketing du lịch', text: 'Nội dung, SEO và quảng cáo cho doanh nghiệp du lịch, đo bằng lượt đặt thật.', href: ROUTES.b2b },
 ];
 
-export type ExperienceStat = { icon: 'map' | 'store' | 'locals'; value: string; label: string };
+export interface ExperienceStat { icon: 'map' | 'store' | 'locals'; value: string; label: string }
 
 const DESTINATION_COUNT = GUIDE_REGIONS.reduce((n, g) => n + g.links.length, 0);
 

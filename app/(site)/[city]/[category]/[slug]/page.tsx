@@ -3,7 +3,7 @@ import { NOT_FOUND_META } from '@/components/layout/NotFoundView';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { Suspense } from 'react';
-import { ArrowRight, Storefront } from '@phosphor-icons/react/dist/ssr';
+import { ArrowRightIcon, StorefrontIcon } from '@phosphor-icons/react/dist/ssr';
 import { ContactCard } from '@/components/review/ContactCard';
 import { Faq } from '@/components/review/Faq';
 import { Gallery } from '@/components/review/Gallery';
@@ -22,6 +22,7 @@ import { ROUTES } from '@/lib/routes';
 import { absUrl, breadcrumbLd } from '@/lib/site';
 import { plain } from '@/components/ui/Rich';
 import type { Review } from '@/types/review';
+import { JsonLd } from '@/components/ui/JsonLd';
 
 type Props = PageProps<'/[city]/[category]/[slug]'>;
 
@@ -92,12 +93,12 @@ function jsonLd(r: Review) {
 function OwnerCard() {
   return (
     <Link href={ROUTES.b2b} className="owner-card group">
-      <span className="owner-ico" aria-hidden="true"><Storefront size={22} weight="duotone" /></span>
+      <span className="owner-ico" aria-hidden="true"><StorefrontIcon size={22} weight="duotone" /></span>
       <span className="min-w-0">
         <span className=" font-extrabold text-[1.05rem] tracking-[-0.02em] block">Bạn là chủ quán?</span>
         <span className="text-[13px] text-ink/70 leading-snug block mt-0.5">Nhận hồ sơ, trả lời đánh giá và đưa quán lên vị trí nổi bật.</span>
       </span>
-      <span className="owner-arr" aria-hidden="true"><ArrowRight size={16} weight="bold" /></span>
+      <span className="owner-arr" aria-hidden="true"><ArrowRightIcon size={16} weight="bold" /></span>
     </Link>
   );
 }
@@ -164,7 +165,7 @@ async function ReviewContent({ params }: Pick<Props, 'params'>) {
           <Link href="/" className="bx px-5 py-3 caption text-[12px] font-semibold">← Về trang chủ</Link>
         </div>
         {/* Kept at the end: Next scrolls to a new page's first element, and a <script> has no position. */}
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd(r)).replace(/</g, '\\u003c') }} />
+        <JsonLd data={jsonLd(r)} />
       </main>
       <MobileActionBar review={r} />
       <ReviewDialog placeName={r.name} />

@@ -4,8 +4,9 @@ import Form from 'next/form';
 import Image from 'next/image';
 import Link from 'next/link';
 import { useState } from 'react';
-import { CaretDown, Plus } from '@phosphor-icons/react';
+import { CaretDownIcon, PlusIcon } from '@phosphor-icons/react';
 import { GUIDE_REGIONS } from '@/content/nav';
+import { mustFind } from '@/lib/collections';
 import { ROUTES } from '@/lib/routes';
 
 const TYPES = [
@@ -25,7 +26,7 @@ const DESTINATION_COUNT = GUIDE_REGIONS.reduce((n, g) => n + g.links.length, 0);
  */
 export function HeroSearch() {
   const [type, setType] = useState<TypeKey>('tour');
-  const t = TYPES.find(x => x.key === type)!;
+  const t = mustFind(TYPES, x => x.key === type, `search type ${type}`);
 
   return (
     <section className="hs" aria-labelledby="hs-title">
@@ -36,7 +37,7 @@ export function HeroSearch() {
         <p className="hs-side-s">Hỏi đường, hỏi giá trước khi đi</p>
         <div className="hs-faces">
           <span aria-hidden="true">H</span><span aria-hidden="true">M</span><span aria-hidden="true">L</span>
-          <Link href={ROUTES.contact} className="hs-plus" aria-label="Liên hệ tư vấn"><Plus size={18} weight="bold" /></Link>
+          <Link href={ROUTES.contact} className="hs-plus" aria-label="Liên hệ tư vấn"><PlusIcon size={18} weight="bold" /></Link>
         </div>
       </div>
 
@@ -55,21 +56,21 @@ export function HeroSearch() {
                 </optgroup>
               ))}
             </select>
-            <CaretDown size={14} weight="bold" aria-hidden="true" />
+            <CaretDownIcon size={14} weight="bold" aria-hidden="true" />
           </label>
           <label className="hs-field">
             <span className="sr-only">Loại dịch vụ</span>
-            <select value={type} onChange={e => setType(e.target.value as TypeKey)}>
+            <select value={type} onChange={e => { setType(e.target.value as TypeKey); }}>
               {TYPES.map(x => <option key={x.key} value={x.key}>{x.label}</option>)}
             </select>
-            <CaretDown size={14} weight="bold" aria-hidden="true" />
+            <CaretDownIcon size={14} weight="bold" aria-hidden="true" />
           </label>
           <label className="hs-field">
             <span className="sr-only">Số khách</span>
             <select name="guests" defaultValue="2">
               {GUESTS.map(n => <option key={n} value={n}>{n === 6 ? '6+ khách' : `${n} khách`}</option>)}
             </select>
-            <CaretDown size={14} weight="bold" aria-hidden="true" />
+            <CaretDownIcon size={14} weight="bold" aria-hidden="true" />
           </label>
           <button type="submit" className="hs-go">{t.cta}</button>
         </Form>

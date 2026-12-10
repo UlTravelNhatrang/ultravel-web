@@ -4,7 +4,7 @@
 
 import Image from 'next/image';
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { ArrowLeft, ArrowRight, X } from '@phosphor-icons/react';
+import { ArrowLeftIcon, ArrowRightIcon, XIcon } from '@phosphor-icons/react';
 import type { Review } from '@/types/review';
 
 /**
@@ -19,13 +19,13 @@ export function Gallery({ photos, total }: { photos: Review['photos']; total: nu
     <section className="max-w-[1440px] mx-auto px-4 md:px-6 mt-[var(--card-gap)]" aria-label="Ảnh">
       <div className="gallery">
         {shown.map((p, i) => (
-          <button key={p.src} type="button" onClick={() => setOpen(i)} className={`gallery-cell ${i === 0 ? 'hero-img is-big' : ''}`} data-cursor="Xem ảnh" aria-label={`Xem ảnh: ${p.alt}`}>
+          <button key={p.src} type="button" onClick={() => { setOpen(i); }} className={`gallery-cell ${i === 0 ? 'hero-img is-big' : ''}`} data-cursor="Xem ảnh" aria-label={`Xem ảnh: ${p.alt}`}>
             <Image src={p.src} alt={p.alt} width={i ? 600 : 1200} height={i ? 450 : 900} sizes={i ? '(max-width: 767px) 50vw, 25vw' : '(max-width: 767px) 100vw, 50vw'} preload={!i} loading={i ? 'lazy' : 'eager'} fetchPriority={i ? undefined : 'high'} draggable={false} />
             {i === shown.length - 1 && <span className="gallery-more caption">Xem {total} ảnh</span>}
           </button>
         ))}
       </div>
-      {open !== null && <Lightbox photos={photos} start={open} total={total} onClose={() => setOpen(null)} />}
+      {open !== null && <Lightbox photos={photos} start={open} total={total} onClose={() => { setOpen(null); }} />}
     </section>
   );
 }
@@ -34,7 +34,7 @@ function Lightbox({ photos, start, total, onClose }: { photos: Review['photos'];
   const [i, setI] = useState(start);
   const closeRef = useRef<HTMLButtonElement>(null);
   const touchX = useRef<number | null>(null);
-  const go = useCallback((d: number) => setI(v => (v + d + photos.length) % photos.length), [photos.length]);
+  const go = useCallback((d: number) => { setI(v => (v + d + photos.length) % photos.length); }, [photos.length]);
 
   useEffect(() => {
     const previous = document.activeElement as HTMLElement | null;
@@ -71,14 +71,14 @@ function Lightbox({ photos, start, total, onClose }: { photos: Review['photos'];
     >
       <div className="lightbox-bar caption">
         <span>{i + 1} / {photos.length} <span className="opacity-60">(xem trước {photos.length} trên {total} ảnh)</span></span>
-        <button ref={closeRef} type="button" onClick={onClose} className="lb-btn" aria-label="Đóng"><X size={20} /></button>
+        <button ref={closeRef} type="button" onClick={onClose} className="lb-btn" aria-label="Đóng"><XIcon size={20} /></button>
       </div>
       <figure className="lightbox-figure">
         <img key={p.src} src={p.src} alt={p.alt} />
         <figcaption className="caption">{p.alt}</figcaption>
       </figure>
-      <button type="button" className="lb-btn lb-prev" onClick={() => go(-1)} aria-label="Ảnh trước"><ArrowLeft size={20} /></button>
-      <button type="button" className="lb-btn lb-next" onClick={() => go(1)} aria-label="Ảnh tiếp theo"><ArrowRight size={20} /></button>
+      <button type="button" className="lb-btn lb-prev" onClick={() => { go(-1); }} aria-label="Ảnh trước"><ArrowLeftIcon size={20} /></button>
+      <button type="button" className="lb-btn lb-next" onClick={() => { go(1); }} aria-label="Ảnh tiếp theo"><ArrowRightIcon size={20} /></button>
     </div>
   );
 }

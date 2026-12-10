@@ -2,7 +2,7 @@
 
 import Image from 'next/image';
 import { useEffect, useState } from 'react';
-import { Play } from '@phosphor-icons/react';
+import { PlayIcon } from '@phosphor-icons/react';
 import { TESTIMONIALS } from '@/content/catalog';
 import { PHOTOS } from '@/content/photos';
 import { SOCIAL_LINKS } from '@/content/social-links';
@@ -28,8 +28,8 @@ export function Testimonials() {
 
   useEffect(() => {
     if (paused || !motionOK() || TESTIMONIALS.length < 2) return;
-    const id = setTimeout(() => setI(n => (n + 1) % TESTIMONIALS.length), AUTOPLAY_MS);
-    return () => clearTimeout(id);
+    const id = setTimeout(() => { setI(n => (n + 1) % TESTIMONIALS.length); }, AUTOPLAY_MS);
+    return () => { clearTimeout(id); };
   }, [i, paused]);
 
   return (
@@ -41,10 +41,10 @@ export function Testimonials() {
         <div className="tm-grid">
           <div
             className="tm-quote"
-            onPointerEnter={() => setPaused(true)}
-            onPointerLeave={() => setPaused(false)}
-            onFocus={() => setPaused(true)}
-            onBlur={() => setPaused(false)}
+            onPointerEnter={() => { setPaused(true); }}
+            onPointerLeave={() => { setPaused(false); }}
+            onFocus={() => { setPaused(true); }}
+            onBlur={() => { setPaused(false); }}
           >
             <svg className="tm-mark" viewBox="0 0 72 52" width="72" height="52" aria-hidden="true">
               <path d="M30 4C16 9 6 20 6 34c0 8 5 14 12 14s12-5 12-12-5-12-11-12c-1 0-2 0-3 1 2-8 8-14 16-18zM66 4C52 9 42 20 42 34c0 8 5 14 12 14s12-5 12-12-5-12-11-12c-1 0-2 0-3 1 2-8 8-14 16-18z" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinejoin="round" />
@@ -58,7 +58,7 @@ export function Testimonials() {
             </figure>
             <div className="tm-dots" role="group" aria-label="Chọn đánh giá">
               {TESTIMONIALS.map((x, k) => (
-                <button key={x.name} type="button" className={k === i ? 'is-on' : ''} onClick={() => setI(k)} aria-label={`Đánh giá ${k + 1}: ${x.name}`} aria-current={k === i ? 'true' : undefined} />
+                <button key={x.name} type="button" className={k === i ? 'is-on' : ''} onClick={() => { setI(k); }} aria-label={`Đánh giá ${k + 1}: ${x.name}`} aria-current={k === i ? 'true' : undefined} />
               ))}
             </div>
           </div>
@@ -70,7 +70,7 @@ export function Testimonials() {
                 {/* The last photo carries the video button */}
                 {k === MOSAIC.length - 1 && (
                   <a href={VIDEO_HREF} target="_blank" rel="noopener noreferrer" className="tm-play" aria-label="Xem video chuyến đi trên YouTube (tab mới)">
-                    <Play size={24} weight="fill" aria-hidden="true" />
+                    <PlayIcon size={24} weight="fill" aria-hidden="true" />
                   </a>
                 )}
               </div>

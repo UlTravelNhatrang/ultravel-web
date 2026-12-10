@@ -4,7 +4,8 @@
  */
 export async function copyText(text: string): Promise<boolean> {
   try {
-    if (navigator.clipboard?.writeText) {
+    // Kiểu DOM coi navigator.clipboard luôn có, nhưng trang http và WebView cũ không có: kiểm bằng `in`.
+    if ('clipboard' in navigator) {
       await navigator.clipboard.writeText(text);
       return true;
     }

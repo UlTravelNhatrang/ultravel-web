@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import { headerHeight, smoothTo } from '@/lib/motion';
 import { pad } from '@/lib/format';
 
-export type TocItem = { id: string; label: string };
+export interface TocItem { id: string; label: string }
 
 /**
  * Sticky table of contents for desktop: the section being read is highlighted, and the

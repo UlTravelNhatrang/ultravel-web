@@ -5,7 +5,7 @@ import { openStatus } from '@/lib/reviews';
 import type { OpeningHours } from '@/types/review';
 
 // Re-check every minute so a tab left open flips from open to closed on time.
-const subscribe = (cb: () => void) => { const t = setInterval(cb, 60_000); return () => clearInterval(t); };
+const subscribe = (cb: () => void) => { const t = setInterval(cb, 60_000); return () => { clearInterval(t); }; };
 const minuteNow = () => Math.floor(Date.now() / 60_000);
 const serverNow = () => null;
 

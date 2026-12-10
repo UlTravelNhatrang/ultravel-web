@@ -25,4 +25,5 @@ export function Rich({ text }: { text: RichText }) {
 }
 
 /** Plain text of a RichText string, for meta descriptions and structured data. */
-export const plain = (text: RichText) => text.replace(TOKEN, (_, bold, label) => bold ?? label);
+export const plain = (text: RichText) =>
+  text.replace(TOKEN, (_match: string, bold: string | undefined, label: string | undefined) => bold ?? label ?? '');

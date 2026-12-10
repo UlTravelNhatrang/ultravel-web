@@ -1,4 +1,4 @@
-import { ArrowRight, Check } from '@phosphor-icons/react/dist/ssr';
+import { ArrowRightIcon, CheckIcon } from '@phosphor-icons/react/dist/ssr';
 import { STATS } from '@/content/b2b';
 
 const CHECKS = ['Hiểu thị trường Nha Trang', 'Có kênh truyền thông riêng', 'Báo cáo KPI mỗi tháng'];
@@ -53,12 +53,12 @@ export function B2BHero() {
           <div className="hero-fade flex flex-wrap gap-3 mt-8">
             <a href="#lien-he" className="ct-primary is-accent pr-1.5">
               <span>Nhận audit miễn phí</span>
-              <span className="ct-primary-arr" aria-hidden="true"><ArrowRight size={14} weight="bold" /></span>
+              <span className="ct-primary-arr" aria-hidden="true"><ArrowRightIcon size={14} weight="bold" /></span>
             </a>
             <a href="#bang-gia" className="b2b-ghost">Xem bảng giá</a>
           </div>
           <ul className="hero-fade flex flex-wrap gap-x-6 gap-y-2 mt-8 text-sm text-cloud/75">
-            {CHECKS.map(c => <li key={c} className="inline-flex items-center gap-2"><Check size={15} weight="bold" className="text-[#FF8A00]" aria-hidden="true" />{c}</li>)}
+            {CHECKS.map(c => <li key={c} className="inline-flex items-center gap-2"><CheckIcon size={15} weight="bold" className="text-[#FF8A00]" aria-hidden="true" />{c}</li>)}
           </ul>
         </div>
         <div className="lg:col-span-5"><ReportCard /></div>

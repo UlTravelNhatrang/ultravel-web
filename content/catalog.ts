@@ -3,12 +3,12 @@ import { PHOTOS } from './photos';
 // Sample catalogue shared by the home page and (later) the hotel, tour and listing pages.
 // Every name, price and rating here is placeholder data: replace with real data before launch.
 
-export type Hotel = { slug: string; name: string; area: string; kind: string; stars: number; rating: number; reviews: number; price: number; oldPrice?: number; badge?: string; photo: string };
-export type TourItem = { slug: string; title: string; area: string; duration: string; group: string; rating: number; reviews: number; price: number; oldPrice?: number; badge?: string; photo: string };
-export type Eatery = { slug: string; name: string; kind: string; area: string; price: string; rating: number; reviews: number; open: string; photo: string };
-export type TopDestination = { name: string; region: string; photo: string; posts: number; hotels: number; tours: number };
-export type Story = { title: string; category: string; date: string; read: number; excerpt: string; photo: string; href?: string };
-export type Testimonial = { name: string; from: string; trip: string; quote: string };
+export interface Hotel { slug: string; name: string; area: string; kind: string; stars: number; rating: number; reviews: number; price: number; oldPrice?: number; badge?: string; photo: string }
+export interface TourItem { slug: string; title: string; area: string; duration: string; group: string; rating: number; reviews: number; price: number; oldPrice?: number; badge?: string; photo: string }
+export interface Eatery { slug: string; name: string; kind: string; area: string; price: string; rating: number; reviews: number; open: string; photo: string }
+export interface TopDestination { name: string; region: string; photo: string; posts: number; hotels: number; tours: number }
+export interface Story { title: string; category: string; date: string; read: number; excerpt: string; photo: string; href?: string }
+export interface Testimonial { name: string; from: string; trip: string; quote: string }
 
 // Cycles through a photo pool so long lists never run out of pictures. Pools hold Nha Trang photos only.
 const pick = (pool: readonly string[], i: number) => pool[i % pool.length];

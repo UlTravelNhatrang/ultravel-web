@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import type { ReactNode } from 'react';
 
-type Props = {
+interface Props {
   id: string;
   eyebrow: string;
   title?: ReactNode;
@@ -10,7 +10,7 @@ type Props = {
   link?: { href: string; label: string };
   /** Centred heading (title and sub stacked in the middle; put the link elsewhere). */
   center?: boolean;
-};
+}
 
 /**
  * Section heading: small eyebrow, title (put the accent phrase in <em className="it">), optional link right.

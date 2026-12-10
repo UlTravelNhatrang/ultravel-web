@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { ArrowRight, BookOpenText, Compass, House, Megaphone, Storefront } from '@phosphor-icons/react/dist/ssr';
+import { ArrowRightIcon, BookOpenTextIcon, CompassIcon, HouseIcon, MegaphoneIcon, StorefrontIcon } from '@phosphor-icons/react/dist/ssr';
 import { SONG_XANH_CAFE } from '@/content/reviews/song-xanh-cafe';
 import { LICH_TRINH_3N2D } from '@/content/posts/lich-trinh-nha-trang-3-ngay-2-dem';
 import { postPath } from '@/lib/posts';
@@ -7,11 +7,11 @@ import { reviewPath } from '@/lib/reviews';
 import { ROUTES } from '@/lib/routes';
 
 const WAYS = [
-  { href: '/', label: 'Trang chủ', note: 'Bắt đầu lại từ đầu', Icon: House },
-  { href: ROUTES.guides, label: 'Cẩm nang', note: 'Lịch trình, chi phí, mẹo', Icon: BookOpenText },
-  { href: reviewPath(SONG_XANH_CAFE), label: SONG_XANH_CAFE.name, note: 'Review mới nhất', Icon: Storefront },
-  { href: postPath(LICH_TRINH_3N2D), label: LICH_TRINH_3N2D.shortTitle, note: 'Bài đọc nhiều', Icon: Compass },
-  { href: ROUTES.b2b, label: 'Marketing du lịch', note: 'Cho chủ cơ sở', Icon: Megaphone },
+  { href: '/', label: 'Trang chủ', note: 'Bắt đầu lại từ đầu', Icon: HouseIcon },
+  { href: ROUTES.guides, label: 'Cẩm nang', note: 'Lịch trình, chi phí, mẹo', Icon: BookOpenTextIcon },
+  { href: reviewPath(SONG_XANH_CAFE), label: SONG_XANH_CAFE.name, note: 'Review mới nhất', Icon: StorefrontIcon },
+  { href: postPath(LICH_TRINH_3N2D), label: LICH_TRINH_3N2D.shortTitle, note: 'Bài đọc nhiều', Icon: CompassIcon },
+  { href: ROUTES.b2b, label: 'Marketing du lịch', note: 'Cho chủ cơ sở', Icon: MegaphoneIcon },
 ];
 
 /** The "0" of 404: a compass whose needle spins, then keeps searching. */
@@ -74,7 +74,7 @@ export function NotFoundView() {
           </h1>
           <p className="hero-fade text-[1.1rem] leading-relaxed text-ink/80 mt-5 max-w-[48ch]">Trang này đã đổi địa chỉ, chưa được viết, hoặc đi ra đảo chưa về. Để Ultravel chỉ đường quay lại nhé.</p>
           <div className="hero-fade flex flex-wrap gap-3 mt-8">
-            <Link href="/" className="ct-primary pr-1.5"><span>Về trang chủ</span><span className="ct-primary-arr" aria-hidden="true"><ArrowRight size={14} weight="bold" /></span></Link>
+            <Link href="/" className="ct-primary pr-1.5"><span>Về trang chủ</span><span className="ct-primary-arr" aria-hidden="true"><ArrowRightIcon size={14} weight="bold" /></span></Link>
             <Link href={ROUTES.guides} className="ct-secondary px-5">Đọc cẩm nang</Link>
           </div>
 
@@ -86,7 +86,7 @@ export function NotFoundView() {
                   <Link href={href} className="nf-way group">
                     <span className="nf-way-ico" aria-hidden="true"><Icon size={18} weight="duotone" /></span>
                     <span className="min-w-0"><span className="font-semibold block truncate">{label}</span><span className="text-sm text-ink/70">{note}</span></span>
-                    <ArrowRight size={16} className="nf-way-arr" aria-hidden="true" />
+                    <ArrowRightIcon size={16} className="nf-way-arr" aria-hidden="true" />
                   </Link>
                 </li>
               ))}

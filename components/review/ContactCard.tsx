@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from 'react';
-import { ArrowUpRight, Check, Clock, Copy, Globe, MapPin, NavigationArrow, Phone } from '@phosphor-icons/react';
+import { ArrowUpRightIcon, CheckIcon, ClockIcon, CopyIcon, GlobeIcon, MapPinIcon, NavigationArrowIcon, PhoneIcon } from '@phosphor-icons/react';
 import { ZaloIcon } from '@/components/ui/ZaloIcon';
 import { copyText } from '@/lib/clipboard';
 import { directionsUrl, zaloUrl } from '@/lib/reviews';
@@ -9,24 +9,25 @@ import type { Review } from '@/types/review';
 import { OpenStatus } from './OpenStatus';
 
 // Today's weekday (0 = Sunday) in the visitor's timezone; null while prerendering and hydrating.
-const subscribe = (cb: () => void) => { const t = setInterval(cb, 60_000); return () => clearInterval(t); };
+const subscribe = (cb: () => void) => { const t = setInterval(cb, 60_000); return () => { clearInterval(t); }; };
 const useWeekday = () => useSyncExternalStore(subscribe, () => new Date().getDay(), () => null);
 
 function CopyButton({ value, label }: { value: string; label: string }) {
   const [done, setDone] = useState(false);
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
-  useEffect(() => () => clearTimeout(timer.current), []);
+  useEffect(() => () => { clearTimeout(timer.current); }, []);
   const copy = () => {
-    copyText(value).then(ok => {
+    // copyText không bao giờ reject (tự bắt lỗi, trả false), nên chỉ cần đánh dấu là không chờ.
+    void copyText(value).then(ok => {
       if (!ok) return;
       setDone(true);
       clearTimeout(timer.current);
-      timer.current = setTimeout(() => setDone(false), 1800);
+      timer.current = setTimeout(() => { setDone(false); }, 1800);
     });
   };
   return (
     <button type="button" onClick={copy} className={`ct-action ${done ? 'is-done' : ''}`} aria-label={`Sao chép ${label}`} title={`Sao chép ${label}`}>
-      {done ? <Check size={15} weight="bold" aria-hidden="true" /> : <Copy size={15} aria-hidden="true" />}
+      {done ? <CheckIcon size={15} weight="bold" aria-hidden="true" /> : <CopyIcon size={15} aria-hidden="true" />}
       <span className="sr-only" aria-live="polite">{done ? 'Đã sao chép' : ''}</span>
     </button>
   );
@@ -56,22 +57,22 @@ export function ContactCard({ review: r }: { review: Review }) {
       </div>
 
       <ul className="ct-list">
-        <InfoRow icon={<MapPin size={17} />} label="Địa chỉ" action={<CopyButton value={r.address} label="địa chỉ" />}>
+        <InfoRow icon={<MapPinIcon size={17} />} label="Địa chỉ" action={<CopyButton value={r.address} label="địa chỉ" />}>
           {r.address}
         </InfoRow>
-        <InfoRow icon={<Phone size={17} />} label="Điện thoại" action={<CopyButton value={r.phone} label="số điện thoại" />}>
+        <InfoRow icon={<PhoneIcon size={17} />} label="Điện thoại" action={<CopyButton value={r.phone} label="số điện thoại" />}>
           <a href={tel} className="ct-link tabular-nums">{r.phone}</a>
         </InfoRow>
         <InfoRow
-          icon={<Globe size={17} />}
+          icon={<GlobeIcon size={17} />}
           label="Website"
-          action={<a href={site} target="_blank" rel="noopener noreferrer" className="ct-action" aria-label={`Mở ${r.website} trong tab mới`} tabIndex={-1}><ArrowUpRight size={15} aria-hidden="true" /></a>}
+          action={<a href={site} target="_blank" rel="noopener noreferrer" className="ct-action" aria-label={`Mở ${r.website} trong tab mới`} tabIndex={-1}><ArrowUpRightIcon size={15} aria-hidden="true" /></a>}
         >
           <a href={site} target="_blank" rel="noopener noreferrer" className="ct-link break-all">
             {r.website.replace(/^https?:\/\//, '')}<span className="sr-only"> (mở trong tab mới)</span>
           </a>
         </InfoRow>
-        <InfoRow icon={<Clock size={17} />} label="Giờ mở cửa">
+        <InfoRow icon={<ClockIcon size={17} />} label="Giờ mở cửa">
           <dl className="ct-hours">
             {r.hours.map(h => {
               const isToday = today !== null && h.days.includes(today);
@@ -90,11 +91,11 @@ export function ContactCard({ review: r }: { review: Review }) {
         <a href={zaloUrl(r.zalo)} target="_blank" rel="noopener noreferrer" className="ct-primary">
           <span className="ct-zalo"><ZaloIcon size={22} /></span>
           <span className="flex-1">Đặt bàn qua Zalo</span>
-          <span className="ct-primary-arr" aria-hidden="true"><ArrowUpRight size={14} weight="bold" /></span>
+          <span className="ct-primary-arr" aria-hidden="true"><ArrowUpRightIcon size={14} weight="bold" /></span>
         </a>
         <div className="grid grid-cols-2 gap-2">
-          <a href={directionsUrl(r)} target="_blank" rel="noopener noreferrer" className="ct-secondary"><NavigationArrow size={15} aria-hidden="true" />Chỉ đường</a>
-          <a href={tel} className="ct-secondary"><Phone size={15} aria-hidden="true" />Gọi quán</a>
+          <a href={directionsUrl(r)} target="_blank" rel="noopener noreferrer" className="ct-secondary"><NavigationArrowIcon size={15} aria-hidden="true" />Chỉ đường</a>
+          <a href={tel} className="ct-secondary"><PhoneIcon size={15} aria-hidden="true" />Gọi quán</a>
         </div>
       </div>
     </div>

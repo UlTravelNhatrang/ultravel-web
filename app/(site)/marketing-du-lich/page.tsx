@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { Check } from '@phosphor-icons/react/dist/ssr';
+import { CheckIcon } from '@phosphor-icons/react/dist/ssr';
 import { AuditForm } from '@/components/b2b/AuditForm';
 import { B2BHero } from '@/components/b2b/B2BHero';
 import { Industries } from '@/components/b2b/Industries';
@@ -13,6 +13,7 @@ import { SectionNav } from '@/components/ui/SectionNav';
 import { B2B_FAQ, SERVICES } from '@/content/b2b';
 import { ROUTES } from '@/lib/routes';
 import { absUrl, breadcrumbLd } from '@/lib/site';
+import { JsonLd } from '@/components/ui/JsonLd';
 
 const TITLE = 'Marketing du lịch Nha Trang cho nhà hàng, khách sạn, lữ hành | Ultravel';
 const DESCRIPTION = 'SEO Local, Google Maps, review, quảng cáo, website, ấn phẩm và OTA cho doanh nghiệp du lịch Nha Trang. Nhận audit miễn phí.';
@@ -98,13 +99,13 @@ export default function B2BPage() {
               <h2 id="lien-he-t" className="mega text-h2 mt-4">Audit miễn phí trong 24 giờ<span className="text-[#FF8A00]">.</span></h2>
               <p className="text-cloud/75 mt-5 text-[1.05rem] leading-relaxed max-w-[44ch]">Chúng tôi xem hồ sơ Google Maps, website và hiện diện online của bạn, rồi gửi lại những việc nên làm trước.</p>
               <ul className="grid gap-3 mt-7">
-                {PROMISES.map(p => <li key={p} className="flex items-center gap-3"><span className="b2b-check is-light"><Check size={12} weight="bold" aria-hidden="true" /></span>{p}</li>)}
+                {PROMISES.map(p => <li key={p} className="flex items-center gap-3"><span className="b2b-check is-light"><CheckIcon size={12} weight="bold" aria-hidden="true" /></span>{p}</li>)}
               </ul>
             </div>
             <div className="lg:col-span-7"><AuditForm /></div>
           </div>
         </section>
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(JSON_LD).replace(/</g, '\\u003c') }} />
+        <JsonLd data={JSON_LD} />
       </main>
     </>
   );

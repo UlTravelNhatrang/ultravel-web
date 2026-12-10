@@ -1,6 +1,6 @@
 /** Cẩm nang du lịch archive: destinations grouped by region, as listed in the menu. */
-export type Destination = { slug: string; name: string; region: string };
-export type Region = { key: string; label: string; places: Destination[] };
+export interface Destination { slug: string; name: string; region: string }
+export interface Region { key: string; label: string; places: Destination[] }
 
 /** "Hà Nội" -> "ha-noi" (đ -> d, tone marks removed). */
 export const slugify = (s: string) =>

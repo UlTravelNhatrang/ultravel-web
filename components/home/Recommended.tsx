@@ -5,6 +5,7 @@ import { useState } from 'react';
 import { EateryCard, HotelCard, TourCard } from '@/components/cards/Cards';
 import { HOTELS, RESORTS, RESTAURANTS, TOURS } from '@/content/catalog';
 import { SONG_XANH_CAFE } from '@/content/reviews/song-xanh-cafe';
+import { mustFind } from '@/lib/collections';
 import { reviewPath } from '@/lib/reviews';
 import { ROUTES } from '@/lib/routes';
 import { HomeHead } from './HomeHead';
@@ -26,14 +27,14 @@ const eateryHref = (slug: string) => (slug === SONG_XANH_CAFE.slug ? reviewPath(
 /** "Booking": tours, hotels, resorts and restaurants, one tab at a time. */
 export function Recommended() {
   const [tab, setTab] = useState<Key>('tour');
-  const t = TABS.find(x => x.key === tab)!;
+  const t = mustFind(TABS, x => x.key === tab, `tab ${tab}`);
 
   return (
     <section className="wrap hsec" aria-labelledby="rec-t">
       <HomeHead id="rec-t" eyebrow="Booking" center title={<>Đã đi thử, <em className="it">đáng để đặt</em></>} sub={<>Tour, khách sạn và nhà hàng chúng tôi đã trả tiền thật, giá ghi rõ ngày kiểm tra</>} />
       <div className="rtabs-wrap"><div className="rtabs" role="tablist" aria-label="Loại dịch vụ">
         {TABS.map(x => (
-          <button key={x.key} type="button" role="tab" id={`rec-tab-${x.key}`} aria-selected={tab === x.key} aria-controls="rec-panel" onClick={() => setTab(x.key)}>{x.label}</button>
+          <button key={x.key} type="button" role="tab" id={`rec-tab-${x.key}`} aria-selected={tab === x.key} aria-controls="rec-panel" onClick={() => { setTab(x.key); }}>{x.label}</button>
         ))}
       </div></div>
       <div id="rec-panel" role="tabpanel" aria-labelledby={`rec-tab-${tab}`} className="rgrid">

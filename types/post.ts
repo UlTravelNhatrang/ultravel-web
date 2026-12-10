@@ -18,11 +18,11 @@ export type PostBlock =
   /** Card for a place that has its own review page (by review slug). */
   | { type: 'place'; review: string; note: string };
 
-export type PostSection = { id: string; title: string; blocks: PostBlock[] };
+export interface PostSection { id: string; title: string; blocks: PostBlock[] }
 
-export type RelatedPost = { title: string; kicker: string; photo: string; href?: string };
+export interface RelatedPost { title: string; kicker: string; photo: string; href?: string }
 
-export type Post = {
+export interface Post {
   slug: string;
   category: 'cam-nang';
   title: string;
@@ -42,4 +42,4 @@ export type Post = {
   faq: FaqItem[];
   tags: string[];
   related: RelatedPost[];
-};
+}

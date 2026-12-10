@@ -1,10 +1,10 @@
 import Image from 'next/image';
-import { ChatCircleDots } from '@phosphor-icons/react/dist/ssr';
+import { ChatCircleDotsIcon } from '@phosphor-icons/react/dist/ssr';
 import type { FaqItem } from '@/types/content';
 import { Rich } from './Rich';
 import { ZaloIcon } from './ZaloIcon';
 
-export type FaqAsk = { title: string; text: string; href: string; label: string };
+export interface FaqAsk { title: string; text: string; href: string; label: string }
 
 /**
  * "Ask a local" Q&A board: numbered questions, each answer arrives as a chat reply
@@ -41,7 +41,7 @@ export function FaqBoard({ items, byline, ask }: { items: FaqItem[]; byline: str
             <p className="text-base text-ink/75 mt-0.5">{ask.text}</p>
           </div>
           <a href={ask.href} target={ask.href.startsWith('http') ? '_blank' : undefined} rel={ask.href.startsWith('http') ? 'noopener noreferrer' : undefined} className="faq-ask-btn">
-            {ask.href.includes('zalo.me') ? <span className="ct-zalo"><ZaloIcon size={20} /></span> : <ChatCircleDots size={18} weight="fill" aria-hidden="true" />}
+            {ask.href.includes('zalo.me') ? <span className="ct-zalo"><ZaloIcon size={20} /></span> : <ChatCircleDotsIcon size={18} weight="fill" aria-hidden="true" />}
             {ask.label}
           </a>
         </div>

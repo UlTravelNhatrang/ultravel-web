@@ -1,6 +1,7 @@
 'use client';
 
-import { useState, type FormEvent } from 'react';
+import { useState, type SubmitEvent } from 'react';
+import { formText } from '@/lib/form-data';
 
 type Field = 'name' | 'contact';
 const FIELDS: { id: Field; label: string; error: string; autoComplete?: string }[] = [
@@ -17,12 +18,12 @@ export function LeadForm() {
   const [errors, setErrors] = useState<Record<Field, boolean>>({ name: false, contact: false });
   const [sent, setSent] = useState(false);
 
-  const onSubmit = (e: FormEvent<HTMLFormElement>) => {
+  const onSubmit = (e: SubmitEvent<HTMLFormElement>) => {
     e.preventDefault();
     const data = new FormData(e.currentTarget);
     const next = {
-      name: !String(data.get('name') ?? '').trim(),
-      contact: !String(data.get('contact') ?? '').trim(),
+      name: !formText(data, 'name'),
+      contact: !formText(data, 'contact'),
     };
     setErrors(next);
     setSent(!next.name && !next.contact);
@@ -64,7 +65,7 @@ export function LeadForm() {
                 required
                 aria-invalid={errors[f.id]}
                 aria-describedby={`lf-${f.id}-err`}
-                onInput={e => onInput(f.id, e.currentTarget.value)}
+                onInput={e => { onInput(f.id, e.currentTarget.value); }}
               />
               <p id={`lf-${f.id}-err`} className={`err ${errors[f.id] ? '' : 'hidden'}`}>{f.error}</p>
               <label htmlFor={`lf-${f.id}`}>{f.label}</label>

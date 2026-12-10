@@ -1,6 +1,7 @@
 import { SOCIAL_LINKS } from '@/content/social-links';
+import { mustFind } from '@/lib/collections';
 
-const ZALO = SOCIAL_LINKS.find(s => s.name === 'Zalo')!;
+const ZALO = mustFind(SOCIAL_LINKS, s => s.name === 'Zalo', 'Zalo social link');
 
 /**
  * The Zalo app mark: the blue chat bubble with the white "Zalo" wordmark (wordmark from Simple Icons, CC0).

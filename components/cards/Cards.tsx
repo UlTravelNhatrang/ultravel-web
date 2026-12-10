@@ -3,7 +3,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { useEffect, useState, type ReactNode } from 'react';
-import { Buildings, Clock, ForkKnife, Heart, MapPin, Star, StarHalf, Users } from '@phosphor-icons/react';
+import { BuildingsIcon, ClockIcon, ForkKnifeIcon, HeartIcon, MapPinIcon, StarIcon, StarHalfIcon, UsersIcon } from '@phosphor-icons/react';
 import { vnd, type Eatery, type Hotel, type TourItem } from '@/content/catalog';
 import { ROUTES } from '@/lib/routes';
 
@@ -17,7 +17,7 @@ function Stars({ value, count }: { value: number; count: number }) {
       <span className="tcard-stars-row" aria-hidden="true">
         {[0, 1, 2, 3, 4].map(i => {
           const left = halves - i * 2;
-          return left >= 2 ? <Star key={i} size={15} weight="fill" /> : left === 1 ? <StarHalf key={i} size={15} weight="fill" /> : <Star key={i} size={15} />;
+          return left >= 2 ? <StarIcon key={i} size={15} weight="fill" /> : left === 1 ? <StarHalfIcon key={i} size={15} weight="fill" /> : <StarIcon key={i} size={15} />;
         })}
       </span>
       <b>{fmt(value)}</b><span className="tcard-n">({count})</span>
@@ -28,7 +28,7 @@ function Stars({ value, count }: { value: number; count: number }) {
 
 const savedKey = (id: string) => `ultravel:saved:${id}`;
 
-/** Heart on the photo: saves the item in this browser. */
+/** HeartIcon on the photo: saves the item in this browser. */
 function SaveButton({ id, name }: { id: string; name: string }) {
   const [saved, setSaved] = useState(false);
   useEffect(() => {
@@ -41,12 +41,12 @@ function SaveButton({ id, name }: { id: string; name: string }) {
   };
   return (
     <button type="button" onClick={toggle} aria-pressed={saved} aria-label={`Lưu ${name}`} className={`tcard-save ${saved ? 'is-on' : ''}`}>
-      <Heart size={17} weight={saved ? 'fill' : 'bold'} aria-hidden="true" />
+      <HeartIcon size={17} weight={saved ? 'fill' : 'bold'} aria-hidden="true" />
     </button>
   );
 }
 
-type CardProps = {
+interface CardProps {
   id: string;
   href: string;
   photo: string;
@@ -56,7 +56,7 @@ type CardProps = {
   reviews: number;
   price: ReactNode;
   meta: { icon: ReactNode; text: string }[];
-};
+}
 
 /**
  * Listing card: rounded photo (badge, save heart), then straight on the page a rating / price line,
@@ -103,7 +103,7 @@ export function HotelCard({ h, base = ROUTES.hotels }: { h: Hotel; base?: string
     <Card
       id={`stay:${h.slug}`} href={`${base}/${h.slug}`} photo={h.photo} name={h.name} badge={h.badge} rating={h.rating} reviews={h.reviews}
       price={<Price value={h.price} old={h.oldPrice} unit="đêm" />}
-      meta={[{ icon: <MapPin {...ic} />, text: h.area }, { icon: <Buildings {...ic} />, text: `${h.kind} ${h.stars} sao` }]}
+      meta={[{ icon: <MapPinIcon {...ic} />, text: h.area }, { icon: <BuildingsIcon {...ic} />, text: `${h.kind} ${h.stars} sao` }]}
     />
   );
 }
@@ -113,7 +113,7 @@ export function TourCard({ t }: { t: TourItem }) {
     <Card
       id={`tour:${t.slug}`} href={`${ROUTES.tours}/${t.slug}`} photo={t.photo} name={t.title} badge={t.badge} rating={t.rating} reviews={t.reviews}
       price={<Price value={t.price} old={t.oldPrice} unit="khách" />}
-      meta={[{ icon: <MapPin {...ic} />, text: t.area }, { icon: <Clock {...ic} />, text: t.duration }, { icon: <Users {...ic} />, text: t.group }]}
+      meta={[{ icon: <MapPinIcon {...ic} />, text: t.area }, { icon: <ClockIcon {...ic} />, text: t.duration }, { icon: <UsersIcon {...ic} />, text: t.group }]}
     />
   );
 }
@@ -123,7 +123,7 @@ export function EateryCard({ e, href }: { e: Eatery; href: string }) {
     <Card
       id={`food:${e.slug}`} href={href} photo={e.photo} name={e.name} rating={e.rating} reviews={e.reviews}
       price={<><span className="tcard-k">khoảng</span><b>{e.price}</b><span className="tcard-k">/người</span></>}
-      meta={[{ icon: <MapPin {...ic} />, text: e.area }, { icon: <Clock {...ic} />, text: e.open }, { icon: <ForkKnife {...ic} />, text: e.kind }]}
+      meta={[{ icon: <MapPinIcon {...ic} />, text: e.area }, { icon: <ClockIcon {...ic} />, text: e.open }, { icon: <ForkKnifeIcon {...ic} />, text: e.kind }]}
     />
   );
 }

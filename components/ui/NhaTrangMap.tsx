@@ -3,7 +3,7 @@ const SEA = 'rgb(196 222 247)';
 const INK = '#07327D';
 const caption = { fontFamily: 'var(--font-sans), sans-serif' };
 
-export type MapPin = { x: number; y: number; label: string; active?: boolean };
+export interface MapPin { x: number; y: number; label: string; active?: boolean }
 
 /** Illustrated Nha Trang coastline (land left, sea right) with numbered pins. Used by the hub and review pages. */
 export function NhaTrangMap({ pins, label = 'Bản đồ minh họa Nha Trang', className = '' }: { pins: MapPin[]; label?: string; className?: string }) {

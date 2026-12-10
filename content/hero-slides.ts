@@ -6,14 +6,14 @@ import { PHOTOS } from './photos';
  * and copy of each slide; the hero renders whatever this list holds (one slide = no dots).
  * Photos: placeholders, replace before launch.
  */
-export type HeroSlide = {
+export interface HeroSlide {
   id: string;
   image: string;
   alt: string;
   title: string;
   sub: string;
   cta: { label: string; href: string };
-};
+}
 
 export const HERO_SLIDES: HeroSlide[] = [
   {

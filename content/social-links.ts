@@ -1,5 +1,5 @@
 /** Social profiles for the footer. Icons: Simple Icons (CC0). Replace href with the real profile URLs. */
-export type SocialLink = { name: string; brand: string; size: number; href: string; path: string };
+export interface SocialLink { name: string; brand: string; size: number; href: string; path: string }
 
 export const SOCIAL_LINKS: SocialLink[] = [
   {

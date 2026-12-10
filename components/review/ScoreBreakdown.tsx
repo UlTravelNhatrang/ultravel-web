@@ -1,5 +1,5 @@
 import type { CSSProperties } from 'react';
-import { Check, WarningCircle } from '@phosphor-icons/react/dist/ssr';
+import { CheckIcon, WarningCircleIcon } from '@phosphor-icons/react/dist/ssr';
 import type { Review } from '@/types/review';
 import { ReviewSection } from './ReviewSection';
 
@@ -22,13 +22,13 @@ export function ScoreBreakdown({ review: r }: { review: Review }) {
         <div className="soft-card p-5 md:p-6">
           <h3 className="hd text-xl">Điểm cộng</h3>
           <ul className="mt-4 grid gap-3">
-            {r.pros.map(t => <li key={t} className="flex gap-3"><span className="mark-ok"><Check size={14} weight="bold" aria-hidden="true" /></span>{t}</li>)}
+            {r.pros.map(t => <li key={t} className="flex gap-3"><span className="mark-ok"><CheckIcon size={14} weight="bold" aria-hidden="true" /></span>{t}</li>)}
           </ul>
         </div>
         <div className="soft-card p-5 md:p-6">
           <h3 className="hd text-xl">Cần lưu ý</h3>
           <ul className="mt-4 grid gap-3">
-            {r.cons.map(t => <li key={t} className="flex gap-3"><span className="mark-warn"><WarningCircle size={14} weight="bold" aria-hidden="true" /></span>{t}</li>)}
+            {r.cons.map(t => <li key={t} className="flex gap-3"><span className="mark-warn"><WarningCircleIcon size={14} weight="bold" aria-hidden="true" /></span>{t}</li>)}
           </ul>
         </div>
       </div>

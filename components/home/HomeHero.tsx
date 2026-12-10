@@ -27,7 +27,7 @@ export function HomeHero() {
   useEffect(() => {
     if (!many || paused || !motionOK()) return;
     const t = setTimeout(() => { setMoved(true); setI(n => (n + 1) % slides.length); }, AUTOPLAY_MS);
-    return () => clearTimeout(t);
+    return () => { clearTimeout(t); };
   }, [i, paused, many, slides.length]);
 
   const go = (n: number) => { setMoved(true); setI(n); };
@@ -38,10 +38,10 @@ export function HomeHero() {
       <div
         ref={rootRef}
         className="hh"
-        onPointerEnter={e => e.pointerType === 'mouse' && setPaused(true)}
-        onPointerLeave={e => e.pointerType === 'mouse' && setPaused(false)}
-        onFocus={() => setPaused(true)}
-        onBlur={e => { if (!rootRef.current?.contains(e.relatedTarget as Node)) setPaused(false); }}
+        onPointerEnter={e => { if (e.pointerType === 'mouse') setPaused(true); }}
+        onPointerLeave={e => { if (e.pointerType === 'mouse') setPaused(false); }}
+        onFocus={() => { setPaused(true); }}
+        onBlur={e => { if (!rootRef.current?.contains(e.relatedTarget)) setPaused(false); }}
       >
         {slides.map((x, k) => (
           <Image
@@ -76,7 +76,7 @@ export function HomeHero() {
         {many && (
           <div className="hh-dots" role="group" aria-label="Chọn ảnh">
             {slides.map((x, k) => (
-              <button key={x.id} type="button" className={k === i ? 'is-on' : ''} onClick={() => go(k)} aria-label={`Ảnh ${k + 1} / ${slides.length}`} aria-current={k === i ? 'true' : undefined} />
+              <button key={x.id} type="button" className={k === i ? 'is-on' : ''} onClick={() => { go(k); }} aria-label={`Ảnh ${k + 1} / ${slides.length}`} aria-current={k === i ? 'true' : undefined} />
             ))}
           </div>
         )}

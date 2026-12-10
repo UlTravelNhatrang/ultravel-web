@@ -1,11 +1,12 @@
 'use client';
 
-import { useEffect, useRef, useState, type FormEvent } from 'react';
-import { Star, X } from '@phosphor-icons/react';
+import { useEffect, useRef, useState, type SubmitEvent } from 'react';
+import { StarIcon, XIcon } from '@phosphor-icons/react';
+import { formText } from '@/lib/form-data';
 import type { TravellerType } from '@/types/review';
 
 const TYPES: TravellerType[] = ['Cặp đôi', 'Gia đình', 'Nhóm bạn', 'Đi một mình'];
-type Errors = { stars?: boolean; name?: boolean; text?: boolean };
+interface Errors { stars?: boolean; name?: boolean; text?: boolean }
 const MIN_TEXT = 20;
 
 /**
@@ -29,30 +30,30 @@ export function ReviewDialog({ placeName }: { placeName: string }) {
       ref.current?.showModal();
     };
     document.addEventListener('click', open);
-    return () => document.removeEventListener('click', open);
+    return () => { document.removeEventListener('click', open); };
   }, []);
 
-  const onSubmit = (e: FormEvent<HTMLFormElement>) => {
+  const onSubmit = (e: SubmitEvent<HTMLFormElement>) => {
     e.preventDefault();
     const data = new FormData(e.currentTarget);
     const next: Errors = {
       stars: stars === 0,
-      name: !String(data.get('name') ?? '').trim(),
-      text: String(data.get('text') ?? '').trim().length < MIN_TEXT,
+      name: !formText(data, 'name'),
+      text: formText(data, 'text').length < MIN_TEXT,
     };
     setErrors(next);
     if (!next.stars && !next.name && !next.text) { setSent(true); e.currentTarget.reset(); setStars(0); }
   };
 
   return (
-    <dialog ref={ref} className="rv-dialog" aria-labelledby="rv-dialog-title" onClick={e => { if (e.target === ref.current) ref.current?.close(); }}>
+    <dialog ref={ref} className="rv-dialog" aria-labelledby="rv-dialog-title" onClick={e => { if (e.target === ref.current) ref.current.close(); }}>
       <div className="p-6 md:p-8">
         <div className="flex items-start justify-between gap-4">
           <div>
             <p className="caption text-ink/70">{placeName}</p>
             <h2 id="rv-dialog-title" className="hd text-h2 mt-1">Viết đánh giá<span className="text-orange">.</span></h2>
           </div>
-          <button type="button" onClick={() => ref.current?.close()} className="lb-btn !bg-navy/5 !text-ink" aria-label="Đóng"><X size={18} /></button>
+          <button type="button" onClick={() => ref.current?.close()} className="lb-btn !bg-navy/5 !text-ink" aria-label="Đóng"><XIcon size={18} /></button>
         </div>
 
         {sent ? (
@@ -64,10 +65,10 @@ export function ReviewDialog({ placeName }: { placeName: string }) {
           <form noValidate onSubmit={onSubmit} className="grid gap-5 mt-6">
             <fieldset>
               <legend className="caption text-ink/70 mb-2">Bạn chấm mấy sao?</legend>
-              <div className="flex gap-1" onMouseLeave={() => setHover(0)}>
+              <div className="flex gap-1" onMouseLeave={() => { setHover(0); }}>
                 {[1, 2, 3, 4, 5].map(n => (
-                  <button key={n} type="button" className="star-pick" aria-label={`${n} sao`} aria-pressed={stars === n} onMouseEnter={() => setHover(n)} onClick={() => { setStars(n); setErrors(x => ({ ...x, stars: false })); }}>
-                    <Star size={30} weight={(hover || stars) >= n ? 'fill' : 'regular'} />
+                  <button key={n} type="button" className="star-pick" aria-label={`${n} sao`} aria-pressed={stars === n} onMouseEnter={() => { setHover(n); }} onClick={() => { setStars(n); setErrors(x => ({ ...x, stars: false })); }}>
+                    <StarIcon size={30} weight={(hover || stars) >= n ? 'fill' : 'regular'} />
                   </button>
                 ))}
               </div>

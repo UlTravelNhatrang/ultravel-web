@@ -6,7 +6,7 @@ import { PHOTOS } from './photos';
 // Guide archive (/cam-nang): published posts first, then planned ones ("Sắp đăng", no link yet).
 // Planned entries are placeholders: replace them as the real posts are written.
 
-export type BlogItem = {
+export interface BlogItem {
   title: string;
   category: string;
   date: string;
@@ -15,7 +15,7 @@ export type BlogItem = {
   photo: string;
   /** Present only once the post has a page. */
   href?: string;
-};
+}
 
 const PLANNED_EXTRA: BlogItem[] = [
   { title: 'Hòn Mun mùa nào nước trong nhất?', category: 'Điểm đến', date: '03.11.2026', author: 'Ultravel', excerpt: 'Tháng đẹp để lặn ngắm san hô, chọn tour nhóm nhỏ và những thứ nên mang theo.', photo: PHOTOS.place3[2] },

@@ -1,12 +1,12 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import type { Icon } from '@phosphor-icons/react';
-import { BookOpenText, Handshake, MapTrifold, Megaphone, Storefront, SuitcaseRolling, UsersThree } from '@phosphor-icons/react/dist/ssr';
+import { BookOpenTextIcon, HandshakeIcon, MapTrifoldIcon, MegaphoneIcon, StorefrontIcon, SuitcaseRollingIcon, UsersThreeIcon } from '@phosphor-icons/react/dist/ssr';
 import { EXPERIENCE, SERVICES, type ExperienceStat, type ServiceIcon } from '@/content/home-services';
 import { HomeHead } from './HomeHead';
 
-const SERVICE_ICON: Record<ServiceIcon, Icon> = { guide: BookOpenText, booking: SuitcaseRolling, partner: Handshake, marketing: Megaphone };
-const STAT_ICON: Record<ExperienceStat['icon'], Icon> = { map: MapTrifold, store: Storefront, locals: UsersThree };
+const SERVICE_ICON: Record<ServiceIcon, Icon> = { guide: BookOpenTextIcon, booking: SuitcaseRollingIcon, partner: HandshakeIcon, marketing: MegaphoneIcon };
+const STAT_ICON: Record<ExperienceStat['icon'], Icon> = { map: MapTrifoldIcon, store: StorefrontIcon, locals: UsersThreeIcon };
 
 /**
  * "All in one": four services in a row, then a full-width photo whose top edge is cut into a

@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { headerHeight, motionOK, placeBlob, smoothTo } from '@/lib/motion';
 
-export type SectionLink = { id: string; label: string };
+export interface SectionLink { id: string; label: string }
 
 /**
  * Sticky pill tabs for a long page (review body, B2B page). The white bubble follows the section being read,

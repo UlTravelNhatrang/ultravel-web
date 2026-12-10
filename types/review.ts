@@ -1,20 +1,20 @@
 /** Day numbers follow Date#getDay(): 0 = Chủ nhật, 1 = Thứ 2 … 6 = Thứ 7. */
-export type OpeningHours = { label: string; days: number[]; open: string; close: string };
+export interface OpeningHours { label: string; days: number[]; open: string; close: string }
 
 export type TravellerType = 'Cặp đôi' | 'Gia đình' | 'Nhóm bạn' | 'Đi một mình';
 
-export type GuestReview = {
+export interface GuestReview {
   name: string;
   type: TravellerType;
   stars: 1 | 2 | 3 | 4 | 5;
   /** dd.mm.yyyy */
   date: string;
   text: string;
-};
+}
 
-export type NearbyPlace = { name: string; kind: string; distance: string };
+export interface NearbyPlace { name: string; kind: string; distance: string }
 
-export type Review = {
+export interface Review {
   slug: string;
   city: 'nha-trang';
   category: 'an-gi' | 'uong-gi' | 'choi-gi';
@@ -65,4 +65,4 @@ export type Review = {
   nearbySights: NearbyPlace[];
   faq: { q: string; a: string }[];
   voucher?: { code: string; title: string; terms: string; expires: string };
-};
+}

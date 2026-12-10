@@ -1,4 +1,4 @@
-import { Check } from '@phosphor-icons/react/dist/ssr';
+import { CheckIcon } from '@phosphor-icons/react/dist/ssr';
 import { Photo } from '@/components/ui/Photo';
 import { CASES, PLANS, SINGLE_SERVICES, STEPS } from '@/content/b2b';
 import { B2BSection } from './parts';
@@ -59,7 +59,7 @@ export function Pricing() {
             </p>
             <ul className="grid gap-2.5 mt-6 mb-8">
               {p.items.map(it => (
-                <li key={it} className="flex gap-2.5 items-start"><span className="b2b-check"><Check size={12} weight="bold" aria-hidden="true" /></span>{it}</li>
+                <li key={it} className="flex gap-2.5 items-start"><span className="b2b-check"><CheckIcon size={12} weight="bold" aria-hidden="true" /></span>{it}</li>
               ))}
             </ul>
             <a href="#lien-he" className={`mt-auto ${p.hot ? 'ct-primary is-accent justify-center' : 'ct-secondary'}`}>Chọn gói {p.name}</a>

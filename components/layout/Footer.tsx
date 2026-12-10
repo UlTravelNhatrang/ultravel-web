@@ -1,7 +1,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import type { CSSProperties } from 'react';
-import { ArrowUp, CaretRight, EnvelopeSimple, MapPinLine, PhoneCall } from '@phosphor-icons/react/dist/ssr';
+import { ArrowUpIcon, CaretRightIcon, EnvelopeSimpleIcon, MapPinLineIcon, PhoneCallIcon } from '@phosphor-icons/react/dist/ssr';
 import { CONTACT, FOOTER_COLUMNS } from '@/content/footer';
 import { SOCIAL_LINKS } from '@/content/social-links';
 import { NewsletterForm } from './NewsletterForm';
@@ -20,7 +20,7 @@ export function Footer() {
             <h2 className="ft-h">{col.title}</h2>
             <ul className="ft-links">
               {col.links.map(l => (
-                <li key={l.label}><Link href={l.href}><CaretRight size={14} weight="bold" aria-hidden="true" />{l.label}</Link></li>
+                <li key={l.label}><Link href={l.href}><CaretRightIcon size={14} weight="bold" aria-hidden="true" />{l.label}</Link></li>
               ))}
             </ul>
           </nav>
@@ -29,9 +29,9 @@ export function Footer() {
         <div>
           <h2 className="ft-h">Liên hệ</h2>
           <ul className="ft-contact">
-            <li><MapPinLine size={20} aria-hidden="true" /><span>{CONTACT.address}</span></li>
-            <li><EnvelopeSimple size={20} aria-hidden="true" /><a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a></li>
-            <li><PhoneCall size={20} aria-hidden="true" /><a href={tel}>{CONTACT.phone}</a></li>
+            <li><MapPinLineIcon size={20} aria-hidden="true" /><span>{CONTACT.address}</span></li>
+            <li><EnvelopeSimpleIcon size={20} aria-hidden="true" /><a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a></li>
+            <li><PhoneCallIcon size={20} aria-hidden="true" /><a href={tel}>{CONTACT.phone}</a></li>
           </ul>
           <div className="ft-social">
             {SOCIAL_LINKS.map(s => (
@@ -54,7 +54,7 @@ export function Footer() {
           <Image src="/assets/ultravel-wordmark-reverse.svg" alt="Ultravel.vn" width={1743} height={272} sizes="(max-width: 767px) 90vw, 50vw" className="ft-wordmark" />
           <div className="ft-copy">
             <p>© 2026 <b>Ultravel</b>. Đã đăng ký bản quyền.</p>
-            <a href="#main" className="ft-top-btn" aria-label="Lên đầu trang"><ArrowUp size={22} weight="bold" aria-hidden="true" /></a>
+            <a href="#main" className="ft-top-btn" aria-label="Lên đầu trang"><ArrowUpIcon size={22} weight="bold" aria-hidden="true" /></a>
           </div>
         </div>
       </div>

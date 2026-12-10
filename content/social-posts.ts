@@ -4,7 +4,7 @@ import { PHOTOS } from './photos';
  * Posts shared from Ultravel's social channels onto the home page. Editable list (CMS-shaped):
  * paste the post URL, a photo and the caption; newest first. Placeholder data, replace before launch.
  */
-export type SocialPost = {
+export interface SocialPost {
   id: string;
   network: 'Facebook' | 'Instagram' | 'TikTok' | 'YouTube';
   href: string;
@@ -13,7 +13,7 @@ export type SocialPost = {
   date: string;
   /** Short engagement line, e.g. "2,4K lượt thích". */
   stat: string;
-};
+}
 
 export const SOCIAL_POSTS: SocialPost[] = [
   { id: 'fb-hai-san', network: 'Facebook', href: '#', photo: PHOTOS.social[0], caption: 'Đi chợ hải sản như người bản xứ: hỏi giá theo ký, nhờ cân trước mặt, không bao giờ bị hớ.', date: '22.11.2026', stat: '2,4K lượt thích' },

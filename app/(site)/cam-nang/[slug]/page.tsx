@@ -14,6 +14,7 @@ import { isoDate } from '@/lib/format';
 import { CATEGORY_PATH, getPost, POSTS, postPath } from '@/lib/posts';
 import { absUrl, breadcrumbLd } from '@/lib/site';
 import type { Post } from '@/types/post';
+import { JsonLd } from '@/components/ui/JsonLd';
 
 type Props = PageProps<'/cam-nang/[slug]'>;
 
@@ -127,7 +128,7 @@ async function PostContent({ params }: Pick<Props, 'params'>) {
         <RelatedPosts post={p} />
         <div className="mb-14 md:mb-20" />
         {/* Kept at the end: Next scrolls to a new page's first element, and a <script> has no position. */}
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd(p)).replace(/</g, '\\u003c') }} />
+        <JsonLd data={jsonLd(p)} />
       </main>
       <ReadingProgress articleId={ARTICLE_ID} />
     </>

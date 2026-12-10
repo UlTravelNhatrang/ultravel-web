@@ -1,7 +1,7 @@
 'use client';
 
 import { useRef, useState, type KeyboardEvent } from 'react';
-import { Crosshair, Stack, TrendUp } from '@phosphor-icons/react';
+import { CrosshairIcon, StackIcon, TrendUpIcon } from '@phosphor-icons/react';
 import { Photo } from '@/components/ui/Photo';
 import { INDUSTRIES, SERVICE_LABEL } from '@/content/b2b';
 
@@ -34,7 +34,7 @@ export function Industries() {
             aria-selected={i === active}
             aria-controls="ind-panel"
             tabIndex={i === active ? 0 : -1}
-            onClick={() => setActive(i)}
+            onClick={() => { setActive(i); }}
             className="b2b-tab"
           >
             {x.label}
@@ -46,15 +46,15 @@ export function Industries() {
         <Photo src={ind.photo} alt={ind.label} width={900} height={700} className="b2b-ind-img" />
         <div className="grid sm:grid-cols-3 gap-px bg-navy/10 rounded-[14px] overflow-hidden self-center">
           <div className="b2b-ind-cell">
-            <p className="caption text-ink/70 flex items-center gap-1.5"><Crosshair size={14} aria-hidden="true" />Mục tiêu</p>
+            <p className="caption text-ink/70 flex items-center gap-1.5"><CrosshairIcon size={14} aria-hidden="true" />Mục tiêu</p>
             <p className=" font-bold text-lg leading-snug tracking-[-0.01em] mt-2">{ind.goal}</p>
           </div>
           <div className="b2b-ind-cell">
-            <p className="caption text-ink/70 flex items-center gap-1.5"><Stack size={14} aria-hidden="true" />Bắt đầu với</p>
+            <p className="caption text-ink/70 flex items-center gap-1.5"><StackIcon size={14} aria-hidden="true" />Bắt đầu với</p>
             <ul className="flex flex-wrap gap-1.5 mt-2.5">{ind.plan.map(k => <li key={k} className="tag-chip !text-[13px]">{SERVICE_LABEL[k]}</li>)}</ul>
           </div>
           <div className="b2b-ind-cell">
-            <p className="caption text-ink/70 flex items-center gap-1.5"><TrendUp size={14} aria-hidden="true" />KPI theo dõi</p>
+            <p className="caption text-ink/70 flex items-center gap-1.5"><TrendUpIcon size={14} aria-hidden="true" />KPI theo dõi</p>
             <p className="font-medium leading-snug mt-2">{ind.kpi}</p>
           </div>
         </div>

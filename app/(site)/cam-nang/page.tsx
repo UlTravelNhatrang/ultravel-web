@@ -4,6 +4,7 @@ import { BlogBanner, BlogSidebar } from '@/components/blog/BlogParts';
 import { BLOG_ITEMS } from '@/content/blog';
 import { ROUTES } from '@/lib/routes';
 import { absUrl, breadcrumbLd } from '@/lib/site';
+import { JsonLd } from '@/components/ui/JsonLd';
 
 const TITLE = 'Cẩm nang du lịch thực tế | Ultravel';
 const DESCRIPTION = 'Lịch trình, chi phí, di chuyển và mẹo thực tế cho chuyến đi. Đội ngũ Ultravel đi thử và ghi rõ ngày cập nhật.';
@@ -23,7 +24,7 @@ const JSON_LD = [
     name: 'Cẩm nang du lịch Ultravel',
     url: absUrl(ROUTES.guides),
     // Only published posts (planned ones have no page yet).
-    hasPart: BLOG_ITEMS.filter(i => i.href).map(i => ({ '@type': 'Article', headline: i.title, url: absUrl(i.href!) })),
+    hasPart: BLOG_ITEMS.flatMap(i => (i.href ? [{ '@type': 'Article', headline: i.title, url: absUrl(i.href) }] : [])),
   },
 ];
 
@@ -33,7 +34,7 @@ export default function GuidesPage() {
     <main id="main" className="overflow-x-clip w-full max-w-full pb-20 md:pb-28">
       <BlogBanner />
       <BlogList sidebar={<BlogSidebar />} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(JSON_LD).replace(/</g, '\u003c') }} />
+      <JsonLd data={JSON_LD} />
     </main>
   );
 }

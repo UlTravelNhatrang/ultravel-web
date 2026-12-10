@@ -1,6 +1,6 @@
 import Image from 'next/image';
 
-type PhotoProps = {
+interface PhotoProps {
   src: string;
   alt: string;
   width: number;
@@ -10,7 +10,7 @@ type PhotoProps = {
   priority?: boolean;
   /** How wide the frame renders, for picking the image size. Defaults to full width on phones, `width` px above. */
   sizes?: string;
-};
+}
 
 /** Photo inside a `.ht` frame: soft light overlay on top, image covers the frame. Resized and re-encoded by next/image. */
 export function Photo({ src, alt, width, height, className = '', priority = false, sizes }: PhotoProps) {

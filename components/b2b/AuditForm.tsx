@@ -1,7 +1,8 @@
 'use client';
 
-import { useState, type FormEvent, type InputHTMLAttributes } from 'react';
+import { useState, type InputHTMLAttributes, type SubmitEvent } from 'react';
 import { BUDGETS, SERVICE_LABEL, type ServiceKey } from '@/content/b2b';
+import { formText } from '@/lib/form-data';
 
 type Field = 'name' | 'phone' | 'business';
 const MESSAGES: Record<Field, string> = {
@@ -12,9 +13,9 @@ const MESSAGES: Record<Field, string> = {
 const SERVICE_KEYS = Object.keys(SERVICE_LABEL) as ServiceKey[];
 
 const check = (data: FormData): Record<Field, boolean> => ({
-  name: !String(data.get('name') ?? '').trim(),
-  phone: String(data.get('phone') ?? '').replace(/\D/g, '').length < 9,
-  business: !String(data.get('business') ?? '').trim(),
+  name: !formText(data, 'name'),
+  phone: formText(data, 'phone').replace(/\D/g, '').length < 9,
+  business: !formText(data, 'business'),
 });
 
 /**
@@ -26,7 +27,7 @@ export function AuditForm() {
   const [errors, setErrors] = useState<Record<Field, boolean>>({ name: false, phone: false, business: false });
   const [sentTo, setSentTo] = useState<string | null>(null);
 
-  const onSubmit = (e: FormEvent<HTMLFormElement>) => {
+  const onSubmit = (e: SubmitEvent<HTMLFormElement>) => {
     e.preventDefault();
     const data = new FormData(e.currentTarget);
     const next = check(data);
@@ -37,7 +38,7 @@ export function AuditForm() {
       (e.currentTarget.elements.namedItem(first) as HTMLInputElement | null)?.focus();
       return;
     }
-    setSentTo(String(data.get('name')).trim());
+    setSentTo(formText(data, 'name'));
   };
 
   const clear = (f: Field) => { if (errors[f]) setErrors(prev => ({ ...prev, [f]: false })); };
@@ -48,7 +49,7 @@ export function AuditForm() {
         <p className="hz-label">Đã nhận yêu cầu</p>
         <p className=" font-bold text-[1.6rem] leading-tight tracking-[-0.02em] mt-3">Cảm ơn {sentTo}.</p>
         <p className="text-cloud/75 mt-3 leading-relaxed max-w-[44ch]">Đội Ultravel sẽ nhắn Zalo cho bạn trong giờ hành chính để hẹn buổi audit.</p>
-        <button type="button" onClick={() => setSentTo(null)} className="hz-link mt-8">Gửi yêu cầu khác</button>
+        <button type="button" onClick={() => { setSentTo(null); }} className="hz-link mt-8">Gửi yêu cầu khác</button>
       </div>
     );
   }
@@ -62,7 +63,7 @@ export function AuditForm() {
           name={f}
           aria-invalid={errors[f]}
           aria-describedby={errors[f] ? `hz-${f}-err` : undefined}
-          onInput={() => clear(f)}
+          onInput={() => { clear(f); }}
           {...props}
         />
         <span className="hz-line" aria-hidden="true" />

@@ -2,15 +2,17 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { Suspense } from 'react';
-import { Clock } from '@phosphor-icons/react/dist/ssr';
+import { ClockIcon } from '@phosphor-icons/react/dist/ssr';
 import { NOT_FOUND_META } from '@/components/layout/NotFoundView';
 import { Breadcrumb } from '@/components/ui/Breadcrumb';
 import { Photo } from '@/components/ui/Photo';
 import { DESTINATIONS, REGIONS, destinationPath, getDestination, type Destination } from '@/content/destinations';
+import { mustFind } from '@/lib/collections';
 import { isoDate } from '@/lib/format';
 import { POSTS, postPath } from '@/lib/posts';
 import { ROUTES } from '@/lib/routes';
 import { breadcrumbLd } from '@/lib/site';
+import { JsonLd } from '@/components/ui/JsonLd';
 
 type Props = PageProps<'/cam-nang/diem-den/[slug]'>;
 
@@ -43,7 +45,7 @@ async function DestinationContent({ params }: Pick<Props, 'params'>) {
   const d = getDestination((await params).slug);
   if (!d) notFound();
   const posts = postsFor(d);
-  const region = REGIONS.find(r => r.label === d.region)!;
+  const region = mustFind(REGIONS, r => r.label === d.region, `region ${d.region}`);
   const crumbs = [{ name: 'Trang chủ', path: '/' }, { name: 'Cẩm nang', path: ROUTES.guides }, { name: d.name, path: destinationPath(d) }];
 
   return (
@@ -63,7 +65,7 @@ async function DestinationContent({ params }: Pick<Props, 'params'>) {
                 <Photo src={p.cover.src} alt={p.cover.alt} width={1200} height={800} className="aspect-[16/10]" />
                 <span className="p-6 flex flex-col">
                   <span className="caption text-ink/70 inline-flex items-center gap-2">
-                    Cập nhật <time dateTime={isoDate(p.updatedAt)}>{p.updatedAt}</time> · <Clock size={13} aria-hidden="true" />{p.readMinutes} phút
+                    Cập nhật <time dateTime={isoDate(p.updatedAt)}>{p.updatedAt}</time> · <ClockIcon size={13} aria-hidden="true" />{p.readMinutes} phút
                   </span>
                   <span className="text-h3 text-navy mt-3 group-hover:text-blue transition-colors">{p.title}</span>
                   <span className="text-ink/75 leading-relaxed mt-3 line-clamp-3">{p.sapo}</span>
@@ -91,7 +93,7 @@ async function DestinationContent({ params }: Pick<Props, 'params'>) {
           ))}
         </ul>
       </section>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd(crumbs)).replace(/</g, '\\u003c') }} />
+      <JsonLd data={breadcrumbLd(crumbs)} />
     </main>
   );
 }

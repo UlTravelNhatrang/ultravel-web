@@ -1,4 +1,4 @@
-import { Clock } from '@phosphor-icons/react/dist/ssr';
+import { ClockIcon } from '@phosphor-icons/react/dist/ssr';
 import { Breadcrumb } from '@/components/ui/Breadcrumb';
 import { Photo } from '@/components/ui/Photo';
 import { isoDate } from '@/lib/format';
@@ -17,7 +17,7 @@ export function PostHero({ post: p }: { post: Post }) {
         <div className="lg:col-span-7">
           <p className="hero-fade flex flex-wrap items-center gap-2">
             <a href={cat.href} className="post-kicker">{cat.label}</a>
-            <span className="caption text-ink/70 inline-flex items-center gap-1.5"><Clock size={14} aria-hidden="true" />{p.readMinutes} phút đọc</span>
+            <span className="caption text-ink/70 inline-flex items-center gap-1.5"><ClockIcon size={14} aria-hidden="true" />{p.readMinutes} phút đọc</span>
           </p>
           <h1 className="mega text-h1 mt-5 [text-wrap:balance]">
             <span className="hero-line"><span>{p.title}<span className="text-orange">.</span></span></span>

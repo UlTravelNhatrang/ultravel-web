@@ -4,9 +4,9 @@ import { REGIONS, destinationPath } from './destinations';
 // Main menu. Editable content: add a destination to a region, or a type to Booking, and the
 // desktop mega menu and the phone menu both pick it up.
 
-export type NavLink = { label: string; href: string };
-export type NavGroup = { title: string; links: NavLink[] };
-export type NavEntry = { label: string; href: string; groups?: NavGroup[] };
+export interface NavLink { label: string; href: string }
+export interface NavGroup { title: string; links: NavLink[] }
+export interface NavEntry { label: string; href: string; groups?: NavGroup[] }
 
 /** Destination guides come from the region archive (content/destinations.ts), so links reach real pages. */
 export const GUIDE_REGIONS: NavGroup[] = REGIONS.map(r => ({

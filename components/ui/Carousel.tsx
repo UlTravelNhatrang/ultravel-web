@@ -3,7 +3,7 @@
 import { useEffect, useRef, type ReactNode } from 'react';
 import { motionOK } from '@/lib/motion';
 
-type Props = {
+interface Props {
   /** Accessible name of the slide list. */
   label: string;
   /** Each child is one slide (give it a fixed width). */
@@ -11,7 +11,7 @@ type Props = {
   /** Move on by itself every N ms; omitted = manual only. Never runs for reduced motion. */
   autoplayMs?: number;
   className?: string;
-};
+}
 
 /**
  * Horizontal slider: native touch swipe, mouse drag with momentum, arrow buttons and arrow keys,
@@ -24,7 +24,8 @@ export function Carousel({ label, children, autoplayMs, className = '' }: Props)
   const nextRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
-    const track = trackRef.current!, prev = prevRef.current!, next = nextRef.current!;
+    const track = trackRef.current, prev = prevRef.current, next = nextRef.current;
+    if (!track || !prev || !next) return;
     const slides = () => [...track.children] as HTMLElement[];
     const step = () => { const s = slides(); return s.length > 1 ? s[1].offsetLeft - s[0].offsetLeft : track.clientWidth; };
     const max = () => track.scrollWidth - track.clientWidth;
@@ -106,7 +107,7 @@ export function Carousel({ label, children, autoplayMs, className = '' }: Props)
     const onLeave = (e: PointerEvent) => { if (e.pointerType === 'mouse') { hovered = false; arm(); } };
     const onFocusIn = (e: FocusEvent) => { focused = (e.target as HTMLElement).matches(':focus-visible'); arm(); };
     const onFocusOut = (e: FocusEvent) => { if (!track.contains(e.relatedTarget as Node)) { focused = false; arm(); } };
-    const onVis = () => arm();
+    const onVis = () => { arm(); };
     const io = new IntersectionObserver(([en]) => { onScreen = en.isIntersecting; arm(); }, { threshold: 0.4 });
     const ro = new ResizeObserver(onScroll);
 

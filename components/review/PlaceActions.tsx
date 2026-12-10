@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { Heart, ShareNetwork, PencilSimpleLine } from '@phosphor-icons/react';
+import { HeartIcon, ShareNetworkIcon, PencilSimpleLineIcon } from '@phosphor-icons/react';
 import { copyText } from '@/lib/clipboard';
 
 const savedKey = (slug: string) => `ultravel:saved:${slug}`;
@@ -23,22 +23,23 @@ export function PlaceActions({ slug, name }: { slug: string; name: string }) {
 
   const share = async () => {
     const url = location.href;
-    if (navigator.share) {
+    // Kiểu DOM coi navigator.share luôn có, nhưng trình duyệt máy tính thường không có: kiểm bằng `in`.
+    if ('share' in navigator) {
       try { await navigator.share({ title: `${name} | Ultravel`, url }); return; } catch { /* closed the sheet */ return; }
     }
-    if (await copyText(url)) { setShared(true); setTimeout(() => setShared(false), 2000); }
+    if (await copyText(url)) { setShared(true); setTimeout(() => { setShared(false); }, 2000); }
   };
 
   return (
     <div className="flex flex-wrap gap-2">
       <button type="button" onClick={toggleSave} aria-pressed={saved} className={`act-btn ${saved ? 'is-on' : ''}`}>
-        <Heart size={16} weight={saved ? 'fill' : 'regular'} aria-hidden="true" />{saved ? 'Đã lưu' : 'Lưu'}
+        <HeartIcon size={16} weight={saved ? 'fill' : 'regular'} aria-hidden="true" />{saved ? 'Đã lưu' : 'Lưu'}
       </button>
-      <button type="button" onClick={share} className="act-btn">
-        <ShareNetwork size={16} aria-hidden="true" />{shared ? 'Đã chép liên kết' : 'Chia sẻ'}
+      <button type="button" onClick={() => void share()} className="act-btn">
+        <ShareNetworkIcon size={16} aria-hidden="true" />{shared ? 'Đã chép liên kết' : 'Chia sẻ'}
       </button>
       <button type="button" data-open-review className="act-btn act-btn-hot">
-        <PencilSimpleLine size={16} aria-hidden="true" />Viết đánh giá
+        <PencilSimpleLineIcon size={16} aria-hidden="true" />Viết đánh giá
       </button>
     </div>
   );

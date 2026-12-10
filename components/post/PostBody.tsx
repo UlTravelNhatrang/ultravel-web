@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { Info, Lightbulb, Star } from '@phosphor-icons/react/dist/ssr';
+import { InfoIcon, LightbulbIcon, StarIcon } from '@phosphor-icons/react/dist/ssr';
 import { Photo } from '@/components/ui/Photo';
 import { getReviewBySlug, reviewPath } from '@/lib/reviews';
 import type { Post, PostBlock } from '@/types/post';
@@ -16,7 +16,7 @@ function PlaceCard({ slug, note }: { slug: string; note: string }) {
         <span className="caption text-ink/70 text-[12px]">{note}</span>
         <span className=" font-extrabold text-xl tracking-[-0.02em] mt-1 group-hover:text-navy transition-colors">{r.name}</span>
         <span className="text-sm text-ink/70 mt-1 flex flex-wrap items-center gap-x-2">
-          <span className="inline-flex items-center gap-1 text-navy font-semibold"><Star size={14} weight="fill" className="text-orange" aria-hidden="true" />{r.rating.toFixed(1).replace('.', ',')}</span>
+          <span className="inline-flex items-center gap-1 text-navy font-semibold"><StarIcon size={14} weight="fill" className="text-orange" aria-hidden="true" />{r.rating.toFixed(1).replace('.', ',')}</span>
           · {r.kind} · Ultravel chấm {r.score.total.toFixed(1).replace('.', ',')}/5
         </span>
         <span className="caption font-semibold mt-3">Xem review chi tiết <span className="arr">→</span></span>
@@ -43,14 +43,14 @@ function Block({ block: b }: { block: PostBlock }) {
     case 'tip':
       return (
         <aside className="post-callout is-tip">
-          <span className="post-callout-ico" aria-hidden="true"><Lightbulb size={18} weight="fill" /></span>
+          <span className="post-callout-ico" aria-hidden="true"><LightbulbIcon size={18} weight="fill" /></span>
           <div><p className="post-callout-t caption">Mẹo thực tế</p><p><Rich text={b.text} /></p></div>
         </aside>
       );
     case 'note':
       return (
         <aside className="post-callout is-note">
-          <span className="post-callout-ico" aria-hidden="true"><Info size={18} weight="bold" /></span>
+          <span className="post-callout-ico" aria-hidden="true"><InfoIcon size={18} weight="bold" /></span>
           <div><p className="post-callout-t caption">Lưu ý</p><p><Rich text={b.text} /></p></div>
         </aside>
       );

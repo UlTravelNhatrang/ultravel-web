@@ -31,7 +31,7 @@ export function Services() {
                     className="svc-row"
                     aria-expanded={on}
                     aria-controls={`svc-more-${x.key} svc-show`}
-                    onClick={() => setActive(i)}
+                    onClick={() => { setActive(i); }}
                     onPointerEnter={e => { if (e.pointerType === 'mouse') setActive(i); }}
                   >
                     <span className="svc-code caption">S-{code(i)}</span>
