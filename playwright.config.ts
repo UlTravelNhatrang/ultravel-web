@@ -11,6 +11,8 @@ const FAKE_API_URL = "http://localhost:3199";
 
 export default defineConfig({
   testDir: "e2e",
+  // Test hợp đồng cần ultravel-api thật: chạy riêng bằng playwright.contract.config.ts.
+  testIgnore: "contract/**",
   outputDir: ".screenshots/e2e-results",
   forbidOnly: Boolean(process.env.CI),
   retries: process.env.CI ? 1 : 0,
