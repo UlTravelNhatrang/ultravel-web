@@ -2,23 +2,20 @@
  * Places in the hub and posts in the feed that don't have their own page yet still open the
  * original demo. Point them at real routes as those pages are written.
  */
-export const LEGACY_DEMO = '/legacy/layout-demo.html';
-export const legacy = (view: 'review' | 'post') => `${LEGACY_DEMO}#${view}`;
+export const LEGACY_DEMO = "/legacy/layout-demo.html";
+export const legacy = (view: "review" | "post") => `${LEGACY_DEMO}#${view}`;
 
+// Chỉ ghi đường dẫn tới trang đã có: link tới trang chưa viết là link 404 (docs/stack/quy-chuan-seo.md mục 6).
 export const ROUTES = {
-  guides: '/cam-nang',
-  food: '/am-thuc/',
-  places: '/diem-den/',
-  itineraries: '/lich-trinh/',
-  services: '/dich-vu/',
-  hotels: '/khach-san',
-  tours: '/tour',
-  resorts: '/resort',
-  b2b: '/marketing-du-lich',
-  b2bContact: '/marketing-du-lich#lien-he',
-  restaurants: '/nha-hang',
-  partner: '/hop-tac-du-lich',
-  about: '/ve-chung-toi',
-  policy: '/chinh-sach',
-  contact: '/lien-he',
+  guides: "/cam-nang",
+  hotels: "/khach-san",
+  tours: "/tour",
+  resorts: "/resort",
+  restaurants: "/nha-hang",
+  b2b: "/marketing-du-lich",
+  b2bContact: "/marketing-du-lich#lien-he",
+  // Hợp tác du lịch chưa có trang riêng: dẫn tới form liên hệ của trang dành cho doanh nghiệp.
+  partner: "/marketing-du-lich#lien-he",
+  // Khối liên hệ ở chân trang (có trên mọi trang).
+  contact: "#thong-tin-lien-he",
 } as const;

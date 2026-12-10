@@ -1,9 +1,12 @@
-'use client';
+"use client";
 
-import { useEffect, useRef, useState } from 'react';
-import { headerHeight, motionOK, placeBlob, smoothTo } from '@/lib/motion';
+import { useEffect, useRef, useState } from "react";
+import { headerHeight, motionOK, placeBlob, smoothTo } from "@/lib/motion";
 
-export type SectionLink = { id: string; label: string };
+export interface SectionLink {
+  id: string;
+  label: string;
+}
 
 /**
  * Sticky pill tabs for a long page (review body, B2B page). The white bubble follows the section being read,
@@ -27,21 +30,28 @@ export function SectionNav({ sections }: { sections: SectionLink[] }) {
       }
       setActive(current);
     };
-    const queue = () => { if (!raf) raf = requestAnimationFrame(update); };
+    const queue = () => {
+      if (!raf) raf = requestAnimationFrame(update);
+    };
     update();
-    addEventListener('scroll', queue, { passive: true });
-    addEventListener('resize', queue);
-    return () => { cancelAnimationFrame(raf); removeEventListener('scroll', queue); removeEventListener('resize', queue); };
+    addEventListener("scroll", queue, { passive: true });
+    addEventListener("resize", queue);
+    return () => {
+      cancelAnimationFrame(raf);
+      removeEventListener("scroll", queue);
+      removeEventListener("resize", queue);
+    };
   }, [sections]);
 
   // Glide the bubble under the active tab and keep that tab in view on narrow screens.
   useEffect(() => {
-    const nav = navRef.current, blob = blobRef.current;
+    const nav = navRef.current,
+      blob = blobRef.current;
     const tab = nav?.querySelector<HTMLElement>(`[data-id="${active}"]`);
     if (!nav || !blob || !tab) return;
     placeBlob(blob, tab.offsetLeft, tab.offsetWidth);
     const left = tab.offsetLeft - nav.clientWidth / 2 + tab.offsetWidth / 2;
-    nav.scrollTo({ left, behavior: motionOK() ? 'smooth' : 'auto' });
+    nav.scrollTo({ left, behavior: motionOK() ? "smooth" : "auto" });
   }, [active]);
 
   const go = (id: string) => {
@@ -55,13 +65,17 @@ export function SectionNav({ sections }: { sections: SectionLink[] }) {
     <div className="rv-nav-wrap">
       <nav ref={navRef} className="rv-nav snap" aria-label="Mục trong trang">
         <span ref={blobRef} className="rv-nav-blob" aria-hidden="true" />
-        {sections.map(s => (
+        {sections.map((s) => (
           <a
             key={s.id}
             href={`#${s.id}`}
             data-id={s.id}
-            aria-current={active === s.id ? 'true' : undefined}
-            onClick={e => { e.preventDefault(); e.stopPropagation(); go(s.id); }}
+            aria-current={active === s.id ? "true" : undefined}
+            onClick={(e) => {
+              e.preventDefault();
+              e.stopPropagation();
+              go(s.id);
+            }}
             className="rv-tab"
           >
             {s.label}

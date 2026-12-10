@@ -38,6 +38,18 @@ yarn-error.log*
 
 # typescript
 *.tsbuildinfo
-next-env.d.ts'
+next-env.d.ts
 
 *.playwright-mcp
+
+# Lõi: dùng chung mọi stack. init nối thêm phần của stack (stacks/<stack>/gitignore) ở cuối.
+# Mọi biến thể file môi trường đều không commit, trừ file mẫu.
+!.env.example
+.claude/settings.local.json
+*.log
+
+# Stack nextjs-npm
+.playwright-mcp/
+.screenshots/
+playwright-report/
+test-results/
