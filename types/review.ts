@@ -1,7 +1,12 @@
 /** Day numbers follow Date#getDay(): 0 = Chủ nhật, 1 = Thứ 2 … 6 = Thứ 7. */
-export interface OpeningHours { label: string; days: number[]; open: string; close: string }
+export interface OpeningHours {
+  label: string;
+  days: number[];
+  open: string;
+  close: string;
+}
 
-export type TravellerType = 'Cặp đôi' | 'Gia đình' | 'Nhóm bạn' | 'Đi một mình';
+export type TravellerType = "Cặp đôi" | "Gia đình" | "Nhóm bạn" | "Đi một mình";
 
 export interface GuestReview {
   name: string;
@@ -12,12 +17,16 @@ export interface GuestReview {
   text: string;
 }
 
-export interface NearbyPlace { name: string; kind: string; distance: string }
+export interface NearbyPlace {
+  name: string;
+  kind: string;
+  distance: string;
+}
 
 export interface Review {
   slug: string;
-  city: 'nha-trang';
-  category: 'an-gi' | 'uong-gi' | 'choi-gi';
+  city: "nha-trang";
+  category: "an-gi" | "uong-gi" | "choi-gi";
   /** Name used for this place in the homepage hub, so hub cards can link here. */
   hubName: string;
   name: string;

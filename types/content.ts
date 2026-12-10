@@ -18,4 +18,7 @@ export type Place = [
 export type Area = string;
 
 /** One question and its answer (review, post and B2B FAQs). The answer may use **bold** and [links](/path). */
-export interface FaqItem { q: string; a: string }
+export interface FaqItem {
+  q: string;
+  a: string;
+}

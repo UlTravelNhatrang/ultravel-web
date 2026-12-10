@@ -1,6 +1,6 @@
-import type { ReactNode } from 'react';
-import { Footer } from './Footer';
-import { Header } from './Header';
+import type { ReactNode } from "react";
+import { Footer } from "./Footer";
+import { Header } from "./Header";
 
 /**
  * Everything around a public page: skip link, header and footer. Used by the (site) layout and by the
@@ -9,7 +9,12 @@ import { Header } from './Header';
 export function SiteShell({ children }: { children: ReactNode }) {
   return (
     <>
-      <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[70] bg-navy text-cloud px-4 py-2 caption">Bỏ qua đến nội dung</a>
+      <a
+        href="#main"
+        className="caption sr-only bg-navy px-4 py-2 text-cloud focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[70]"
+      >
+        Bỏ qua đến nội dung
+      </a>
       <Header />
       {children}
       <Footer />

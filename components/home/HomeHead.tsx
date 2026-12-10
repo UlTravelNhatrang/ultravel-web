@@ -1,5 +1,5 @@
-import Link from 'next/link';
-import type { ReactNode } from 'react';
+import Link from "next/link";
+import type { ReactNode } from "react";
 
 interface Props {
   id: string;
@@ -18,17 +18,25 @@ interface Props {
  */
 export function HomeHead({ id, eyebrow, title, sub, link, center = false }: Props) {
   return (
-    <div className={`hhead ${title ? '' : 'is-solo'} ${center ? 'is-center' : ''}`}>
+    <div className={`hhead ${title ? "" : "is-solo"} ${center ? "is-center" : ""}`}>
       {title ? (
         <div>
           <p className="hhead-eyebrow">{eyebrow}</p>
-          <h2 id={id} className="hhead-title">{title}</h2>
+          <h2 id={id} className="hhead-title">
+            {title}
+          </h2>
           {sub && <p className="hhead-sub">{sub}</p>}
         </div>
       ) : (
-        <h2 id={id} className="hhead-eyebrow">{eyebrow}</h2>
+        <h2 id={id} className="hhead-eyebrow">
+          {eyebrow}
+        </h2>
       )}
-      {link && <Link href={link.href} className="hhead-link">{link.label} <span aria-hidden="true">→</span></Link>}
+      {link && (
+        <Link href={link.href} className="hhead-link">
+          {link.label} <span aria-hidden="true">→</span>
+        </Link>
+      )}
     </div>
   );
 }

@@ -1,10 +1,13 @@
-'use client';
+"use client";
 
-import { useEffect, useRef, useState } from 'react';
-import { headerHeight, smoothTo } from '@/lib/motion';
-import { pad } from '@/lib/format';
+import { useEffect, useRef, useState } from "react";
+import { headerHeight, smoothTo } from "@/lib/motion";
+import { pad } from "@/lib/format";
 
-export interface TocItem { id: string; label: string }
+export interface TocItem {
+  id: string;
+  label: string;
+}
 
 /**
  * Sticky table of contents for desktop: the section being read is highlighted, and the
@@ -35,20 +38,28 @@ export function PostToc({ items, articleId }: { items: TocItem[]; articleId: str
         if (barRef.current) barRef.current.style.transform = `scaleX(${pct / 100})`;
       }
     };
-    const queue = () => { if (!raf) raf = requestAnimationFrame(update); };
+    const queue = () => {
+      if (!raf) raf = requestAnimationFrame(update);
+    };
     update();
-    addEventListener('scroll', queue, { passive: true });
-    addEventListener('resize', queue);
-    return () => { cancelAnimationFrame(raf); removeEventListener('scroll', queue); removeEventListener('resize', queue); };
+    addEventListener("scroll", queue, { passive: true });
+    addEventListener("resize", queue);
+    return () => {
+      cancelAnimationFrame(raf);
+      removeEventListener("scroll", queue);
+      removeEventListener("resize", queue);
+    };
   }, [items, articleId]);
 
   // When the list is capped and scrolls inside the sidebar, keep the highlighted section in view
   // (moves only the list, never the page).
   const listRef = useRef<HTMLOListElement>(null);
   useEffect(() => {
-    const list = listRef.current, link = list?.querySelector<HTMLElement>('[aria-current="true"]');
+    const list = listRef.current,
+      link = list?.querySelector<HTMLElement>('[aria-current="true"]');
     if (!list || !link || list.scrollHeight <= list.clientHeight) return;
-    const top = link.offsetTop - list.offsetTop, bottom = top + link.offsetHeight;
+    const top = link.offsetTop - list.offsetTop,
+      bottom = top + link.offsetHeight;
     if (top < list.scrollTop) list.scrollTop = top;
     else if (bottom > list.scrollTop + list.clientHeight) list.scrollTop = bottom - list.clientHeight;
   }, [active]);
@@ -59,24 +70,31 @@ export function PostToc({ items, articleId }: { items: TocItem[]; articleId: str
     const margin = parseFloat(getComputedStyle(el).scrollMarginTop) || headerHeight() + 24;
     smoothTo(Math.max(0, Math.round(el.getBoundingClientRect().top + scrollY - margin)));
     // Shareable address for the section, and keyboard focus moves into it (sections have tabIndex -1).
-    history.replaceState(history.state, '', `#${id}`);
+    history.replaceState(history.state, "", `#${id}`);
     el.focus({ preventScroll: true });
   };
 
   return (
     <nav className="post-toc soft-card" aria-label="Mục lục bài viết">
       <div className="flex items-center justify-between gap-3">
-        <p className=" font-extrabold text-lg tracking-[-0.02em]">Trong bài này</p>
-        <span ref={pctRef} className="caption text-ink/70 tabular-nums">Đã đọc 0%</span>
+        <p className="text-lg font-extrabold tracking-[-0.02em]">Trong bài này</p>
+        <span ref={pctRef} className="caption tabular-nums text-ink/70">
+          Đã đọc 0%
+        </span>
       </div>
-      <span className="post-toc-bar" aria-hidden="true"><i ref={barRef} style={{ transform: 'scaleX(0)' }} /></span>
+      <span className="post-toc-bar" aria-hidden="true">
+        <i ref={barRef} style={{ transform: "scaleX(0)" }} />
+      </span>
       <ol ref={listRef} className="mt-2">
         {items.map((it, i) => (
           <li key={it.id}>
             <a
               href={`#${it.id}`}
-              aria-current={active === it.id ? 'true' : undefined}
-              onClick={e => { e.preventDefault(); go(it.id); }}
+              aria-current={active === it.id ? "true" : undefined}
+              onClick={(e) => {
+                e.preventDefault();
+                go(it.id);
+              }}
             >
               <span className="caption">{pad(i + 1)}</span>
               <span title={it.label}>{it.label}</span>

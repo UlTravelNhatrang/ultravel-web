@@ -1,4 +1,4 @@
-import Image from 'next/image';
+import Image from "next/image";
 
 interface PhotoProps {
   src: string;
@@ -13,11 +13,11 @@ interface PhotoProps {
 }
 
 /** Photo inside a `.ht` frame: soft light overlay on top, image covers the frame. Resized and re-encoded by next/image. */
-export function Photo({ src, alt, width, height, className = '', priority = false, sizes }: PhotoProps) {
+export function Photo({ src, alt, width, height, className = "", priority = false, sizes }: PhotoProps) {
   return (
     <div className={`ht ${className}`}>
       <Image
-        className="absolute inset-0 w-full h-full object-cover"
+        className="absolute inset-0 h-full w-full object-cover"
         src={src}
         alt={alt}
         width={width}
@@ -25,8 +25,8 @@ export function Photo({ src, alt, width, height, className = '', priority = fals
         sizes={sizes ?? `(max-width: 767px) 100vw, ${width}px`}
         draggable={false}
         preload={priority}
-        loading={priority ? 'eager' : 'lazy'}
-        fetchPriority={priority ? 'high' : undefined}
+        loading={priority ? "eager" : "lazy"}
+        fetchPriority={priority ? "high" : undefined}
       />
     </div>
   );
