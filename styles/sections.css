@@ -379,6 +379,10 @@
 .ft-news button:hover {
   background: rgb(var(--orange));
 }
+.ft-news button:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
 .ft-news:focus-within {
   outline-color: rgb(var(--orange));
 }

@@ -711,6 +711,10 @@
   color: rgb(var(--navy));
   translate: 4px 0;
 }
+.hz-send:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
 .hz-send:focus-visible {
   outline: 2px solid #1688e8;
   outline-offset: 3px;
