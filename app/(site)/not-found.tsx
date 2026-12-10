@@ -1,5 +1,5 @@
-import type { Metadata } from 'next';
-import { NOT_FOUND_META, NotFoundView } from '@/components/layout/NotFoundView';
+import type { Metadata } from "next";
+import { NOT_FOUND_META, NotFoundView } from "@/components/layout/NotFoundView";
 
 export const metadata: Metadata = NOT_FOUND_META;
 

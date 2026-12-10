@@ -5,78 +5,244 @@
    The hairline is an inset `outline`, not a border: it adds no width (layouts keep their sizes) and
    it paints above the content, so it stays crisp over photos at the top of a card. */
 
-:root{
-  --r:16px; --r-sm:10px; --card-r:14px;
-  --line:rgb(var(--navy)/.13); --line-strong:rgb(var(--navy)/.32);
-  --frame:20px;
-  --deep:4 28 72; --cloud2:231 238 247; --orange-t:196 98 0;
+:root {
+  --r: 16px;
+  --r-sm: 10px;
+  --card-r: 14px;
+  --line: rgb(var(--navy)/0.13);
+  --line-strong: rgb(var(--navy)/0.32);
+  --frame: 20px;
+  --deep: 4 28 72;
+  --cloud2: 231 238 247;
+  --orange-t: 196 98 0;
 }
-@media (max-width:767px){:root{--card-r:10px;--frame:10px}}
+@media (max-width: 767px) {
+  :root {
+    --card-r: 10px;
+    --frame: 10px;
+  }
+}
 
 /* ---------- Cards: flat, white, hairline ---------- */
-:is(.soft-card,.grid-ink>*,.st-feat,.st-item,.post-place,.post-rel,.owner-card,
-    .post-table,.nf-card,.b2b-case,.svc-index,.mega-inner,.mega-all,.rtabs,.post-author){
-  background:#fff;box-shadow:none;outline:1px solid var(--line);outline-offset:-1px;border-radius:var(--card-r)}
-/* Hover: the line darkens; nothing lifts or casts a shadow */
-@media (hover:hover){
-  :is(.grid-ink>a,.st-item,.post-place,.post-rel,.owner-card,.st-feat,.nf-way):hover{
-    translate:none;box-shadow:none;outline-color:var(--line-strong)}
+:is(
+  .soft-card,
+  .grid-ink > *,
+  .st-feat,
+  .st-item,
+  .post-place,
+  .post-rel,
+  .owner-card,
+  .post-table,
+  .nf-card,
+  .b2b-case,
+  .svc-index,
+  .mega-inner,
+  .mega-all,
+  .rtabs,
+  .post-author
+) {
+  background: #fff;
+  box-shadow: none;
+  outline: 1px solid var(--line);
+  outline-offset: -1px;
+  border-radius: var(--card-r);
 }
-.post-cover,.post-figure .ht{border-radius:var(--card-r)}
-.st-item{padding:10px}
-.st-thumb{border-radius:8px}
+/* Hover: the line darkens; nothing lifts or casts a shadow */
+@media (hover: hover) {
+  :is(.grid-ink > a, .st-item, .post-place, .post-rel, .owner-card, .st-feat, .nf-way):hover {
+    translate: none;
+    box-shadow: none;
+    outline-color: var(--line-strong);
+  }
+}
+.post-cover,
+.post-figure .ht {
+  border-radius: var(--card-r);
+}
+.st-item {
+  padding: 10px;
+}
+.st-thumb {
+  border-radius: 8px;
+}
 
 /* Photo tiles keep their image edge; a hairline keeps them in the same family */
-.gallery-cell{border-radius:var(--card-r);outline:1px solid rgb(var(--navy)/.08);outline-offset:-1px}
+.gallery-cell {
+  border-radius: var(--card-r);
+  outline: 1px solid rgb(var(--navy) / 0.08);
+  outline-offset: -1px;
+}
 
 /* Mega menu: one framed panel with a ruled footer */
-.mega-inner{border-radius:var(--card-r) var(--card-r) 0 0}
-.mega-all{border-radius:0 0 var(--card-r) var(--card-r);background:rgb(var(--cloud))}
-.mega-panel::before{inset:12px 0 0;border-radius:var(--card-r);box-shadow:0 24px 40px -28px rgb(1 44 121/.35)}
+.mega-inner {
+  border-radius: var(--card-r) var(--card-r) 0 0;
+}
+.mega-all {
+  border-radius: 0 0 var(--card-r) var(--card-r);
+  background: rgb(var(--cloud));
+}
+.mega-panel::before {
+  inset: 12px 0 0;
+  border-radius: var(--card-r);
+  box-shadow: 0 24px 40px -28px rgb(1 44 121/0.35);
+}
 
 /* Tabs and pills sit on a hairline track */
-.rtabs{border-radius:10px;padding:4px}
-.rtabs button{border-radius:7px}
-.car-arrow{box-shadow:none;outline:1px solid var(--line);outline-offset:-1px}
-.rv-nav{border-radius:12px;padding:4px;box-shadow:none;outline:1px solid var(--line);outline-offset:-1px}
-.rv-nav-blob{top:4px;bottom:4px;border-radius:8px}
-.rv-tab{border-radius:8px}
-.faq-board{overflow:hidden}
-.faq{border-top-color:var(--line)}
-.ct-row+.ct-row{border-top-color:var(--line)}
-.loc-foot{border-top-color:var(--line)}
+.rtabs {
+  border-radius: 10px;
+  padding: 4px;
+}
+.rtabs button {
+  border-radius: 7px;
+}
+.car-arrow {
+  box-shadow: none;
+  outline: 1px solid var(--line);
+  outline-offset: -1px;
+}
+.rv-nav {
+  border-radius: 12px;
+  padding: 4px;
+  box-shadow: none;
+  outline: 1px solid var(--line);
+  outline-offset: -1px;
+}
+.rv-nav-blob {
+  top: 4px;
+  bottom: 4px;
+  border-radius: 8px;
+}
+.rv-tab {
+  border-radius: 8px;
+}
+.faq-board {
+  overflow: hidden;
+}
+.faq {
+  border-top-color: var(--line);
+}
+.ct-row + .ct-row {
+  border-top-color: var(--line);
+}
+.loc-foot {
+  border-top-color: var(--line);
+}
 
 /* Panels that were rounded "pebbles" become framed blocks */
-.st-feat-img{border-radius:0}
-.post-takeaways,.post-conclusion,.lead,.score-card{border-radius:var(--card-r)}
-.vticket{border-radius:var(--card-r)}
+.st-feat-img {
+  border-radius: 0;
+}
+.post-takeaways,
+.post-conclusion,
+.lead,
+.score-card {
+  border-radius: var(--card-r);
+}
+.vticket {
+  border-radius: var(--card-r);
+}
 
 /* ---------- Framed full-bleed blocks ---------- */
 /* Home hero: edge to edge, inset by the frame gap */
-.hh-wrap{max-width:none;padding:var(--frame) var(--frame) 0}
-.hh{border-radius:var(--r)}
+.hh-wrap {
+  max-width: none;
+  padding: var(--frame) var(--frame) 0;
+}
+.hh {
+  border-radius: var(--r);
+}
 
 /* Dark band: a framed panel inset from the screen edge, its cards outlined in light hairlines */
-.band{margin:48px var(--frame) 0;padding:44px 0;border-radius:var(--r);background:rgb(var(--deep));color:#fff}
-@media (min-width:768px){.band{margin-top:64px;padding:56px 0}}
-.band .hhead-eyebrow{color:#FFB347}
-.band .hhead-title{color:#fff}
-.band .hhead-title .it{color:#FFD9A8}
-.band .hhead-sub{color:rgb(255 255 255/.8)}
+.band {
+  margin: 48px var(--frame) 0;
+  padding: 44px 0;
+  border-radius: var(--r);
+  background: rgb(var(--deep));
+  color: #fff;
+}
+@media (min-width: 768px) {
+  .band {
+    margin-top: 64px;
+    padding: 56px 0;
+  }
+}
+.band .hhead-eyebrow {
+  color: #ffb347;
+}
+.band .hhead-title {
+  color: #fff;
+}
+.band .hhead-title .it {
+  color: #ffd9a8;
+}
+.band .hhead-sub {
+  color: rgb(255 255 255/0.8);
+}
 
 /* ---------- Controls: squared-off with a small radius, outlined when quiet ---------- */
-#dnav{border-radius:12px!important;box-shadow:none;outline:1px solid var(--line);outline-offset:-1px;background:#fff}
-.nav-blob{border-radius:8px;box-shadow:none;background:rgb(var(--cloud))}
-.cta-pill{border-radius:10px;padding-left:1rem}
-.cta-dot{border-radius:7px}
-.burger-pill{border-radius:10px;box-shadow:none;outline:1px solid var(--line);outline-offset:-1px}
-.car-arrow{border-radius:10px}
-:is(.act-btn,.ct-primary,.ct-secondary,.faq-ask-btn,.lead-cta,.bx,.filter-chip,.tag-chip){border-radius:10px}
-:is(.act-btn,.ct-secondary,.tag-chip,.filter-chip):not(.is-on):not(.act-btn-hot){box-shadow:none;outline:1px solid var(--line);outline-offset:-1px;background:#fff}
-.ct-primary-arr,.lead-cta .cta-dot{border-radius:7px}
-.st-cat,.post-kicker,.status-pill,.today-event{border-radius:6px}
-.lf{border-radius:10px}
-.chip span{border-radius:8px}
-.post-callout{border-radius:var(--card-r)}
-.post-callout.is-note{background:#fff;box-shadow:none;outline:1px solid var(--line);outline-offset:-1px}
-.post-mtoc a,.post-toc a{border-radius:8px}
+#dnav {
+  border-radius: 12px !important;
+  box-shadow: none;
+  outline: 1px solid var(--line);
+  outline-offset: -1px;
+  background: #fff;
+}
+.nav-blob {
+  border-radius: 8px;
+  box-shadow: none;
+  background: rgb(var(--cloud));
+}
+.cta-pill {
+  border-radius: 10px;
+  padding-left: 1rem;
+}
+.cta-dot {
+  border-radius: 7px;
+}
+.burger-pill {
+  border-radius: 10px;
+  box-shadow: none;
+  outline: 1px solid var(--line);
+  outline-offset: -1px;
+}
+.car-arrow {
+  border-radius: 10px;
+}
+:is(.act-btn, .ct-primary, .ct-secondary, .faq-ask-btn, .lead-cta, .bx, .filter-chip, .tag-chip) {
+  border-radius: 10px;
+}
+:is(.act-btn, .ct-secondary, .tag-chip, .filter-chip):not(.is-on):not(.act-btn-hot) {
+  box-shadow: none;
+  outline: 1px solid var(--line);
+  outline-offset: -1px;
+  background: #fff;
+}
+.ct-primary-arr,
+.lead-cta .cta-dot {
+  border-radius: 7px;
+}
+.st-cat,
+.post-kicker,
+.status-pill,
+.today-event {
+  border-radius: 6px;
+}
+.lf {
+  border-radius: 10px;
+}
+.chip span {
+  border-radius: 8px;
+}
+.post-callout {
+  border-radius: var(--card-r);
+}
+.post-callout.is-note {
+  background: #fff;
+  box-shadow: none;
+  outline: 1px solid var(--line);
+  outline-offset: -1px;
+}
+.post-mtoc a,
+.post-toc a {
+  border-radius: 8px;
+}

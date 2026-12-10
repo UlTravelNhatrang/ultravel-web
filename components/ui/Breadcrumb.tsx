@@ -1,6 +1,9 @@
-import Link from 'next/link';
+import Link from "next/link";
 
-export type Crumb = { label: string; href?: string };
+export interface Crumb {
+  label: string;
+  href?: string;
+}
 
 /** Breadcrumb trail. The last crumb is the current page and is not a link. */
 export function Breadcrumb({ items }: { items: Crumb[] }) {
@@ -9,8 +12,20 @@ export function Breadcrumb({ items }: { items: Crumb[] }) {
       <ol className="flex flex-wrap items-center gap-x-2 gap-y-1">
         {items.map((c, i) => (
           <li key={c.label} className="flex items-center gap-2">
-            {i > 0 && <span aria-hidden="true" className="text-ink/30">/</span>}
-            {c.href ? <Link href={c.href} className="hover:text-blue">{c.label}</Link> : <span aria-current="page" className="text-navy font-semibold">{c.label}</span>}
+            {i > 0 && (
+              <span aria-hidden="true" className="text-ink/30">
+                /
+              </span>
+            )}
+            {c.href ? (
+              <Link href={c.href} className="hover:text-blue">
+                {c.label}
+              </Link>
+            ) : (
+              <span aria-current="page" className="font-semibold text-navy">
+                {c.label}
+              </span>
+            )}
           </li>
         ))}
       </ol>
