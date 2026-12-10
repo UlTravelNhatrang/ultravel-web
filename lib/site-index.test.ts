@@ -3,7 +3,7 @@ import { DESTINATIONS, destinationPath } from "@/content/destinations";
 import { homeJsonLd } from "./json-ld";
 import { POSTS, postPath, postsForDestination } from "./posts";
 import { listReviews, reviewCrumbs, reviewPath } from "./reviews";
-import { ROUTES } from "./routes";
+import { LEGACY_DEMO, ROUTES } from "./routes";
 import { buildLlmsTxt, indexedPages } from "./site-index";
 import { SITE_URL, absUrl } from "./site";
 
@@ -76,5 +76,15 @@ describe("homeJsonLd", () => {
       logo: absUrl("/assets/ultravel-icon-512.png"),
     });
     expect(site).toMatchObject({ "@type": "WebSite", url: SITE_URL });
+  });
+});
+
+describe("link nội bộ trong nội dung", () => {
+  it("mọi link [chữ](/đường-dẫn) trong bài viết và review trỏ tới trang có thật", () => {
+    const known = new Set([...indexedPages().map((p) => p.path), ...DESTINATIONS.map(destinationPath), LEGACY_DEMO]);
+    const text = JSON.stringify([POSTS, listReviews()]);
+    const links = [...text.matchAll(/\]\((\/[^)#?\s]*)/g)].map((m) => m[1]);
+    expect(links.length).toBeGreaterThan(0);
+    for (const link of links) expect(known, link).toContain(link);
   });
 });

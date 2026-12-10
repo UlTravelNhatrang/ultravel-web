@@ -78,6 +78,7 @@ Hàm thuần có test `*.test.ts` cạnh file. Helper chạm env, mạng hay DOM
 - Mọi `fetch` có thời hạn (`AbortSignal.timeout(...)`) và kiểm kết quả bằng Zod ở biên. Lỗi thì hiện trạng thái lỗi thân thiện, không lộ chi tiết.
 - Cache theo cơ chế của bản Next đang dùng (mục 5). Đọc docs cache trong `node_modules/next/dist/docs/` trước khi cấu hình.
 - Ghi (form) qua server action hoặc route handler: validate bằng Zod → gọi API backend. Kiểm quyền thuộc về backend, nhưng app vẫn không gửi thứ người dùng không được gửi.
+- **Ngoại lệ của dự án (YC-003):** form công khai, không cần khóa, mà backend giới hạn tần suất theo IP khách (hiện là `POST /leads` của ultravel-api) thì trình duyệt gọi thẳng API qua `NEXT_PUBLIC_API_URL` (`lib/leads-api.ts`). Đi qua server của Next thì backend chỉ thấy IP của server, mọi khách chung một hạn mức. Điều kiện: endpoint không cần secret, backend tự kiểm dữ liệu và bật CORS đúng origin của site, origin API có trong CSP `connect-src` (`next.config.ts`).
 
 ## 5. Render và cache
 
