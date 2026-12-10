@@ -42,3 +42,9 @@ export const MAIN_NAV: NavEntry[] = [
   { label: "Hợp tác du lịch", href: ROUTES.partner },
   { label: "Marketing du lịch", href: ROUTES.b2b },
 ];
+
+/** Link nhỏ ở dải trên cùng của header (màn hình rộng). */
+export const UTILITY_LINKS: NavLink[] = [
+  { label: "Hợp tác du lịch", href: ROUTES.partner },
+  { label: "Liên hệ", href: ROUTES.contact },
+];

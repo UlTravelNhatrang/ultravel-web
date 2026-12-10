@@ -1,4 +1,5 @@
 import { SONG_XANH_CAFE } from "@/content/reviews/song-xanh-cafe";
+import { destinationPath, getDestination } from "@/content/destinations";
 import type { OpeningHours, Review } from "@/types/review";
 
 /** All published reviews. Swap this list for a CMS query later; callers stay the same. */
@@ -12,6 +13,19 @@ export const CATEGORY_LABEL: Record<Review["category"], string> = {
 };
 
 export const reviewPath = (r: Pick<Review, "city" | "category" | "slug">) => `/${r.city}/${r.category}/${r.slug}`;
+
+/**
+ * Breadcrumb của trang review, dùng chung cho breadcrumb hiển thị và BreadcrumbList (phải khớp nhau).
+ * Chỉ link tới trang đã có: thành phố dẫn về cẩm nang điểm đến; mục cuối là chính trang review.
+ */
+export function reviewCrumbs(r: Pick<Review, "city" | "category" | "slug" | "name">) {
+  const city = getDestination(r.city);
+  return [
+    { name: "Trang chủ", path: "/" },
+    ...(city ? [{ name: CITY_LABEL[r.city], path: destinationPath(city) }] : []),
+    { name: r.name, path: reviewPath(r) },
+  ];
+}
 
 export const getReview = (city: string, category: string, slug: string) =>
   REVIEWS.find((r) => r.city === city && r.category === category && r.slug === slug);

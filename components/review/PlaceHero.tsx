@@ -1,6 +1,5 @@
 import { Breadcrumb } from "@/components/ui/Breadcrumb";
-import { CATEGORY_LABEL, CITY_LABEL } from "@/lib/reviews";
-import { ROUTES } from "@/lib/routes";
+import { CITY_LABEL, reviewCrumbs } from "@/lib/reviews";
 import type { Review } from "@/types/review";
 import { OpenStatus } from "./OpenStatus";
 import { PlaceActions } from "./PlaceActions";
@@ -11,13 +10,10 @@ export function PlaceHero({ review: r }: { review: Review }) {
   return (
     <section className="mx-auto max-w-[1440px] px-4 pt-6 md:px-6 md:pt-8">
       <Breadcrumb
-        items={[
-          { label: "Trang chủ", href: "/" },
-          { label: CITY_LABEL[r.city], href: ROUTES.places },
-          { label: CATEGORY_LABEL[r.category], href: ROUTES.places },
-          { label: r.kind, href: ROUTES.places },
-          { label: r.name },
-        ]}
+        items={reviewCrumbs(r).map((c, i, all) => ({
+          label: c.name,
+          href: i < all.length - 1 ? c.path : undefined,
+        }))}
       />
 
       <div className="grid-ink mt-4 lg:grid-cols-12">

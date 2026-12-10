@@ -37,7 +37,7 @@ export function Footer() {
           </nav>
         ))}
 
-        <div>
+        <div id="thong-tin-lien-he">
           <h2 className="ft-h">Liên hệ</h2>
           <ul className="ft-contact">
             <li>
@@ -54,19 +54,23 @@ export function Footer() {
             </li>
           </ul>
           <div className="ft-social">
-            {SOCIAL_LINKS.map((s) => (
-              <a
-                key={s.name}
-                className="soc"
-                href={s.href}
-                aria-label={`Ultravel trên ${s.name}`}
-                style={{ "--brand": s.brand } as CSSProperties}
-              >
+            {SOCIAL_LINKS.map((s) => {
+              const icon = (
                 <svg viewBox="0 0 24 24" width={s.size} height={s.size} aria-hidden="true">
                   <path fill="currentColor" d={s.path} />
                 </svg>
-              </a>
-            ))}
+              );
+              const style = { "--brand": s.brand } as CSSProperties;
+              return s.href ? (
+                <a key={s.name} className="soc" href={s.href} aria-label={`Ultravel trên ${s.name}`} style={style}>
+                  {icon}
+                </a>
+              ) : (
+                <span key={s.name} className="soc" aria-hidden="true" style={style}>
+                  {icon}
+                </span>
+              );
+            })}
           </div>
         </div>
 

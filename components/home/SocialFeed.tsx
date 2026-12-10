@@ -25,8 +25,8 @@ export function SocialFeed() {
         <Carousel label="Bài viết từ mạng xã hội">
           {SOCIAL_POSTS.map((p) => {
             const ico = iconOf(p.network);
-            return (
-              <a key={p.id} href={p.href} target="_blank" rel="noopener noreferrer" className="soc-card">
+            const body = (
+              <>
                 <span className="soc-card-img">
                   <Image src={p.photo} alt="" fill sizes="(max-width: 639px) 72vw, (max-width: 1023px) 38vw, 20vw" />
                   <span className="soc-card-net">
@@ -41,9 +41,19 @@ export function SocialFeed() {
                 <span className="soc-card-cap">{p.caption}</span>
                 <span className="soc-card-meta">
                   {p.date} · {p.stat}
-                  <span className="sr-only"> (mở {p.network} trong tab mới)</span>
+                  {p.href && <span className="sr-only"> (mở {p.network} trong tab mới)</span>}
                 </span>
+              </>
+            );
+            // Chưa có link bài gốc thì thẻ không phải link.
+            return p.href ? (
+              <a key={p.id} href={p.href} target="_blank" rel="noopener noreferrer" className="soc-card">
+                {body}
               </a>
+            ) : (
+              <div key={p.id} className="soc-card">
+                {body}
+              </div>
             );
           })}
         </Carousel>

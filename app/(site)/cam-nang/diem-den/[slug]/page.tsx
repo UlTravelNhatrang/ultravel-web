@@ -6,10 +6,10 @@ import { ClockIcon } from "@phosphor-icons/react/dist/ssr";
 import { NOT_FOUND_META } from "@/components/layout/NotFoundView";
 import { Breadcrumb } from "@/components/ui/Breadcrumb";
 import { Photo } from "@/components/ui/Photo";
-import { DESTINATIONS, REGIONS, destinationPath, getDestination, type Destination } from "@/content/destinations";
+import { DESTINATIONS, REGIONS, destinationPath, getDestination } from "@/content/destinations";
 import { mustFind } from "@/lib/collections";
 import { isoDate } from "@/lib/format";
-import { POSTS, postPath } from "@/lib/posts";
+import { postPath, postsForDestination } from "@/lib/posts";
 import { ROUTES } from "@/lib/routes";
 import { breadcrumbLd } from "@/lib/site";
 import { JsonLd } from "@/components/ui/JsonLd";
@@ -20,15 +20,19 @@ export function generateStaticParams() {
   return DESTINATIONS.map((d) => ({ slug: d.slug }));
 }
 
-/** Posts written for a destination. Every post so far is about Nha Trang. */
-const postsFor = (d: Destination) => (d.slug === "nha-trang" ? POSTS : []);
-
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const d = getDestination((await params).slug);
   if (!d) return NOT_FOUND_META;
   const title = `Cẩm nang du lịch ${d.name} | Ultravel`;
   const description = `Lịch trình, chi phí, ăn gì, chơi đâu ở ${d.name}. Bài viết do người đi thực tế, ghi rõ ngày cập nhật.`;
-  return { title, description, alternates: { canonical: destinationPath(d) }, openGraph: { title, description } };
+  return {
+    title,
+    description,
+    alternates: { canonical: destinationPath(d) },
+    openGraph: { title, description },
+    // Điểm đến chưa có bài là trang mỏng: không index, không vào sitemap (lib/site-index.ts dùng cùng luật).
+    ...(postsForDestination(d.slug).length === 0 && { robots: { index: false, follow: true } }),
+  };
 }
 
 /** Archive of guides for one destination, with the other places in its region below. */
@@ -50,7 +54,7 @@ export default function DestinationPage({ params }: Props) {
 async function DestinationContent({ params }: Pick<Props, "params">) {
   const d = getDestination((await params).slug);
   if (!d) notFound();
-  const posts = postsFor(d);
+  const posts = postsForDestination(d.slug);
   const region = mustFind(REGIONS, (r) => r.label === d.region, `region ${d.region}`);
   const crumbs = [
     { name: "Trang chủ", path: "/" },

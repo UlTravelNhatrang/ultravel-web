@@ -10,6 +10,9 @@ export const CATEGORY_PATH: Record<Post["category"], { label: string; href: stri
 
 export const postPath = (p: Pick<Post, "category" | "slug">) => `/${p.category}/${p.slug}`;
 
+/** Bài viết của một điểm đến. Hiện mọi bài đều về Nha Trang. */
+export const postsForDestination = (destinationSlug: string) => (destinationSlug === "nha-trang" ? POSTS : []);
+
 export const getPost = (slug: string) => POSTS.find((p) => p.slug === slug);
 
 /** Link for a post title shown elsewhere (home feed, trending), or undefined while it has no page yet. */

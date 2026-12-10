@@ -17,7 +17,7 @@ import { ReviewDialog } from "@/components/review/ReviewDialog";
 import { ScoreBreakdown } from "@/components/review/ScoreBreakdown";
 import { SectionNav } from "@/components/ui/SectionNav";
 import { SimilarPlaces } from "@/components/review/SimilarPlaces";
-import { CATEGORY_LABEL, CITY_LABEL, getReview, reviewParams, reviewPath } from "@/lib/reviews";
+import { CITY_LABEL, getReview, reviewCrumbs, reviewParams, reviewPath } from "@/lib/reviews";
 import { ROUTES } from "@/lib/routes";
 import { absUrl, breadcrumbLd } from "@/lib/site";
 import { plain } from "@/components/ui/Rich";
@@ -84,13 +84,7 @@ function jsonLd(r: Review) {
       })),
     },
     // Mirrors the visible breadcrumb (PlaceHero).
-    breadcrumbLd([
-      { name: "Trang chủ", path: "/" },
-      { name: CITY_LABEL[r.city], path: ROUTES.places },
-      { name: CATEGORY_LABEL[r.category], path: ROUTES.places },
-      { name: r.kind, path: ROUTES.places },
-      { name: r.name, path },
-    ]),
+    breadcrumbLd(reviewCrumbs(r)),
     {
       "@context": "https://schema.org",
       "@type": "FAQPage",

@@ -21,8 +21,8 @@ const TABS = [
 ] as const;
 type Key = (typeof TABS)[number]["key"];
 
-// Only Sóng Xanh has a review page so far; the others open the restaurant listing.
-const eateryHref = (slug: string) => (slug === SONG_XANH_CAFE.slug ? reviewPath(SONG_XANH_CAFE) : ROUTES.restaurants);
+// Only Sóng Xanh has a review page so far; the other cards are not links yet.
+const eateryHref = (slug: string) => (slug === SONG_XANH_CAFE.slug ? reviewPath(SONG_XANH_CAFE) : undefined);
 
 /** "Booking": tours, hotels, resorts and restaurants, one tab at a time. */
 export function Recommended() {
@@ -64,8 +64,7 @@ export function Recommended() {
       <div id="rec-panel" role="tabpanel" aria-labelledby={`rec-tab-${tab}`} className="rgrid">
         {tab === "tour" && TOURS.slice(0, PER_TAB).map((x) => <TourCard key={x.slug} t={x} />)}
         {tab === "hotel" && HOTELS.slice(0, PER_TAB).map((h) => <HotelCard key={h.slug} h={h} />)}
-        {tab === "resort" &&
-          RESORTS.slice(0, PER_TAB).map((h) => <HotelCard key={h.slug} h={h} base={ROUTES.resorts} />)}
+        {tab === "resort" && RESORTS.slice(0, PER_TAB).map((h) => <HotelCard key={h.slug} h={h} />)}
         {tab === "food" &&
           RESTAURANTS.slice(0, PER_TAB).map((e) => <EateryCard key={e.slug} e={e} href={eateryHref(e.slug)} />)}
       </div>

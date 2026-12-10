@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Inter } from "next/font/google";
-import { SITE_URL } from "@/lib/site";
+import { SITE_INDEXABLE, SITE_URL } from "@/lib/site";
 import "./globals.css";
 
 // Brand guideline 04: Inter is the one typeface, for UI, headings, body and captions.
@@ -18,6 +18,8 @@ export const metadata: Metadata = {
   title: "Ultravel | Cẩm nang du lịch Nha Trang thực tế",
   description:
     "Cẩm nang du lịch Nha Trang thực tế: ăn gì, chơi đâu, giá vé bao nhiêu. Đi thực tế và ghi rõ ngày cập nhật.",
+  // Staging và bản xem trước không được index (lib/site.ts).
+  ...(!SITE_INDEXABLE && { robots: { index: false, follow: false } }),
   // App icon U (guideline 02 and 08): favicon.ico plus PNG 16, 32, 48, 192 and 512 px; 180 px for Apple.
   icons: {
     icon: [
