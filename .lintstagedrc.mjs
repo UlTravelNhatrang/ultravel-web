@@ -7,7 +7,7 @@ const MAX_FILES = 40;
 
 const quote = (files) => files.map((file) => JSON.stringify(file)).join(" ");
 
-export default {
+const config = {
   "*.{ts,tsx,js,mjs}": (files) =>
     files.length > MAX_FILES
       ? ["prettier --write --log-level warn .", "eslint --fix"]
@@ -17,3 +17,5 @@ export default {
       ? "prettier --write --log-level warn ."
       : `prettier --write --log-level warn ${quote(files)}`,
 };
+
+export default config;
