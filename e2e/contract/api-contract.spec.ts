@@ -1,7 +1,15 @@
 import { expect, test } from "@playwright/test";
 import { BUDGETS, SERVICE_KEYS } from "../../content/b2b";
 import { LEAD_DESTINATIONS } from "../../content/lead-form";
-import { BUSINESS_MAX_CHARS, NAME_MAX_CHARS, formResult } from "../../lib/form-result";
+import { TRAVELLERS } from "../../content/review-form";
+import {
+  BUSINESS_MAX_CHARS,
+  NAME_MAX_CHARS,
+  REVIEW_BODY_MAX_CHARS,
+  REVIEW_BODY_MIN_CHARS,
+  formResult,
+} from "../../lib/form-result";
+import { listReviews, reviewPath } from "../../lib/reviews";
 import { CONTRACT_API_URL } from "./api-url";
 
 // Hợp đồng giữa web và ultravel-api THẬT (khác e2e/ thường dùng API giả). Bắt lỗi lệch mã giữa hai repo: web đổi
@@ -73,10 +81,36 @@ test.describe("API nhận mọi mã web đang gửi", () => {
     const body: unknown = await res.json();
     expect(formResult(res.status(), body)).toMatchObject({ kind: "invalid" });
   });
+
+  test("form đánh giá: mọi kiểu đi cùng, đường dẫn của mọi trang địa điểm, nội dung dài tối đa", async ({
+    request,
+  }) => {
+    const places = listReviews().map(reviewPath);
+    for (const [i, t] of TRAVELLERS.entries()) {
+      const res = await request.post(`${CONTRACT_API_URL}/reviews`, {
+        data: {
+          place: places[i % places.length],
+          stars: 5,
+          name: GUEST.name,
+          traveller: t.value,
+          body: "ă".repeat(i === 0 ? REVIEW_BODY_MAX_CHARS : REVIEW_BODY_MIN_CHARS),
+        },
+        headers: fromNewIp(),
+      });
+      expect(res.status(), t.value).toBe(201);
+    }
+    for (const place of places) {
+      const res = await request.post(`${CONTRACT_API_URL}/reviews`, {
+        data: { place, stars: 4, name: GUEST.name, traveller: "solo", body: "ă".repeat(REVIEW_BODY_MIN_CHARS) },
+        headers: fromNewIp(),
+      });
+      expect(res.status(), place).toBe(201);
+    }
+  });
 });
 
 // Đi trọn đường từ trình duyệt: CORS của API cho origin của web, CSP connect-src cho origin của API.
-test.describe("ba form gửi được từ trình duyệt", () => {
+test.describe("mọi form gửi được từ trình duyệt", () => {
   test.beforeEach(({ page }) => {
     page.on("console", (m) => {
       expect.soft(m.text(), "vi phạm CSP").not.toMatch(/Content Security Policy/i);
@@ -108,5 +142,16 @@ test.describe("ba form gửi được từ trình duyệt", () => {
     await page.locator("#ft-contact").fill("trinh-duyet@vi-du.vn");
     await page.locator(".ft-news").getByRole("button").click();
     await expect(page.locator(".ft-news-ok")).toBeVisible();
+  });
+
+  test("form đánh giá", async ({ page }) => {
+    await page.goto(reviewPath(listReviews()[0]));
+    await page.locator("[data-open-review]").first().click();
+    const dialog = page.getByRole("dialog");
+    await dialog.getByRole("button", { name: "4 sao" }).click();
+    await dialog.getByLabel("Tên hiển thị").fill(GUEST.name);
+    await dialog.getByLabel("Trải nghiệm của bạn").fill("Đồ uống ngon, view đẹp, phục vụ nhanh.");
+    await dialog.getByRole("button", { name: "Gửi đánh giá" }).click();
+    await expect(dialog.getByRole("status")).toContainText("Đã nhận đánh giá");
   });
 });

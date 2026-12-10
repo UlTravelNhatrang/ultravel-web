@@ -1,11 +1,12 @@
 // Chữ của trang quản trị /admin (components/admin/AdminConsole.tsx). Trang nội bộ, không index.
 
-export type AdminTab = "leads" | "audit-requests" | "subscribers";
+export type AdminTab = "leads" | "audit-requests" | "subscribers" | "reviews";
 
 export const ADMIN_TABS: { id: AdminTab; label: string }[] = [
   { id: "leads", label: "Khách cần tư vấn" },
   { id: "audit-requests", label: "Yêu cầu audit B2B" },
   { id: "subscribers", label: "Đăng ký nhận tin" },
+  { id: "reviews", label: "Đánh giá chờ duyệt" },
 ];
 
 export const ADMIN_TEXT = {
@@ -31,7 +32,14 @@ export const ADMIN_TEXT = {
     services: "Mảng quan tâm",
     budget: "Ngân sách",
     lastSubscribed: "Đăng ký gần nhất",
+    place: "Địa điểm",
+    stars: "Sao",
+    displayName: "Tên hiển thị",
+    traveller: "Đi cùng",
+    review: "Nội dung",
   },
+  reviewsHint:
+    "Đánh giá chưa tự đăng lên website: bài đạt thì chép vào content/reviews/ của địa điểm đó. Không có trong việc xóa theo liên hệ vì đánh giá không lưu email hay số điện thoại.",
   erase: {
     heading: "Xóa dữ liệu theo yêu cầu của khách",
     hint: "Xóa mọi dữ liệu form của một email hoặc số điện thoại (kể cả hủy đăng ký nhận tin). Không hoàn tác được.",

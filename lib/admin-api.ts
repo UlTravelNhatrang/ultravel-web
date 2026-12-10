@@ -3,10 +3,12 @@ import {
   type AuditRequestRow,
   type Erased,
   type LeadRow,
+  type ReviewRow,
   type SubscriberRow,
   parseAuditRequests,
   parseErased,
   parseLeads,
+  parseReviews,
   parseSubscribers,
 } from "./admin-data";
 import { errorMessage } from "./form-result";
@@ -30,7 +32,8 @@ const PAGE_SIZE = 200;
 export type AdminRows =
   | { tab: "leads"; rows: LeadRow[] }
   | { tab: "audit-requests"; rows: AuditRequestRow[] }
-  | { tab: "subscribers"; rows: SubscriberRow[] };
+  | { tab: "subscribers"; rows: SubscriberRow[] }
+  | { tab: "reviews"; rows: ReviewRow[] };
 
 export type Loaded<T> = { kind: "ok"; data: T } | { kind: "unauthorized" } | { kind: "failed" };
 
@@ -58,6 +61,10 @@ function parse(tab: AdminTab, body: unknown): AdminRows | undefined {
     }
     case "subscribers": {
       const rows = parseSubscribers(body);
+      return rows && { tab, rows };
+    }
+    case "reviews": {
+      const rows = parseReviews(body);
       return rows && { tab, rows };
     }
   }
