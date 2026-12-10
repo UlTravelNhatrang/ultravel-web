@@ -3,6 +3,7 @@
 import { defineConfig, globalIgnores } from "eslint/config";
 import nextVitals from "eslint-config-next/core-web-vitals";
 import nextTs from "eslint-config-next/typescript";
+import prettier from "eslint-config-prettier/flat";
 import tseslint from "typescript-eslint";
 
 /** Chặn chèn HTML thô: một chỗ quên escape là XSS (docs/stack/bao-mat.md). Chỉ JSON_LD_COMPONENT được miễn. */
@@ -66,9 +67,7 @@ const eslintConfig = defineConfig([
       "no-restricted-imports": [
         "error",
         {
-          patterns: [
-            { group: ["@/app/*", "@/components/*"], message: "lib/ không import app/ hay components/." },
-          ],
+          patterns: [{ group: ["@/app/*", "@/components/*"], message: "lib/ không import app/ hay components/." }],
         },
       ],
     },
@@ -79,7 +78,7 @@ const eslintConfig = defineConfig([
     rules: { "no-restricted-syntax": "off" },
   },
   {
-    files: ["**/*.test.ts"],
+    files: ["**/*.test.ts", "e2e/**/*.ts"],
     rules: { "max-params": "off", "@typescript-eslint/no-non-null-assertion": "off" },
   },
   {
@@ -92,7 +91,22 @@ const eslintConfig = defineConfig([
     files: ["**/*.js", "**/*.mjs"],
     ...tseslint.configs.disableTypeChecked,
   },
-  globalIgnores([".next/**", "out/**", "build/**", "next-env.d.ts", "public/**", ".playwright-mcp/**"]),
+  {
+    // Công cụ dòng lệnh (git-flow, hook): in ra terminal là việc chính của chúng.
+    files: ["scripts/**/*.mjs"],
+    rules: { "no-console": "off" },
+  },
+  // Cuối cùng: tắt các quy tắc định dạng trùng với Prettier.
+  prettier,
+  globalIgnores([
+    ".next/**",
+    "out/**",
+    "build/**",
+    "next-env.d.ts",
+    "public/**",
+    ".screenshots/**",
+    ".playwright-mcp/**",
+  ]),
 ]);
 
 export default eslintConfig;
