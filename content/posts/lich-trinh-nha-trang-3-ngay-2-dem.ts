@@ -70,7 +70,7 @@ export const LICH_TRINH_3N2D: Post = {
             {
               time: "07:30",
               title: "Ăn sáng bún chả cá",
-              text: "Món sáng đặc trưng của Nha Trang. Hỏi người bản xứ hoặc xem [mục Ẩm thực](/am-thuc/) để chọn quán gần chỗ ở.",
+              text: "Món sáng đặc trưng của Nha Trang. Hỏi người bản xứ hoặc xem [mục Nhà hàng](/nha-hang) để chọn quán gần chỗ ở.",
             },
             {
               time: "15:30",

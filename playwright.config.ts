@@ -6,6 +6,8 @@ const PORT = 3100;
 const BASE_URL = `http://localhost:${PORT}`;
 /** next build mất 1–3 phút trước khi server lên. */
 const SERVER_START_TIMEOUT_MS = 300_000;
+/** Phải trùng FAKE_API_URL trong e2e/lead-form.spec.ts. */
+const FAKE_API_URL = "http://localhost:3199";
 
 export default defineConfig({
   testDir: "e2e",
@@ -26,5 +28,7 @@ export default defineConfig({
     // Dùng lại server đang chạy thì có thể đang test nhầm dev server: luôn tự bật bản build.
     reuseExistingServer: false,
     timeout: SERVER_START_TIMEOUT_MS,
+    // API giả: e2e chặn mọi request tới địa chỉ này bằng page.route, không cần chạy ultravel-api thật.
+    env: { NEXT_PUBLIC_API_URL: FAKE_API_URL },
   },
 });
