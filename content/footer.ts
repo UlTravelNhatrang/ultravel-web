@@ -18,10 +18,10 @@ export const FOOTER_COLUMNS: FooterColumn[] = [
   {
     title: "Công ty",
     links: [
-      { label: "Về chúng tôi", href: ROUTES.about },
+      // "Về chúng tôi" và "Chính sách" thêm lại khi có trang thật.
       { label: "Hợp tác du lịch", href: ROUTES.partner },
       { label: "Marketing du lịch", href: ROUTES.b2b },
-      { label: "Chính sách", href: ROUTES.policy },
+      { label: "Liên hệ", href: ROUTES.contact },
     ],
   },
 ];

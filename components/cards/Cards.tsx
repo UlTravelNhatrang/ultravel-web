@@ -14,7 +14,6 @@ import {
   UsersIcon,
 } from "@phosphor-icons/react";
 import { vnd, type Eatery, type Hotel, type TourItem } from "@/content/catalog";
-import { ROUTES } from "@/lib/routes";
 import { useSaved } from "@/lib/use-saved";
 
 const fmt = (n: number) => n.toFixed(1).replace(".", ",");
@@ -63,7 +62,8 @@ function SaveButton({ id, name }: { id: string; name: string }) {
 
 interface CardProps {
   id: string;
-  href: string;
+  /** Trang chi tiết. Chưa có trang thì thẻ không phải link (tránh link 404). */
+  href?: string;
   photo: string;
   name: string;
   badge?: string;
@@ -75,15 +75,23 @@ interface CardProps {
 
 /**
  * Listing card: rounded photo (badge, save heart), then straight on the page a rating / price line,
- * a hairline, the title and an icon row. The photo and the title both open the item.
+ * a hairline, the title and an icon row. The photo and the title both open the item when it has a page.
  */
+const CARD_SIZES = "(max-width: 639px) 80vw, (max-width: 1023px) 45vw, 24vw";
+
 function Card({ id, href, photo, name, badge, rating, reviews, price, meta }: CardProps) {
   return (
     <article className="tcard">
       <div className="tcard-media">
-        <Link href={href} className="tcard-img" tabIndex={-1} aria-hidden="true">
-          <Image src={photo} alt="" fill sizes="(max-width: 639px) 80vw, (max-width: 1023px) 45vw, 24vw" />
-        </Link>
+        {href ? (
+          <Link href={href} className="tcard-img" tabIndex={-1} aria-hidden="true">
+            <Image src={photo} alt="" fill sizes={CARD_SIZES} />
+          </Link>
+        ) : (
+          <div className="tcard-img">
+            <Image src={photo} alt="" fill sizes={CARD_SIZES} />
+          </div>
+        )}
         {badge && <span className="tcard-badge">{badge}</span>}
         <SaveButton id={id} name={name} />
       </div>
@@ -91,9 +99,7 @@ function Card({ id, href, photo, name, badge, rating, reviews, price, meta }: Ca
         <Stars value={rating} count={reviews} />
         <span className="tcard-price">{price}</span>
       </div>
-      <h3 className="tcard-title">
-        <Link href={href}>{name}</Link>
-      </h3>
+      <h3 className="tcard-title">{href ? <Link href={href}>{name}</Link> : name}</h3>
       <ul className="tcard-meta">
         {meta.map((m) => (
           <li key={m.text}>
@@ -120,12 +126,11 @@ function Price({ value, old, unit }: { value: number; old?: number; unit: string
 
 const ic = { size: 15, "aria-hidden": true } as const;
 
-/** `base`: the listing the card opens under (hotels by default, resorts pass ROUTES.resorts). */
-export function HotelCard({ h, base = ROUTES.hotels }: { h: Hotel; base?: string }) {
+// Khách sạn, resort và tour chưa có trang chi tiết: thẻ chưa là link.
+export function HotelCard({ h }: { h: Hotel }) {
   return (
     <Card
       id={`stay:${h.slug}`}
-      href={`${base}/${h.slug}`}
       photo={h.photo}
       name={h.name}
       badge={h.badge}
@@ -144,7 +149,6 @@ export function TourCard({ t }: { t: TourItem }) {
   return (
     <Card
       id={`tour:${t.slug}`}
-      href={`${ROUTES.tours}/${t.slug}`}
       photo={t.photo}
       name={t.title}
       badge={t.badge}
@@ -160,7 +164,7 @@ export function TourCard({ t }: { t: TourItem }) {
   );
 }
 
-export function EateryCard({ e, href }: { e: Eatery; href: string }) {
+export function EateryCard({ e, href }: { e: Eatery; href?: string }) {
   return (
     <Card
       id={`food:${e.slug}`}

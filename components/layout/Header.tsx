@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Suspense, useEffect, useRef, useState } from "react";
+import { Fragment, Suspense, useEffect, useRef, useState } from "react";
 import {
   BookOpenTextIcon,
   CaretDownIcon,
@@ -14,6 +14,7 @@ import {
   type Icon,
 } from "@phosphor-icons/react";
 import { REGIONS, destinationPath } from "@/content/destinations";
+import { UTILITY_LINKS } from "@/content/nav";
 import { BOOKING_TYPES } from "@/lib/booking";
 import { msToVietnamMidnight, todayLabel } from "@/lib/format";
 import { specialDay } from "@/content/special-days";
@@ -204,15 +205,18 @@ export function Header() {
             <span ref={eventRef} className="font-semibold text-navy" hidden suppressHydrationWarning />
           </span>
           <span className="ml-auto hidden items-center gap-2 lg:inline-flex">
-            <a href="#" className="hover:text-blue">
-              Về chúng tôi
-            </a>
-            <span aria-hidden="true" className="text-ink/40">
-              |
-            </span>
-            <a href="#" className="hover:text-blue">
-              Chính sách
-            </a>
+            {UTILITY_LINKS.map((l, i) => (
+              <Fragment key={l.href}>
+                {i > 0 && (
+                  <span aria-hidden="true" className="text-ink/40">
+                    |
+                  </span>
+                )}
+                <Link href={l.href} className="hover:text-blue">
+                  {l.label}
+                </Link>
+              </Fragment>
+            ))}
           </span>
         </div>
       </div>
