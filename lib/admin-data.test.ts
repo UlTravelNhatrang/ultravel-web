@@ -1,5 +1,48 @@
 import { describe, expect, it } from "vitest";
-import { formatUnixTime, parseAuditRequests, parseErased, parseLeads, parseSubscribers } from "./admin-data";
+import {
+  formatUnixTime,
+  parseAuditRequests,
+  parseErased,
+  parseLeads,
+  parseReviews,
+  parseSubscribers,
+} from "./admin-data";
+
+describe("parseReviews", () => {
+  it("đọc đúng dạng API trả về, giữ nguyên xuống dòng trong nội dung", () => {
+    const body = [
+      {
+        id: 3,
+        place: "/nha-trang/uong-gi/song-xanh-cafe",
+        stars: 5,
+        name: "Lan",
+        traveller: "couple",
+        body: "Cà phê ngon.\nSẽ quay lại.",
+        created_at: 1_796_878_535,
+      },
+    ];
+    expect(parseReviews(body)).toEqual([
+      {
+        id: 3,
+        place: "/nha-trang/uong-gi/song-xanh-cafe",
+        stars: 5,
+        name: "Lan",
+        traveller: "couple",
+        body: "Cà phê ngon.\nSẽ quay lại.",
+        createdAt: 1_796_878_535,
+      },
+    ]);
+  });
+
+  it("thiếu trường hoặc sai kiểu là không đọc được", () => {
+    expect(
+      parseReviews([{ id: 1, place: "/a/b", stars: "5", name: "A", traveller: "solo", body: "x", created_at: 1 }]),
+    ).toBeUndefined();
+    expect(
+      parseReviews([{ id: 1, place: "/a/b", stars: 5, name: "A", traveller: "solo", created_at: 1 }]),
+    ).toBeUndefined();
+  });
+});
 
 describe("parseLeads", () => {
   it("đọc đúng dạng API trả về, đổi created_at thành createdAt", () => {

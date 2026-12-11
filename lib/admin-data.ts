@@ -27,6 +27,17 @@ export interface SubscriberRow {
   createdAt: number;
 }
 
+export interface ReviewRow {
+  id: number;
+  /** Đường dẫn trang địa điểm trên website. */
+  place: string;
+  stars: number;
+  name: string;
+  traveller: string;
+  body: string;
+  createdAt: number;
+}
+
 export interface Erased {
   leads: number;
   auditRequests: number;
@@ -94,7 +105,21 @@ function readSubscriber(row: Fields): SubscriberRow | undefined {
   return { id, contact, createdAt };
 }
 
+function readReview(row: Fields): ReviewRow | undefined {
+  const id = int(row, "id");
+  const place = str(row, "place");
+  const stars = int(row, "stars");
+  const name = str(row, "name");
+  const traveller = str(row, "traveller");
+  const body = str(row, "body");
+  const createdAt = int(row, "created_at");
+  if (id === undefined || place === undefined || stars === undefined || name === undefined) return undefined;
+  if (traveller === undefined || body === undefined || createdAt === undefined) return undefined;
+  return { id, place, stars, name, traveller, body, createdAt };
+}
+
 export const parseLeads = (body: unknown) => list(body, readLead);
+export const parseReviews = (body: unknown) => list(body, readReview);
 export const parseAuditRequests = (body: unknown) => list(body, readAuditRequest);
 export const parseSubscribers = (body: unknown) => list(body, readSubscriber);
 

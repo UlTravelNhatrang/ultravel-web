@@ -1,4 +1,5 @@
 import type { AuditBudget, ServiceKey } from "@/content/b2b";
+import type { TravellerCode } from "@/content/review-form";
 import { type FormResult, formResult } from "./form-result";
 
 /**
@@ -54,6 +55,20 @@ export interface AuditRequestInput {
 /** Form audit miễn phí ở trang B2B (`AuditForm`). */
 export function submitAuditRequest(input: AuditRequestInput): Promise<FormResult> {
   return postForm("/audit-requests", input);
+}
+
+export interface ReviewInput {
+  /** Đường dẫn trang địa điểm, ví dụ `/nha-trang/uong-gi/song-xanh-cafe`. */
+  place: string;
+  stars: number;
+  name: string;
+  traveller: TravellerCode;
+  body: string;
+}
+
+/** Form "Viết đánh giá" ở trang địa điểm (`ReviewDialog`). API lưu chờ duyệt, không đăng ngay. */
+export function submitReview(input: ReviewInput): Promise<FormResult> {
+  return postForm("/reviews", input);
 }
 
 /** Form nhận ưu đãi ở chân trang (`NewsletterForm`). Đã đăng ký rồi API vẫn báo thành công. */

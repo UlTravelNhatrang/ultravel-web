@@ -198,7 +198,7 @@ async function ReviewContent({ params }: Pick<Props, "params">) {
         <JsonLd data={jsonLd(r)} />
       </main>
       <MobileActionBar review={r} />
-      <ReviewDialog placeName={r.name} />
+      <ReviewDialog placeName={r.name} place={reviewPath(r)} />
     </>
   );
 }

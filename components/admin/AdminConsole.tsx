@@ -3,6 +3,7 @@
 import { useState, type SubmitEvent } from "react";
 import { ADMIN_TABS, ADMIN_TEXT, BUDGET_LABEL, DESTINATION_LABEL, type AdminTab } from "@/content/admin";
 import { SERVICE_LABEL } from "@/content/b2b";
+import { TRAVELLERS } from "@/content/review-form";
 import { type AdminRows, type EraseResult, type Loaded, eraseContact, loadRows } from "@/lib/admin-api";
 import { formatUnixTime } from "@/lib/admin-data";
 import { formText } from "@/lib/form-data";
@@ -15,6 +16,7 @@ const C = ADMIN_TEXT.columns;
 
 const label = (labels: Record<string, string>, key: string) => labels[key] ?? key;
 const serviceLabel = (key: string) => label(SERVICE_LABEL, key);
+const TRAVELLER_LABEL: Record<string, string> = Object.fromEntries(TRAVELLERS.map((t) => [t.value, t.label]));
 
 /**
  * Trang quản trị: nhập khóa admin, xem lead, yêu cầu audit, người đăng ký nhận tin, xóa dữ liệu theo yêu cầu.
@@ -173,6 +175,25 @@ function Rows({ view }: { view: View }) {
           rows={data.rows.map((r) => [String(r.id), formatUnixTime(r.createdAt), r.contact])}
         />
       );
+    case "reviews":
+      // Nội dung khách gõ: hiện dạng chữ thuần (React escape), xuống dòng giữ bằng whitespace-pre-line của bảng.
+      return (
+        <>
+          <p className="mb-3 text-sm text-ink/70">{T.reviewsHint}</p>
+          <Table
+            head={[C.id, C.time, C.place, C.stars, C.displayName, C.traveller, C.review]}
+            rows={data.rows.map((r) => [
+              String(r.id),
+              formatUnixTime(r.createdAt),
+              r.place,
+              String(r.stars),
+              r.name,
+              label(TRAVELLER_LABEL, r.traveller),
+              r.body,
+            ])}
+          />
+        </>
+      );
   }
 }
 
@@ -192,7 +213,7 @@ function Table({ head, rows }: { head: string[]; rows: string[][] }) {
         {rows.map((cells) => (
           <tr key={cells[0]} className="border-b border-navy/5 align-top">
             {cells.map((cell, i) => (
-              <td key={head[i]} className="px-2 py-2">
+              <td key={head[i]} className="whitespace-pre-line px-2 py-2">
                 {cell}
               </td>
             ))}
