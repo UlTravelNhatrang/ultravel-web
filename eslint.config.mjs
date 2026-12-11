@@ -34,6 +34,9 @@ const eslintConfig = defineConfig([
       "@typescript-eslint/consistent-type-imports": ["error", { fixStyle: "inline-type-imports" }],
       "@typescript-eslint/no-unused-vars": ["error", { argsIgnorePattern: "^_", varsIgnorePattern: "^_" }],
       "@typescript-eslint/restrict-template-expressions": ["error", { allowNumber: true }],
+      // Không ép kiểu (`x as T`) để né trình kiểm tra kiểu (AGENTS.md): thu hẹp bằng type guard, `instanceof`,
+      // `satisfies`. `as const` vẫn được phép (luật này luôn cho qua).
+      "@typescript-eslint/consistent-type-assertions": ["error", { assertionStyle: "never" }],
     },
   },
   {

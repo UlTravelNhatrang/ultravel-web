@@ -28,7 +28,7 @@ export function Carousel({ label, children, autoplayMs, className = "" }: Props)
       prev = prevRef.current,
       next = nextRef.current;
     if (!track || !prev || !next) return;
-    const slides = () => [...track.children] as HTMLElement[];
+    const slides = () => [...track.children].filter((c) => c instanceof HTMLElement);
     const step = () => {
       const s = slides();
       return s.length > 1 ? s[1].offsetLeft - s[0].offsetLeft : track.clientWidth;
@@ -188,11 +188,11 @@ export function Carousel({ label, children, autoplayMs, className = "" }: Props)
       }
     };
     const onFocusIn = (e: FocusEvent) => {
-      focused = (e.target as HTMLElement).matches(":focus-visible");
+      focused = e.target instanceof Element && e.target.matches(":focus-visible");
       arm();
     };
     const onFocusOut = (e: FocusEvent) => {
-      if (!track.contains(e.relatedTarget as Node)) {
+      if (!(e.relatedTarget instanceof Node) || !track.contains(e.relatedTarget)) {
         focused = false;
         arm();
       }

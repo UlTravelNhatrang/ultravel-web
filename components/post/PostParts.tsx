@@ -117,8 +117,8 @@ export function RelatedPosts({ post: p }: { post: Post }) {
         </Link>
       </div>
       <div className="grid gap-[var(--card-gap)] sm:grid-cols-3">
-        {p.related.map((r, i) => (
-          <SmartLink key={i} href={r.href ?? legacy("post")} className="post-rel float-in group">
+        {p.related.map((r) => (
+          <SmartLink key={r.title} href={r.href ?? legacy("post")} className="post-rel float-in group">
             <Photo src={r.photo} alt={r.title} width={720} height={540} className="aspect-[4/3]" />
             <span className="block p-5">
               <span className="caption text-ink/70">{r.kicker}</span>

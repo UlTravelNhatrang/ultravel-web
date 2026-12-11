@@ -73,7 +73,7 @@ export const INDUSTRIES = [
     label: "Nhà hàng & Cafe",
     photo: PHOTOS.place2[0],
     goal: "Thêm khách vãng lai và lượt đặt bàn",
-    plan: ["maps", "seo", "media", "print"] as ServiceKey[],
+    plan: ["maps", "seo", "media", "print"] satisfies ServiceKey[],
     kpi: "Lượt chỉ đường, cuộc gọi, đặt bàn qua Zalo",
   },
   {
@@ -81,7 +81,7 @@ export const INDUSTRIES = [
     label: "Khách sạn & Homestay",
     photo: PHOTOS.place3[1],
     goal: "Tăng booking trực tiếp, bớt phụ thuộc OTA",
-    plan: ["ota", "web", "maps", "ads"] as ServiceKey[],
+    plan: ["ota", "web", "maps", "ads"] satisfies ServiceKey[],
     kpi: "Booking trực tiếp, công suất phòng, hạng OTA",
   },
   {
@@ -89,7 +89,7 @@ export const INDUSTRIES = [
     label: "Lữ hành & Tour",
     photo: PHOTOS.place3[2],
     goal: "Nhiều lead tour và combo hơn với chi phí thấp hơn",
-    plan: ["web", "seo", "ads", "media"] as ServiceKey[],
+    plan: ["web", "seo", "ads", "media"] satisfies ServiceKey[],
     kpi: "Số lead, chi phí mỗi lead, doanh thu tour",
   },
 ];

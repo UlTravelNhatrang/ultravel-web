@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import type { CSSProperties, ReactNode } from "react";
+import type { ReactNode } from "react";
 import { BLOG_ABOUT, BLOG_BANNER, BLOG_GALLERY } from "@/content/blog";
 import { SOCIAL_LINKS } from "@/content/social-links";
 
@@ -50,12 +50,7 @@ export function BlogSidebar() {
         <SideHead>Theo dõi</SideHead>
         <div className="bl-follow">
           {SOCIAL_LINKS.map((s) => (
-            <a
-              key={s.name}
-              href={s.href}
-              aria-label={`Ultravel trên ${s.name}`}
-              style={{ "--brand": s.brand } as CSSProperties}
-            >
+            <a key={s.name} href={s.href} aria-label={`Ultravel trên ${s.name}`} style={{ "--brand": s.brand }}>
               <svg viewBox="0 0 24 24" width={s.size > 20 ? 24 : 16} height={s.size > 20 ? 24 : 16} aria-hidden="true">
                 <path fill="currentColor" d={s.path} />
               </svg>

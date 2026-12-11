@@ -4,9 +4,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { EateryCard, HotelCard, TourCard } from "@/components/cards/Cards";
 import { HOTELS, RESORTS, RESTAURANTS, TOURS } from "@/content/catalog";
-import { SONG_XANH_CAFE } from "@/content/reviews/song-xanh-cafe";
 import { mustFind } from "@/lib/collections";
-import { reviewPath } from "@/lib/reviews";
 import { ROUTES } from "@/lib/routes";
 import { HomeHead } from "./HomeHead";
 
@@ -22,7 +20,9 @@ const TABS = [
 type Key = (typeof TABS)[number]["key"];
 
 // Only Sóng Xanh has a review page so far; the other cards are not links yet.
-const eateryHref = (slug: string) => (slug === SONG_XANH_CAFE.slug ? reviewPath(SONG_XANH_CAFE) : undefined);
+// Chỉ quán có trang review mới là link. Ghi sẵn đường dẫn (ROUTES.sampleReview): import review vào client component
+// này là gửi cả chữ của review xuống trình duyệt ở trang chủ.
+const eateryHref = (slug: string) => (ROUTES.sampleReview.endsWith(`/${slug}`) ? ROUTES.sampleReview : undefined);
 
 /** "Booking": tours, hotels, resorts and restaurants, one tab at a time. */
 export function Recommended() {

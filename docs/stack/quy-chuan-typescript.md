@@ -7,7 +7,7 @@
 
 - `strict: true`. Không tắt các cờ an toàn.
 - **Cấm `any`.** Dữ liệu chưa rõ kiểu (body request, kết quả API, `JSON.parse`) là `unknown`, thu hẹp bằng Zod hoặc type guard.
-- Không dùng `as` để ép kiểu cho qua lỗi. Chỉ dùng `as` ở biên, kèm lý do. `as const` được dùng.
+- Không dùng `as` để ép kiểu. ESLint chặn (`consistent-type-assertions: never`, YC-013): thu hẹp bằng type guard, `instanceof`, `satisfies`. `as const` vẫn được dùng. Biến CSS trong `style` đã có kiểu ở `types/css.d.ts`, không cần ép.
 - Không dùng `!` (non-null assertion), trừ khi đã chứng minh được giá trị chắc chắn có. Ưu tiên kiểm tra rồi `throw` hoặc `notFound()`.
 - Giá trị cố định dùng **union literal** hoặc `as const` (ví dụ `POST_CATEGORIES`). Không dùng chuỗi rời rạc rải khắp code.
 - Kiểu của hàm export phải rõ ràng. Hàm nội bộ để TypeScript tự suy ra.
