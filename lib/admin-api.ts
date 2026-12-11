@@ -26,6 +26,8 @@ const ADMIN_TIMEOUT_MS = 10_000;
 const HTTP_OK = 200;
 const HTTP_BAD_REQUEST = 400;
 const HTTP_UNAUTHORIZED = 401;
+const HTTP_NO_CONTENT = 204;
+const HTTP_NOT_FOUND = 404;
 /** Đủ cho việc trực hằng ngày; API cho tối đa 200. */
 const PAGE_SIZE = 200;
 
@@ -77,6 +79,20 @@ export async function loadRows(tab: AdminTab, key: string): Promise<Loaded<Admin
     if (status === HTTP_UNAUTHORIZED) return { kind: "unauthorized" };
     const data = status === HTTP_OK ? parse(tab, body) : undefined;
     return data ? { kind: "ok", data } : { kind: "failed" };
+  } catch {
+    return { kind: "failed" };
+  }
+}
+
+export type DeleteResult = { kind: "ok" } | { kind: "unauthorized" } | { kind: "failed" };
+
+/** Gỡ một đánh giá khỏi hàng chờ. 404 (đã bị xóa, ví dụ ở tab khác) cũng là đạt: dòng đó đã không còn. */
+export async function deleteReview(id: number, key: string): Promise<DeleteResult> {
+  if (!API_URL) return { kind: "failed" };
+  try {
+    const { status } = await call(`/admin/reviews/${String(id)}`, key, { method: "DELETE" });
+    if (status === HTTP_UNAUTHORIZED) return { kind: "unauthorized" };
+    return status === HTTP_NO_CONTENT || status === HTTP_NOT_FOUND ? { kind: "ok" } : { kind: "failed" };
   } catch {
     return { kind: "failed" };
   }
