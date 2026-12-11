@@ -10,6 +10,7 @@ import {
   formResult,
 } from "../../lib/form-result";
 import { listReviews, reviewPath } from "../../lib/reviews";
+import { openReviewDialog } from "../open-review";
 import { CONTRACT_API_URL } from "./api-url";
 
 // Hợp đồng giữa web và ultravel-api THẬT (khác e2e/ thường dùng API giả). Bắt lỗi lệch mã giữa hai repo: web đổi
@@ -146,8 +147,7 @@ test.describe("mọi form gửi được từ trình duyệt", () => {
 
   test("form đánh giá", async ({ page }) => {
     await page.goto(reviewPath(listReviews()[0]));
-    await page.locator("[data-open-review]").first().click();
-    const dialog = page.getByRole("dialog");
+    const dialog = await openReviewDialog(page);
     await dialog.getByRole("button", { name: "4 sao" }).click();
     await dialog.getByLabel("Tên hiển thị").fill(GUEST.name);
     await dialog.getByLabel("Trải nghiệm của bạn").fill("Đồ uống ngon, view đẹp, phục vụ nhanh.");
