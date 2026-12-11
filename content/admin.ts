@@ -37,6 +37,13 @@ export const ADMIN_TEXT = {
     displayName: "Tên hiển thị",
     traveller: "Đi cùng",
     review: "Nội dung",
+    actions: "Thao tác",
+  },
+  deleteReview: {
+    button: "Xóa",
+    label: (id: number) => `Xóa đánh giá số ${String(id)}`,
+    confirm: (id: number) => `Xóa vĩnh viễn đánh giá số ${String(id)}? Không hoàn tác được.`,
+    failed: "Chưa xóa được. Kiểm tra kết nối hoặc API rồi thử lại.",
   },
   reviewsHint:
     "Đánh giá chưa tự đăng lên website: bài đạt thì chép vào content/reviews/ của địa điểm đó. Không có trong việc xóa theo liên hệ vì đánh giá không lưu email hay số điện thoại.",
