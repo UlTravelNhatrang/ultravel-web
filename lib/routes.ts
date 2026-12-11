@@ -18,4 +18,9 @@ export const ROUTES = {
   partner: "/marketing-du-lich#lien-he",
   // Khối liên hệ ở chân trang (có trên mọi trang).
   contact: "#thong-tin-lien-he",
+  // Trang mẫu trong menu chuyển mẫu của Header (client component). Ghi sẵn đường dẫn thay vì tính từ nội dung:
+  // import bài viết/review vào Header là gửi cả chữ của chúng xuống trình duyệt ở mọi trang. Test ở
+  // lib/site-index.test.ts đối chiếu với reviewPath/postPath.
+  sampleReview: "/nha-trang/uong-gi/song-xanh-cafe",
+  samplePost: "/cam-nang/lich-trinh-nha-trang-3-ngay-2-dem",
 } as const;

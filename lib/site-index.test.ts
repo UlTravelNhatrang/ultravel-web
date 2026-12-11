@@ -1,5 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { DESTINATIONS, destinationPath } from "@/content/destinations";
+import { LICH_TRINH_3N2D } from "@/content/posts/lich-trinh-nha-trang-3-ngay-2-dem";
+import { SONG_XANH_CAFE } from "@/content/reviews/song-xanh-cafe";
 import { homeJsonLd } from "./json-ld";
 import { POSTS, postPath, postsForDestination } from "./posts";
 import { listReviews, reviewCrumbs, reviewPath } from "./reviews";
@@ -76,6 +78,13 @@ describe("homeJsonLd", () => {
       logo: absUrl("/assets/ultravel-icon-512.png"),
     });
     expect(site).toMatchObject({ "@type": "WebSite", url: SITE_URL });
+  });
+});
+
+describe("đường dẫn mẫu ghi sẵn trong ROUTES", () => {
+  it("khớp đường dẫn thật của review và bài viết mẫu", () => {
+    expect(ROUTES.sampleReview).toBe(reviewPath(SONG_XANH_CAFE));
+    expect(ROUTES.samplePost).toBe(postPath(LICH_TRINH_3N2D));
   });
 });
 

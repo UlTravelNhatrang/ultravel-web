@@ -1,4 +1,3 @@
-import type { CSSProperties } from "react";
 import { CheckIcon, WarningCircleIcon } from "@phosphor-icons/react/dist/ssr";
 import type { Review } from "@/types/review";
 import { ReviewSection } from "./ReviewSection";
@@ -26,7 +25,7 @@ export function ScoreBreakdown({ review: r }: { review: Review }) {
             <span className="text-[15px] font-medium">{p.label}</span>
             <span
               className="meter"
-              style={{ "--v": p.value / 5 } as CSSProperties}
+              style={{ "--v": p.value / 5 }}
               role="meter"
               aria-valuemin={0}
               aria-valuemax={5}

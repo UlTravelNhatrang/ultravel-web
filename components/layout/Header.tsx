@@ -19,11 +19,7 @@ import { BOOKING_TYPES } from "@/lib/booking";
 import { msToVietnamMidnight, todayLabel } from "@/lib/format";
 import { specialDay } from "@/content/special-days";
 import { placeBlob } from "@/lib/motion";
-import { SONG_XANH_CAFE } from "@/content/reviews/song-xanh-cafe";
-import { reviewPath } from "@/lib/reviews";
-import { postPath } from "@/lib/posts";
 import { ROUTES } from "@/lib/routes";
-import { LICH_TRINH_3N2D } from "@/content/posts/lich-trinh-nha-trang-3-ngay-2-dem";
 
 interface NavItem {
   href: string;
@@ -80,8 +76,8 @@ function BookingMenu() {
 
 const TEMPLATES = [
   { href: "/", label: "1. Trang chủ" },
-  { href: reviewPath(SONG_XANH_CAFE), label: "2. Review chi tiết" },
-  { href: postPath(LICH_TRINH_3N2D), label: "3. Bài viết" },
+  { href: ROUTES.sampleReview, label: "2. Review chi tiết" },
+  { href: ROUTES.samplePost, label: "3. Bài viết" },
   { href: ROUTES.b2b, label: "4. B2B" },
 ];
 
@@ -168,7 +164,7 @@ export function Header() {
       a.addEventListener("focus", fn);
     });
     const onFocusOut = (e: FocusEvent) => {
-      if (!nav.contains(e.relatedTarget as Node)) hide();
+      if (!(e.relatedTarget instanceof Node) || !nav.contains(e.relatedTarget)) hide();
     };
     nav.addEventListener("pointerleave", hide);
     nav.addEventListener("focusout", onFocusOut);
@@ -257,7 +253,8 @@ export function Header() {
                 key={label}
                 className={`nd ${menu === "guides" ? "" : "is-anchored"}`}
                 onKeyDown={(e) => {
-                  if (e.key === "Escape") (document.activeElement as HTMLElement | null)?.blur();
+                  if (e.key === "Escape" && document.activeElement instanceof HTMLElement)
+                    document.activeElement.blur();
                 }}
               >
                 <Link className="nl" href={href} aria-haspopup="true">

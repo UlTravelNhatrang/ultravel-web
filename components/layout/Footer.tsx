@@ -60,7 +60,7 @@ export function Footer() {
                   <path fill="currentColor" d={s.path} />
                 </svg>
               );
-              const style = { "--brand": s.brand } as CSSProperties;
+              const style: CSSProperties = { "--brand": s.brand };
               return s.href ? (
                 <a key={s.name} className="soc" href={s.href} aria-label={`Ultravel trên ${s.name}`} style={style}>
                   {icon}

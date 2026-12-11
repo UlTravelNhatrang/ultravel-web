@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type CSSProperties } from "react";
+import { useState } from "react";
 import type { Review, TravellerType } from "@/types/review";
 import { ReviewSection } from "./ReviewSection";
 import { Stars } from "./Stars";
@@ -37,7 +37,7 @@ export function GuestReviews({ review: r }: { review: Review }) {
           {r.histogram.map((n, i) => (
             <li key={i} className="caption grid grid-cols-[2.5rem_1fr_2.5rem] items-center gap-3">
               <span>{5 - i} ★</span>
-              <span className="meter meter-thin" style={{ "--v": n / max } as CSSProperties}>
+              <span className="meter meter-thin" style={{ "--v": n / max }}>
                 <i />
               </span>
               <span className="text-right tabular-nums text-ink/70">{n}</span>
