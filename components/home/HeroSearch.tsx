@@ -83,7 +83,8 @@ export function HeroSearch() {
             <select
               value={type}
               onChange={(e) => {
-                setType(e.target.value as TypeKey);
+                const picked = TYPES.find((t) => t.key === e.target.value);
+                if (picked) setType(picked.key);
               }}
             >
               {TYPES.map((x) => (

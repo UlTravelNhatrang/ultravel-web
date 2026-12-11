@@ -80,7 +80,7 @@ function Lightbox({
   );
 
   useEffect(() => {
-    const previous = document.activeElement as HTMLElement | null;
+    const previous = document.activeElement instanceof HTMLElement ? document.activeElement : null;
     closeRef.current?.focus();
     document.documentElement.style.overflow = "hidden";
     const onKey = (e: KeyboardEvent) => {

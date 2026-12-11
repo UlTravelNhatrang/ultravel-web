@@ -8,7 +8,10 @@ test("trang chủ có canonical, description và JSON-LD hợp lệ", async ({ p
   await expect(page.locator('head meta[name="description"]')).toHaveAttribute("content", /.{50,}/);
   const scripts = await page.locator('script[type="application/ld+json"]').allTextContents();
   // JSON.parse ném lỗi nếu JSON-LD hỏng.
-  for (const text of scripts) expect(() => JSON.parse(text) as unknown).not.toThrow();
+  for (const text of scripts)
+    expect(() => {
+      JSON.parse(text);
+    }).not.toThrow();
   const all = scripts.join("\n");
   expect(all).toContain('"@type":"Organization"');
   expect(all).toContain('"@type":"WebSite"');
