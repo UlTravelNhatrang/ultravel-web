@@ -1,10 +1,10 @@
 "use client";
 
-import { useState, type SubmitEvent } from "react";
+import { useState, type ReactNode, type SubmitEvent } from "react";
 import { ADMIN_TABS, ADMIN_TEXT, BUDGET_LABEL, DESTINATION_LABEL, type AdminTab } from "@/content/admin";
 import { SERVICE_LABEL } from "@/content/b2b";
 import { TRAVELLERS } from "@/content/review-form";
-import { type AdminRows, type EraseResult, type Loaded, eraseContact, loadRows } from "@/lib/admin-api";
+import { type AdminRows, type EraseResult, type Loaded, deleteReview, eraseContact, loadRows } from "@/lib/admin-api";
 import { formatUnixTime } from "@/lib/admin-data";
 import { formText } from "@/lib/form-data";
 import { API_URL } from "@/lib/forms-api";
@@ -125,7 +125,7 @@ export function AdminConsole() {
       </nav>
 
       <section className="overflow-x-auto rounded-card bg-white p-4 shadow-sm">
-        <Rows view={view} />
+        <Rows view={view} adminKey={key} onChanged={() => void load(tab, key)} />
         <p className="mt-3 text-xs text-ink/60">{T.retention}</p>
       </section>
 
@@ -134,7 +134,7 @@ export function AdminConsole() {
   );
 }
 
-function Rows({ view }: { view: View }) {
+function Rows({ view, adminKey, onChanged }: { view: View; adminKey: string; onChanged: () => void }) {
   if (view.kind === "loading") return <p role="status">{T.loading}</p>;
   if (view.kind !== "ok") return <p role="alert">{T.failed}</p>;
   const { data } = view;
@@ -191,13 +191,57 @@ function Rows({ view }: { view: View }) {
               label(TRAVELLER_LABEL, r.traveller),
               r.body,
             ])}
+            action={{
+              head: C.actions,
+              cell: (i) => <DeleteReviewButton id={data.rows[i].id} adminKey={adminKey} onDeleted={onChanged} />,
+            }}
           />
         </>
       );
   }
 }
 
-function Table({ head, rows }: { head: string[]; rows: string[][] }) {
+/** Cột cuối có nút bấm (ví dụ xóa), dựng theo chỉ số dòng. */
+interface RowAction {
+  head: string;
+  cell: (rowIndex: number) => ReactNode;
+}
+
+function DeleteReviewButton({ id, adminKey, onDeleted }: { id: number; adminKey: string; onDeleted: () => void }) {
+  const [busy, setBusy] = useState(false);
+  const [failed, setFailed] = useState(false);
+
+  const onClick = async () => {
+    if (!window.confirm(T.deleteReview.confirm(id))) return;
+    setBusy(true);
+    setFailed(false);
+    const result = await deleteReview(id, adminKey);
+    setBusy(false);
+    if (result.kind === "ok") onDeleted();
+    else setFailed(true);
+  };
+
+  return (
+    <>
+      <button
+        type="button"
+        disabled={busy}
+        aria-label={T.deleteReview.label(id)}
+        onClick={() => void onClick()}
+        className="rounded-btn border border-orange px-2 py-1 text-xs font-semibold text-orange disabled:opacity-60"
+      >
+        {T.deleteReview.button}
+      </button>
+      {failed && (
+        <p role="alert" className="mt-1 text-xs text-orange">
+          {T.deleteReview.failed}
+        </p>
+      )}
+    </>
+  );
+}
+
+function Table({ head, rows, action }: { head: string[]; rows: string[][]; action?: RowAction }) {
   return (
     <table className="w-full min-w-[40rem] text-left text-sm">
       <thead>
@@ -207,16 +251,22 @@ function Table({ head, rows }: { head: string[]; rows: string[][] }) {
               {h}
             </th>
           ))}
+          {action && (
+            <th scope="col" className="px-2 py-2 font-semibold">
+              {action.head}
+            </th>
+          )}
         </tr>
       </thead>
       <tbody>
-        {rows.map((cells) => (
+        {rows.map((cells, rowIndex) => (
           <tr key={cells[0]} className="border-b border-navy/5 align-top">
             {cells.map((cell, i) => (
               <td key={head[i]} className="whitespace-pre-line px-2 py-2">
                 {cell}
               </td>
             ))}
+            {action && <td className="px-2 py-2">{action.cell(rowIndex)}</td>}
           </tr>
         ))}
       </tbody>

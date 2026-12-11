@@ -40,7 +40,7 @@ const REVIEWS = [
 ];
 
 /** API giả: đúng khóa thì trả dữ liệu, sai khóa 401. Ghi lại header Authorization đã nhận. */
-async function fakeApi(page: Page, seen: string[] = []) {
+async function fakeApi(page: Page, seen: string[] = [], reviews: object[] = REVIEWS) {
   await page.route(`${FAKE_API_URL}/admin/**`, async (route) => {
     const request = route.request();
     if (request.method() === "OPTIONS") return route.fulfill({ status: 204 });
@@ -50,6 +50,13 @@ async function fakeApi(page: Page, seen: string[] = []) {
       return route.fulfill({ status: 401, contentType: "application/json", body: '{"error":"unauthorized"}' });
     }
     const path = new URL(request.url()).pathname;
+    if (request.method() === "DELETE") {
+      const id = Number(path.split("/").at(-1));
+      const index = reviews.findIndex((r) => "id" in r && r.id === id);
+      if (index === -1) return route.fulfill({ status: 404, contentType: "application/json", body: "{}" });
+      reviews.splice(index, 1);
+      return route.fulfill({ status: 204 });
+    }
     const body =
       path === "/admin/leads"
         ? LEADS
@@ -58,7 +65,7 @@ async function fakeApi(page: Page, seen: string[] = []) {
           : path === "/admin/subscribers"
             ? []
             : path === "/admin/reviews"
-              ? REVIEWS
+              ? reviews
               : {};
     return route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify(body) });
   });
@@ -162,4 +169,32 @@ test("tab đánh giá chờ duyệt: hiện nhãn đi cùng, nội dung dạng c
   await expect(row).toContainText("Nhóm bạn");
   await expect(row).toContainText("<b>Sẽ quay lại</b>");
   await expect(row.locator("b")).toHaveCount(0);
+});
+
+test("xóa một đánh giá: hỏi xác nhận, gửi DELETE đúng mã, danh sách tải lại; bấm hủy thì không xóa", async ({
+  page,
+}) => {
+  // Bản sao riêng: API giả xóa phần tử khỏi mảng này.
+  const reviews = [...REVIEWS, { ...REVIEWS[0], id: 9, name: "Minh" }];
+  const deleted: string[] = [];
+  page.on("request", (r) => {
+    if (r.method() === "DELETE") deleted.push(new URL(r.url()).pathname);
+  });
+  await fakeApi(page, [], reviews);
+  await login(page, KEY);
+  await page.getByRole("button", { name: "Đánh giá chờ duyệt" }).click();
+
+  page.once("dialog", (d) => void d.dismiss());
+  await page.getByRole("button", { name: "Xóa đánh giá số 4" }).click();
+  await expect(page.getByRole("row", { name: /Lan/ })).toBeVisible();
+  expect(deleted).toEqual([]);
+
+  page.once("dialog", (d) => {
+    expect(d.message()).toContain("đánh giá số 4");
+    void d.accept();
+  });
+  await page.getByRole("button", { name: "Xóa đánh giá số 4" }).click();
+  await expect(page.getByRole("row", { name: /Lan/ })).toBeHidden();
+  await expect(page.getByRole("row", { name: /Minh/ })).toBeVisible();
+  expect(deleted).toEqual(["/admin/reviews/4"]);
 });
