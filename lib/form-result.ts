@@ -16,6 +16,9 @@ export const NAME_MAX_CHARS = 100;
 export const CONTACT_MAX_CHARS = 254;
 export const BUSINESS_MAX_CHARS = 200;
 export const PHONE_MIN_DIGITS = 9;
+/** Nội dung đánh giá (src/reviews/mod.rs). */
+export const REVIEW_BODY_MIN_CHARS = 20;
+export const REVIEW_BODY_MAX_CHARS = 2000;
 /** Ô số điện thoại cho phép khoảng trắng, dấu chấm, gạch nối: chừa chỗ cho chúng ngoài 15 chữ số. */
 export const PHONE_MAX_CHARS = 30;
 

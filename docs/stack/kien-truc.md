@@ -110,6 +110,11 @@ Hàm thuần có test `*.test.ts` cạnh file. Helper chạm env, mạng hay DOM
 | Production | `npm run build` → `npm run start` sau proxy, hoặc xuất tĩnh |
 
 - **Các bước CI:** `npm ci` → `npm run check` → `npm run build` → `npm run e2e` (trên bản build).
+- **Hợp đồng với ultravel-api (YC-006):** e2e thường dùng API giả, nên lệch mã giữa hai repo (điểm đến, ngân sách, dịch vụ, độ dài tối đa, dạng lỗi `{error}`) không bị bắt. Job `contract` trong CI dựng ultravel-api thật bằng Dockerfile của nó rồi chạy `npm run e2e:contract` (`e2e/contract/`, `playwright.contract.config.ts`). Job cần:
+  - secret `API_DEPLOY_KEY`: khóa SSH riêng của một deploy key **chỉ đọc** gắn vào repo ultravel-api (repo private). Chưa có secret thì job bỏ qua kèm cảnh báo.
+  - biến repo `API_REF` (tùy chọn): nhánh API được kiểm, mặc định `main`.
+  - Thêm mã mới vào `content/` (điểm đến, ngân sách, dịch vụ) thì API phải có mã đó trước, nếu không job này đỏ.
+  - Chạy ở máy: bật ultravel-api ở cổng 8080 với `CORS_ORIGINS=http://localhost:3101` (hoặc đặt `CONTRACT_API_URL`), rồi `npm run e2e:contract`.
 - Xuất tĩnh (`output: 'export'`) mất server action, route handler động, tối ưu ảnh mặc định và header từ `next.config.ts`; chỉ chọn khi trang hoàn toàn tĩnh, header đặt ở máy chủ tĩnh.
 
 ## 7. Rủi ro kỹ thuật

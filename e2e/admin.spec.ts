@@ -26,6 +26,19 @@ const AUDITS = [
   },
 ];
 
+const REVIEWS = [
+  {
+    id: 4,
+    place: "/nha-trang/uong-gi/song-xanh-cafe",
+    stars: 4,
+    name: "Lan",
+    traveller: "friends",
+    // Nội dung khách gõ có thẻ HTML: phải hiện thành chữ, không thành phần tử.
+    body: "Ngon.\n<b>Sẽ quay lại</b>",
+    created_at: 1_796_878_800,
+  },
+];
+
 /** API giả: đúng khóa thì trả dữ liệu, sai khóa 401. Ghi lại header Authorization đã nhận. */
 async function fakeApi(page: Page, seen: string[] = []) {
   await page.route(`${FAKE_API_URL}/admin/**`, async (route) => {
@@ -44,7 +57,9 @@ async function fakeApi(page: Page, seen: string[] = []) {
           ? AUDITS
           : path === "/admin/subscribers"
             ? []
-            : {};
+            : path === "/admin/reviews"
+              ? REVIEWS
+              : {};
     return route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify(body) });
   });
 }
@@ -136,4 +151,15 @@ test("bấm hủy ở hộp xác nhận thì không gọi API", async ({ page })
   await page.getByRole("button", { name: "Xóa dữ liệu" }).click();
   await expect(page.getByLabel("Email hoặc số điện thoại của khách")).toHaveValue("0901234567");
   expect(called).toBe(false);
+});
+
+test("tab đánh giá chờ duyệt: hiện nhãn đi cùng, nội dung dạng chữ thuần", async ({ page }) => {
+  await fakeApi(page);
+  await login(page, KEY);
+  await page.getByRole("button", { name: "Đánh giá chờ duyệt" }).click();
+  const row = page.getByRole("row", { name: /Lan/ });
+  await expect(row).toContainText("/nha-trang/uong-gi/song-xanh-cafe");
+  await expect(row).toContainText("Nhóm bạn");
+  await expect(row).toContainText("<b>Sẽ quay lại</b>");
+  await expect(row.locator("b")).toHaveCount(0);
 });

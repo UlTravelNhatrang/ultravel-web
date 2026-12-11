@@ -12,22 +12,23 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "test": "vitest run",
-    "e2e": "playwright test"
+    "e2e": "playwright test",
+    "e2e:contract": "playwright test --config playwright.contract.config.ts"
   },
   "dependencies": {
     "@phosphor-icons/react": "^2.1.10",
-    "next": "16.4.6",
-    "react": "19.3.0",
-    "react-dom": "19.3.0"
+    "next": "16.5.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
   },
   "devDependencies": {
     "@playwright/test": "^1.65.2",
     "@types/node": "^24.19.4",
     "@types/react": "^19",
     "@types/react-dom": "^19",
-    "autoprefixer": "^10.7.0",
-    "eslint": "^9",
-    "eslint-config-next": "16.4.6",
+    "autoprefixer": "^10.7.1",
+    "eslint": "^10",
+    "eslint-config-next": "16.5.1",
     "eslint-config-prettier": "^10.2.0",
     "lint-staged": "^17.7.0",
     "postcss": "^8.5.33",

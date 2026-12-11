@@ -26,6 +26,11 @@ updates:
     open-pull-requests-limit: 5
     commit-message:
       prefix: chore(deps)
+    ignore:
+      # Kiểu của Node phải theo bản Node đang chạy (CI và Vercel: Node 24). @types/node bản lớn hơn cho code dùng API
+      # mà Node 24 không có. Nâng Node thì nâng cả hai cùng PR.
+      - dependency-name: "@types/node"
+        update-types: ["version-update:semver-major"]
     groups:
       minor-and-patch:
         update-types: ["minor", "patch"]
