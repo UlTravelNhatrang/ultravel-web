@@ -9,12 +9,13 @@ import { TopDestinations } from "@/components/home/TopDestinations";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { HOME_SEO } from "@/content/seo";
 import { homeJsonLd } from "@/lib/json-ld";
+import { openGraph } from "@/lib/open-graph";
 
 export const metadata: Metadata = {
   title: HOME_SEO.title,
   description: HOME_SEO.description,
   alternates: { canonical: "/" },
-  openGraph: { title: HOME_SEO.title, description: HOME_SEO.description, url: "/", type: "website" },
+  openGraph: openGraph({ title: HOME_SEO.title, description: HOME_SEO.description, url: "/", type: "website" }),
 };
 
 /** Home: hero + tabbed search, destinations, recommendations, services + figures, stories, testimonials, social posts. */

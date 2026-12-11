@@ -5,6 +5,7 @@ import { BLOG_ITEMS } from "@/content/blog";
 import { ROUTES } from "@/lib/routes";
 import { absUrl, breadcrumbLd } from "@/lib/site";
 import { JsonLd } from "@/components/ui/JsonLd";
+import { openGraph } from "@/lib/open-graph";
 
 const TITLE = "Cẩm nang du lịch thực tế | Ultravel";
 const DESCRIPTION =
@@ -14,7 +15,7 @@ export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
   alternates: { canonical: ROUTES.guides },
-  openGraph: { title: TITLE, description: DESCRIPTION },
+  openGraph: openGraph({ title: TITLE, description: DESCRIPTION }),
 };
 
 const JSON_LD = [
