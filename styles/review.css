@@ -577,3 +577,10 @@
   background: rgb(var(--cloud));
   color: rgb(var(--navy));
 }
+
+/* Nút "Viết đánh giá" chỉ mở được dialog khi ReviewDialog đã gắn listener (đặt data-review-ready trên <html>). Trước
+   đó (trang chưa hydrate xong) hiện là đang tải, để khách không tưởng nút hỏng (docs/10 YC-012). */
+:root:not([data-review-ready]) [data-open-review] {
+  cursor: progress;
+  opacity: 0.6;
+}

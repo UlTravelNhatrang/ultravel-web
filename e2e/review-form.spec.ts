@@ -1,4 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
+import { openReviewDialog } from "./open-review";
 
 // Form "Viết đánh giá" ở trang địa điểm gửi tới ultravel-api (POST /reviews). API giả bằng page.route (FAKE_API_URL
 // như lead-form.spec.ts).
@@ -8,8 +9,7 @@ const BODY = "Cà phê muối ngon, view sông đẹp.";
 
 async function openDialog(page: Page) {
   await page.goto(PLACE);
-  await page.locator("[data-open-review]").first().click();
-  return page.getByRole("dialog");
+  return openReviewDialog(page);
 }
 
 test("gửi đúng đường dẫn trang, số sao, mã đi cùng; báo đã nhận", async ({ page }) => {

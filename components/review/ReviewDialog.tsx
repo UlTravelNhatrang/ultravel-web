@@ -52,8 +52,11 @@ export function ReviewDialog({ placeName, place }: { placeName: string; place: s
       ref.current?.showModal();
     };
     document.addEventListener("click", open);
+    // Dấu cho CSS (nút hết mờ) và cho test (bấm sau khi nút đã chạy được), xem styles/review.css.
+    document.documentElement.dataset.reviewReady = "";
     return () => {
       document.removeEventListener("click", open);
+      delete document.documentElement.dataset.reviewReady;
     };
   }, []);
 
