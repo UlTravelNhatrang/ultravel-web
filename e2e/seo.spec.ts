@@ -54,3 +54,16 @@ test("trang nhà hàng mở được và có đúng một h1", async ({ page }) 
   expect(response?.status()).toBe(200);
   await expect(page.locator("h1")).toHaveCount(1);
 });
+
+// Next thay cả khối openGraph khi trang tự khai báo: trang nào quên dùng lib/open-graph.ts sẽ mất ảnh xem trước.
+for (const path of ["/", "/cam-nang", "/khach-san", "/tour", "/resort", "/nha-hang", "/marketing-du-lich"]) {
+  test(`chia sẻ ${path} có ảnh xem trước tải được`, async ({ page, request }) => {
+    await page.goto(path);
+    const image = await page.locator('head meta[property="og:image"]').first().getAttribute("content");
+    expect(image).toBeTruthy();
+    // URL tuyệt đối theo SITE_URL (production) có thể chưa trỏ tới bản build đang test: tải theo đường dẫn.
+    const res = await request.get(new URL(image ?? "").pathname);
+    expect(res.status()).toBe(200);
+    expect(res.headers()["content-type"]).toContain("image/");
+  });
+}

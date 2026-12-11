@@ -14,6 +14,7 @@ import { B2B_FAQ, SERVICES } from "@/content/b2b";
 import { ROUTES } from "@/lib/routes";
 import { absUrl, breadcrumbLd } from "@/lib/site";
 import { JsonLd } from "@/components/ui/JsonLd";
+import { openGraph } from "@/lib/open-graph";
 
 const TITLE = "Marketing du lịch Nha Trang cho nhà hàng, khách sạn, lữ hành | Ultravel";
 const DESCRIPTION =
@@ -23,7 +24,7 @@ export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
   alternates: { canonical: ROUTES.b2b },
-  openGraph: { title: TITLE, description: DESCRIPTION },
+  openGraph: openGraph({ title: TITLE, description: DESCRIPTION }),
 };
 
 const SECTIONS = [
