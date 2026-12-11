@@ -43,6 +43,7 @@ Hai việc phần lớn trùng nhau: nội dung rõ ràng, dữ kiện thật, c
 7. **robots.txt** (`app/robots.ts`): chặn `/api/` và khu vực riêng. Các bot tìm kiếm của trợ lý AI được ghi tên rõ và cho phép (mục 7).
 8. **URL**: tiếng Việt không dấu, chữ thường, gạch nối. Đổi URL đã có thì redirect 301 (`redirects()` trong `next.config.ts`).
 9. **Ảnh chia sẻ**: mỗi trang chi tiết có ảnh Open Graph riêng (ảnh bìa hoặc `opengraph-image`), cỡ theo khuyến nghị của nền tảng.
+   - **Riêng dự án này (YC-011):** khai `openGraph` qua `openGraph()` ở `lib/open-graph.ts`, không viết object trần. Next thay cả khối `openGraph` của trang cha khi trang con tự khai, nên ảnh mặc định đặt ở layout hay `app/opengraph-image.*` không tới được trang có `openGraph` riêng. Hàm này thêm ảnh mặc định `public/og-default.png` (1200×630, có `alt`) khi trang không có ảnh riêng. Ảnh dựng lại bằng `npm run og-image` (chữ ở `content/og-image.ts`). `e2e/seo.spec.ts` kiểm mọi trang chính có ảnh tải được.
 
 ## 4. Quy tắc nội dung trên trang
 

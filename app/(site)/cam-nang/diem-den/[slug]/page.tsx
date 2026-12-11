@@ -13,6 +13,7 @@ import { postPath, postsForDestination } from "@/lib/posts";
 import { ROUTES } from "@/lib/routes";
 import { breadcrumbLd } from "@/lib/site";
 import { JsonLd } from "@/components/ui/JsonLd";
+import { openGraph } from "@/lib/open-graph";
 
 type Props = PageProps<"/cam-nang/diem-den/[slug]">;
 
@@ -29,7 +30,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title,
     description,
     alternates: { canonical: destinationPath(d) },
-    openGraph: { title, description },
+    openGraph: openGraph({ title, description }),
     // Điểm đến chưa có bài là trang mỏng: không index, không vào sitemap (lib/site-index.ts dùng cùng luật).
     ...(postsForDestination(d.slug).length === 0 && { robots: { index: false, follow: true } }),
   };
