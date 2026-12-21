@@ -13,6 +13,8 @@ export interface BlogItem {
   author: string;
   excerpt: string;
   photo: string;
+  /** Only for published posts: planned ones have nothing to time yet. */
+  readMinutes?: number;
   /** Present only once the post has a page. */
   href?: string;
 }
@@ -51,6 +53,7 @@ const published: BlogItem[] = POSTS.map((p) => ({
   author: p.author.name,
   excerpt: p.sapo,
   photo: p.cover.src,
+  readMinutes: p.readMinutes,
   href: postPath(p),
 }));
 
@@ -70,36 +73,32 @@ const planned: BlogItem[] = [
 const byDate = (a: BlogItem, b: BlogItem) => isoDate(b.date).localeCompare(isoDate(a.date));
 export const BLOG_ITEMS: BlogItem[] = [...published.sort(byDate), ...planned.sort(byDate)];
 
-export const BLOG_CATEGORIES = ["Tất cả", ...Array.from(new Set(BLOG_ITEMS.map((i) => i.category)))];
-
-/** A saying shown as a photo card in the middle of the grid. */
-export const BLOG_QUOTE = {
-  text: "Đi một ngày đàng, học một sàng khôn.",
-  by: "Tục ngữ Việt Nam",
-  photo: PHOTOS.hub[1],
-};
-
 export const BLOG_BANNER = {
   photo: PHOTOS.hub[2],
-  title: "Cẩm nang Ultravel",
-  tagline: "Đi thử, ghi thật, viết cho người đi sau",
+  // Dấu cách không ngắt (\u00a0) để tiêu đề không xuống dòng giữa chữ "lịch trình".
+  title: "Cẩm nang Ultravel: lịch\u00a0trình và mẹo du lịch thực tế",
+  tagline: "Lịch trình, chi phí, ăn gì, chơi đâu. Đội ngũ Ultravel đi thử và ghi rõ ngày cập nhật.",
 };
 
-export const BLOG_ABOUT = {
-  photo: PHOTOS.dest[0],
-  title: "Người viết Ultravel",
-  text: "Người địa phương đi thử từng quán, từng tour, tự trả tiền và ghi rõ ngày kiểm tra giá trước khi viết.",
+export const BLOG_TEXT = {
+  breadcrumbLabel: "Đường dẫn",
+  home: "Trang chủ",
+  guides: "Cẩm nang",
+  categoriesLabel: "Chuyên mục",
+  all: "Tất cả",
+  latest: "Bài mới nhất",
+  seeAll: "Xem tất cả",
+  seeAllOf: (category: string) => `Xem tất cả bài ${category}`,
+  readPost: "Đọc bài viết",
+  readingTime: (minutes: number) => `${minutes} phút đọc`,
+  soon: "Sắp đăng",
+  sidebarLabel: "Gợi ý và tư vấn",
+  picks: "Gợi ý đọc thêm",
+  allPosts: "Xem tất cả bài viết",
 };
 
-/** Square photo grid in the sidebar ("Ảnh từ chuyến đi"). Placeholders. */
-export const BLOG_GALLERY = [
-  PHOTOS.food[0],
-  PHOTOS.place2[3],
-  PHOTOS.tour[3],
-  PHOTOS.place1[3],
-  PHOTOS.place3[0],
-  PHOTOS.food[5],
-  PHOTOS.hub[0],
-  PHOTOS.dest[1],
-  PHOTOS.place2[2],
-];
+export const BLOG_CTA = {
+  title: "Cần tư vấn chuyến đi?",
+  text: "Cho Ultravel biết ngày đi, số người và ngân sách. Tư vấn viên sẽ gợi ý lịch trình phù hợp.",
+  button: "Liên hệ tư vấn",
+};

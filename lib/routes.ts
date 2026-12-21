@@ -24,3 +24,9 @@ export const ROUTES = {
   sampleReview: "/nha-trang/uong-gi/song-xanh-cafe",
   samplePost: "/cam-nang/lich-trinh-nha-trang-3-ngay-2-dem",
 } as const;
+
+/** Đầu danh sách bài ở trang cẩm nang: link "Xem tất cả" cuộn về đây. */
+export const BLOG_LIST_ID = "bai-viet";
+/** Tham số URL giữ chuyên mục đang chọn ở trang cẩm nang. */
+export const BLOG_CATEGORY_PARAM = "chuyen-muc";
+export const blogCategoryPath = (slug: string) => `${ROUTES.guides}?${BLOG_CATEGORY_PARAM}=${slug}`;
